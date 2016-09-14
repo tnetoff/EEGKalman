@@ -25,9 +25,13 @@ for i=3:N
     ThisPeriod=ThisPeriod+Theta*(mu-ThisPeriod)+sigma*randn(1);
     p1(i)=ThisPeriod;
     w1=2*pi/(ThisPeriod);
-    c1(i)=r-(a*RLast-2*a*c1(i-1))*cos(w1)-a^2*c1(i-2);     
+    c1(i)=r-(a*RLast-2*a*c1(i-1))*cos(w1)-a^2*c1(i-2);
+    c1(i)=r-(a*RLast-2*a*c1(i-1))*cos(w1)-a^2*c1(i-2);
+% c1(i)=r-(RLast-2*a*c1(i-1))*cos(w1)-a^2*c1(i-2);     
+% c1(i)=(1.99*a*c1(i-1))*cos(w1)-a^2*c1(i-2)+r;     
 end;
 
+figure(4);
 subplot 211
 plot(c1)
 subplot 212
