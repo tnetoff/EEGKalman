@@ -1,0 +1,6 @@
+Completed Filters and the Input into the Wobble Proccess
+
+Periodic Input:
+	Comb filter
+
+Aperiodic Input
