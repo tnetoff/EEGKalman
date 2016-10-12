@@ -46,16 +46,16 @@ Nar=length(AReeg)-1;
 rho=length(a)-1;
 
 % Set matricies for EEG model
-AE=[-AReeg(2:end);
+AE=[-AReeg(2:end)';
      eye(Nar-1),zeros(Nar-1,1)];
 GE=[1,zeros(1,Nar-1)]';
 CE=[1,zeros(1,Nar-1)]; 
 
 % Stim Artifact model using transfer function 
-AT=[-a(2:end);
+AT=[-a(2:end)';
    eye(rho-1),zeros(rho-1,1)];
 BT=[1 zeros(1,rho-1)]';
-CT=[b(2:end),zeros(1,length(a)-length(b))];
+CT=[b(2:end)',zeros(1,length(a)-length(b))];
 
 % Concatonate Matrices
 A= blkdiag(AE,AT);
@@ -76,7 +76,7 @@ Stim_time=inf;
 s.R=0;
 
 sigmaE=1e-4; % EEG Model variance
-sigmaT=0; % Stim Artifact Model variance
+sigmaT=1e-2; % Stim Artifact Model variance
 tau1 = 0.5; tau2 = 1.2;
 sigmaTDecay=exp(-1/tau1);
 sigmaRDecay=exp(-1/tau2);

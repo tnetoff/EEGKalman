@@ -16,7 +16,7 @@ if c(2) > 1;
 end;
 start = 0; % Number of points before stimtimes
 stop = 150; % Number of points after stimtimes
-input = [0;0;0;0;0;1;zeros(start+stop-5,1)];
+input = [zeros(1,5);1;zeros(start+stop-5,1)];
 for i =1:length(stimtimes)
     tmp(i,:)=data(stimtimes(i)-start:stimtimes(i)+stop);
     artf=[artf;data(stimtimes(i)-start:stimtimes(i)+stop)];
