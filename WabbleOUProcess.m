@@ -38,7 +38,7 @@ hpf_periodic_stim = zeros(N,1);
 
 stim = zeros(N,1);
 stimOnsets = zeros(N,1);
-stimRespDel = 100;
+stimRespDel = 70;
 Int = 1000;
 width =5;
 stimOnsets(Int+stimRespDel:Int:end)=1;
@@ -98,11 +98,36 @@ subplot 212
 pwelch(c1,4096,512,4096, 1000/dt)
 
 %% plotting
-StimOnsetTimes = find(stimOnsets)-stimRespDel-100;
-k=400;
+StimOnsetTimes = find(stimOnsets)-stimRespDel;
+k=stimRespDel;
 StimResp = zeros(length(StimOnsetTimes),k);
 for i=1:length(StimOnsetTimes)
     StimResp(i,:)=signal(StimOnsetTimes(i):StimOnsetTimes(i)+k-1);
 end;
 plot(StimResp');
     
+hold on;
+template = mean(StimResp,1);
+plot(template,'linewidth',5); hold off;
+
+% template_filt_data = template_filt(signal,StimOnsetTimes,stimRespDel,template);
+% figure;
+% H(1) = subplot(2,1,1);
+% plot(signal,'-b'); hold on; plot(template_filt_data,'-r'); hold off;
+% H(2)= subplot(2,1,2);
+% plot(WobbleInput);
+% linkaxes(H,'x');
+
+fake_input = zeros(size(signal));
+fake_input(StimOnsetTimes)=1;
+% [iir_filt_data,err] = aIIR_filt(signal,fake_input,20);
+% figure; 
+% H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+% H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+% linkaxes(H,'x');
+
+[fir_filt_data,err] = aFIR_filt(signal,fake_input,30);
+figure; 
+H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+linkaxes(H,'x');
