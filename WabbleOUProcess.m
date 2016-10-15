@@ -1,4 +1,4 @@
-figure;
+close all;
 
 % Simulation parameters
 N=100000; % number of time points
@@ -98,6 +98,7 @@ subplot 212
 pwelch(c1,4096,512,4096, 1000/dt)
 
 %% plotting
+figure(1);
 StimOnsetTimes = find(stimOnsets)-stimRespDel;
 k=stimRespDel;
 StimResp = zeros(length(StimOnsetTimes),k);
@@ -110,24 +111,27 @@ hold on;
 template = mean(StimResp,1);
 plot(template,'linewidth',5); hold off;
 
-% template_filt_data = template_filt(signal,StimOnsetTimes,stimRespDel,template);
-% figure;
-% H(1) = subplot(2,1,1);
-% plot(signal,'-b'); hold on; plot(template_filt_data,'-r'); hold off;
-% H(2)= subplot(2,1,2);
-% plot(WobbleInput);
-% linkaxes(H,'x');
+template_filt_data = template_filt(signal,StimOnsetTimes,stimRespDel,template);
+figure(2);
+H(1) = subplot(2,1,1);
+plot(signal,'-b'); hold on; plot(template_filt_data,'-r'); hold off;
+H(2)= subplot(2,1,2);
+plot(WobbleInput);
+linkaxes(H,'x');
 
 fake_input = zeros(size(signal));
 fake_input(StimOnsetTimes)=1;
-% [iir_filt_data,err] = aIIR_filt(signal,fake_input,20);
-% figure; 
-% H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
-% H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
-% linkaxes(H,'x');
-
-[fir_filt_data,err] = aFIR_filt(signal,fake_input,30);
-figure; 
+[iir_filt_data,err] = aIIR_filt(signal,fake_input,20,0.007);
+figure(3); 
 H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+linkaxes(H,'x');
+
+[stim_est,FIR_filt_sig] = aFIR_filt(signal,fake_input,30,0.08);
+figure(4);
+H(1) = subplot(2,1,1); hold on;
+plot(signal,'-b'); 
+plot(FIR_filt_sig,'r'); hold off;
+% plot(stim_est,'g'); hold off;
 H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
 linkaxes(H,'x');
