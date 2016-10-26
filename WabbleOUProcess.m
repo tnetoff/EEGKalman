@@ -1,11 +1,11 @@
 close all;
 
 % Simulation parameters
-N=100000;           % Number of time points
-period=10;      % Period of stimulation
+N = 100000;         % Number of time points
+period = 10;        % Period of stimulation
 dt =.1;             % Time step
-Fs = (1/dt)*1000; % sampling freq
-Ny = Fs/2; % nyquist
+Fs = (1/dt)*1000;   % sampling freq
+Ny = Fs/2;          % nyquist
 
 % Create stimulation waveform
 stim = zeros(N,1);
@@ -80,10 +80,6 @@ end;
 % subplot 212
 % pwelch(c1,4096,512,4096, 1000/dt)
 
-% Create stim input vector
-stim_input = zeros(size(signal));
-stim_input(StimOnsetTimes)=1;
-
 %% Template filter
 StimOnsetTimes = find(stimOnsets)-stimRespDel;
 k=stimRespDel;
@@ -119,8 +115,8 @@ order_IIR = 20; LR_IIR = 0.007;
 
 % Plot results
 figure(3); 
-H(1) = subplot(2,1,1); hold on;
-plot(signal,'-b'); 
+H(1) = subplot(2,1,1);
+plot(signal,'-b'); hold on;
 plot(IIR_filt_sig,'-r'); hold off; 
 % plot(stim_est,'g'); hold off;
 title('Adaptive IIR filter');
@@ -144,3 +140,78 @@ H(2) = subplot(2,1,2); plot(stim,'-b'); hold on;
 plot(stim_input,'--r'); hold off;
 title('Stim Input');
 linkaxes(H,'x');
+
+%% Kalman filter
+
+% Create stimulus command vector
+stim_input = zeros(size(signal));
+stim_input(StimOnsetTimes)=1;
+
+% Use previously acquired template
+SR = length(StimResp);
+M = ceil(SR/2) - 1;
+H = hankel(template(2:M+1),template(M+1:2*M+1));
+H_hat = H(:,1:end-1);
+Hs_hat = H(:,2:end);
+
+[U_hat,S_hat,V_hat] = svd(H_hat);
+s_vals_est = diag(S_hat);
+
+data.U = U_hat;
+data.S = S_hat;
+data.V = V_hat;
+data.Hs = Hs_hat;
+
+% Plot Signular Values to determine best model order
+figure(3);clf;
+plot(1:M,s_vals_est,'o-')
+
+% Build Model of Stimulus Artifact
+MdlOrders = 3:7;
+SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
+
+% Acquire Stimulus Artifact
+StimOnsetTimes = find(stimOnsets)-stimRespDel;
+k = stimRespDel;
+g = k*3.5;
+StimResp = zeros(length(StimOnsetTimes),g-k);
+mu_s = mean(signal);
+mu_u = mean(stimart);
+y = signal - mu_s;
+for i=1:length(StimOnsetTimes)
+    StimResp(i,:)=y(StimOnsetTimes(i)+k:StimOnsetTimes(i)+g-1);
+end;
+template = mean(StimResp,1);
+figure(102);clf;
+plot(StimResp');
+hold all;
+plot(template,'linewidth',3); 
+hold off;
+
+SR = length(StimResp);
+M = ceil(SR/2) - 1;
+H = hankel(template(2:M+1),template(M+1:2*M+1));
+H_hat = H(:,1:end-1);
+Hs_hat = H(:,2:end);
+
+[U_hat,S_hat,V_hat] = svd(H_hat);
+s_vals_est = diag(S_hat);
+
+data.U = U_hat;
+data.S = S_hat;
+data.V = V_hat;
+data.Hs = Hs_hat;
+
+% Plot Signular Values to determine best model order
+figure(3);clf;
+plot(1:M,s_vals_est,'o-')
+
+% Build Model for Evoked Response
+MdlOrders = 3:5;
+ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
+
+% Run Kalman Filter
+noise_vals.SA = 1e-1;
+noise_vals.ER = 10;
+noise_vals.raw_data = 10;
+[FiltData,Artifact] = KalmanStimRemove(signal,stim_input,SA_Models{5},ER_Models{5},noise_vals);
