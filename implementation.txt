@@ -1,9 +1,0 @@
-Completed Filters and the Input into the Wobble Proccess
-
-Periodic Input:
-	Comb filter
-	Template
-	Adaptive IIR
-	Adaptive FIR
-
-Aperiodic Input
