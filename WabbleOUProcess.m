@@ -100,11 +100,12 @@ subplot 313
 pwelch(c1,4096,512,4096, 1000/dt)
 
 %% Create stimulus command vector
+StimOnsetTimes = find(stimOnsets)-stimRespDel;
 fake_input = zeros(size(signal));
 fake_input(StimOnsetTimes)=1;
 
 %% Acquire Stimulus Artifact
-StimOnsetTimes = find(stimOnsets)-stimRespDel;
+% StimOnsetTimes = find(stimOnsets)-stimRespDel;
 k=stimRespDel;
 StimResp = zeros(length(StimOnsetTimes),k);
 mu_s = mean(signal);
@@ -184,8 +185,8 @@ ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
 
 %% Run Kalman Filter
 noise_vals.SA = 1e-1;
-noise_vals.ER = 10;
-noise_vals.raw_data = 10;
+noise_vals.ER = 5;
+noise_vals.raw_data = 1e-10;
 [FiltData,Artifact] = KalmanStimRemove(signal,fake_input,SA_Models{5},ER_Models{5},noise_vals);
 
 

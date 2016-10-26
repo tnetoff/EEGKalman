@@ -15,8 +15,8 @@ if c(2) > 1;
     data = data';
 end;
 start = 0; % Number of points before stimtimes
-stop = 150; % Number of points after stimtimes
-input = [0;0;0;0;0;1;zeros(start+stop-5,1)];
+stop = 75; % Number of points after stimtimes
+input = [1;zeros(start+stop,1)];
 for i =1:length(stimtimes)
     tmp(i,:)=data(stimtimes(i)-start:stimtimes(i)+stop);
     artf=[artf;data(stimtimes(i)-start:stimtimes(i)+stop)];
@@ -33,7 +33,7 @@ for np=p1:p2;
         a=sysd.den;
         figure;
         yy=filter(b(1:end),a,input);
-        plot(yy,'LineWidth',3,'Color','r') % Plot Model
+        plot(yy,'LineWidth',5,'Color','r') % Plot Model
         hold on
         plot(tmp') % Plot Stim Artifact Data
         title(num2str([nz,np])) % Display number of zeros and poles

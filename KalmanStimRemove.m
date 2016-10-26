@@ -19,10 +19,10 @@ P = zeros(length(A));
 Vart = noise.SA * eye(length(Aart));
 Ver = noise.ER * eye(length(Aer));
 Q = blkdiag(Ver,Vart);
-qr = mean([qr_er,qr_art]);
-
+%qr = mean([qr_er,qr_art]);
+qr = qr_er;
 % Time Constants for Raw Data noise decay
-tau = 2;
+tau = 1.2;
 sigmaRDecay=exp(-1/tau);
 
 % Pre-allocate memory for filtered data and artifact
@@ -35,7 +35,7 @@ for i = 1:length(data)
     % Artifically incrase Raw Data Noise at Stim
     R = sigmaRDecay .* R;
     if Stim(i)==1
-        R = R * 2;        
+        R = 0.01;        
     end
     
     % Model prediction

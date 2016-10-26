@@ -3,39 +3,40 @@
 % Author: Vivek Nagaraj, GPN, University of Minnesota
 % 11/13/2014
 
-%% Load .h5 data file
-clear;
-addpath \Dropbox\DavidE\RTXI
-fname = '11112014_DHC_1mA.h5';
-trialNum = 1;
-[data] = getTrial(fname,trialNum); % Data is in structure
-
-%% Allocate Raw Data and Stim trace to vectors
-dt = data.data_dt;
-fs = 1/dt;
-LFP = data.data(:,1);
-STIM = data.data(:,3);
-
-figure; 
-ax(1) = subplot(2,1,1);
-plot(LFP);
-x = ginput(2); % Region to be used to construct AR model (clean data)
-ax(2) = subplot(2,1,2);
-plot(STIM);
-linkaxes(ax,'x');
-
-%% Cut Data
-start = floor(x(1)); last = floor(x(2));
-[EEG,~] = DataCut(LFP,start,last,dt);
+% %% Load .h5 data file
+% clear;
+% addpath \Dropbox\DavidE\RTXI
+% fname = '11112014_DHC_1mA.h5';
+% trialNum = 1;
+% [data] = getTrial(fname,trialNum); % Data is in structure
+% 
+% %% Allocate Raw Data and Stim trace to vectors
+% dt = data.data_dt;
+% fs = 1/dt;
+% LFP = data.data(:,1);
+% STIM = data.data(:,3);
+% 
+% figure; 
+% ax(1) = subplot(2,1,1);
+% plot(LFP);
+% x = ginput(2); % Region to be used to construct AR model (clean data)
+% ax(2) = subplot(2,1,2);
+% plot(STIM);
+% linkaxes(ax,'x');
+% 
+% %% Cut Data
+% start = floor(x(1)); last = floor(x(2));
+% [EEG,~] = DataCut(LFP,start,last,dt);
 
 %%
 % Build AR model of EEG signal
+EEG = signal(1:StimOnsetTimes(1));
 AReeg=aryule(EEG,20);   
 
 % Build model of Stimulus Artifact
-[~,SpkTimes] = findpeaks(STIM,'minpeakheight',1);
-pole = [5 9]; zero = [4 8];
-[Mdl,b,a] = ModelArtifact(LFP,SpkTimes,pole,zero);
+% [~,SpkTimes] = findpeaks(STIM,'minpeakheight',1);
+pole = [5 6]; zero = [4 5];
+[Mdl,b,a] = ModelArtifact(signal,StimOnsetTimes,pole,zero);
 % Select best model and re-run to get a's and b's. *There is an opporutnity
 % to use an optimization algorithm which picks the best stim artifact model
 % given a wide range of pole and zero combinations*. 
@@ -80,13 +81,14 @@ sigmaT=0; % Stim Artifact Model variance
 tau1 = 0.5; tau2 = 1.2;
 sigmaTDecay=exp(-1/tau1);
 sigmaRDecay=exp(-1/tau2);
-FiltData = zeros(length(LFP),1);
+FiltData = zeros(length(signal),1);
+Artifact = zeros(length(signal),1);
 
 %% Run Filter
-for i = 1:length(Data)
-    s(end).z=Data(i);
-    s(end).u=STIM(i);
-    if Stim(i)==1
+for i = 1:length(signal)
+    s(end).z=signal(i);
+    s(end).u=fake_input(i);
+    if fake_input(i)==1
         Stim_time=i;
     end
     
@@ -107,10 +109,10 @@ end
 %% Plotting Results
 figure;
 hold all
+plot(signal)
 plot(FiltData);
-plot(Data,'r')
-plot(Stim*1e3,'g')
-legend('Filtered signal','Raw Data','Stim');
+plot(fake_input*10,'g')
+legend('Raw Data','Filtered signal','Stim');
 hold off;
-figure; 
-plot(FiltData);
+% figure; 
+% plot(FiltData);
