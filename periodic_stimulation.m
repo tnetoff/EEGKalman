@@ -26,18 +26,18 @@ A = exp(-1/tRise);
 B = exp(-1/tFall);
 
 % Preallocate memory
-AlphaInput = zeros(N,1);
+responseInput = zeros(N,1);
 
 % Fill in the vectors starting at index 3 as we look at the past two points
 % in history
 for i = 3:N
     % Calculate alpha function
-    AlphaInput(i) = (A-B)*ResponseOnsets(i)+(A+B)*AlphaInput(i-1)-...
+    responseInput(i) = (A-B)*ResponseOnsets(i)+(A+B)*AlphaInput(i-1)-...
         A*B*AlphaInput(i-2);
 end
 
 % Set output
 varargout{1} = stim;
 varargout{2} = stimArt;
-varargout{3} = AlphaInput;
+varargout{3} = responseInput;
 end

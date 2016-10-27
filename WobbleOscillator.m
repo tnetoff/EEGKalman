@@ -1,4 +1,4 @@
-function varargout = WobbleOscillator(N,T,dt,stimArt,alphaFunction,sysAmp)
+function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 %% Oscillating model with center frequency wobble using 
 %   Ornstein-Uhlenbeck process
 % Authors: Kenneth Louie[1] and Vivek Nagaraj[2]
@@ -10,9 +10,16 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,alphaFunction,sysAmp)
 % DESCRIPTION:
 %   Using the inverse Z-transform of a decaying cosine function, a input
 %   and output is generated. 
-% INPUTS:   N[=] Length of signal to generate in terms of data points
-%           T[=] Period of stimulation in terms of data points
-%           dt[=] Time step of the simulation in ms
+% INPUTS:   N           [=] Length of signal to generate in terms of data 
+%                           points
+%           T           [=] Period of stimulation in terms of data points
+%           dt          [=] Time step of the simulation in ms
+%           stimArt     [=] Stimulation artifact vector that is added to
+%                           the output signal when stimulation occurs
+%           respInput   [=] Evoked response waveform that occurs a certain
+%                           delay after the stimulation
+%           sysAmp      [=] Amplitude of the system. A multiplier for the
+%                           evoked response portion of the signal
 %
 % OUTPUTS:  varargout{1}[=] Signal of length N
 %           varargout{2}[=] Stimulation vector. Vector of 0's and 1's the
@@ -33,37 +40,43 @@ DampTC = mu*1;              % Damped time constant
 
 % Decay rate of cosine signal
 a=exp(-1/DampTC);
-....................................................................................................
 
-% Generate noise input into the system
-noise=1*randn(N,1);
-
-% Output vectors
-c1=zeros(N,1);
-s1=zeros(N,1);
+% Variables
+decay_cos = zeros(N,1);
+decay_sin = zeros(N,1);
 amp = zeros(N,1);
 signal = zeros(N,1);
 sysInput = zeros(N,1);
 
 % actual simulation
-ThisPeriod=mu;
-r = randn;
+f_cur=mu;
+input = randn;
 for i=3:N
-    % Convert the difference of exponential to the actual input into the
-    % system
-    sysInput(i) = sysAmp*alphaFunction(i)*amp(i-1);
+    % Scale the evoked response by the system amplitude and a seperate
+    % amplitude scale determined 
+    sysInput(i) = sysAmp*respInput(i)*amp(i-1);
     
     % Update Ornstein-Uhlenbeck process frequency
-    ThisPeriod=ThisPeriod+Theta*(mu-ThisPeriod)+sigma*randn(1);
+    f_cur=f_cur+Theta*(mu-f_cur)+sigma*randn(1);
     
-    % system
-    RLast = r;
-    r=randn+sysInput(i);
-    w1=2*pi/(ThisPeriod);
-    c1(i)=r-(a*RLast-2*a*c1(i-1))*cos(w1)-a^2*c1(i-2);     
-    s1(i)=a*sin(w1)*RLast+2*a*s1(i-1)*cos(w1)-a^2*s1(i-2);
-    amp(i)=sqrt(c1(i)^2+s1(i)^2);
-    signal(i) = c1(i)+stimArt(i);
+    % Add white noise to the response input
+    inputLast = input;
+    input = randn+sysInput(i);
+    w=2*pi/(f_cur);
+    
+    % Calculate the decaying cosine and decaying sine output given the
+    % stimulatus input with white noise added
+    decay_cos(i)=input-(a*inputLast-2*a*decay_cos(i-1))*cos(w)-...
+        a^2*decay_cos(i-2);     
+    decay_sin(i)=a*sin(w)*inputLast+2*a*decay_sin(i-1)*cos(w)-...
+        a^2*decay_sin(i-2);
+    
+    % Update the amplitude (Don't really understand why this is done)
+    amp(i)=sqrt(decay_cos(i)^2+decay_sin(i)^2);
+    
+    % Add the stimulation artifact to the output of the decaying cosine
+    % function
+    signal(i) = decay_cos(i)+stimArt(i);
 end
 
 varargout{1} = signal;

@@ -1,84 +1,29 @@
 close all;
 
-% Simulation parameters
-N = 100000;         % Number of time points
-period = 10;        % Period of stimulation
-dt =.1;             % Time step
-Fs = (1/dt)*1000;   % sampling freq
-Ny = Fs/2;          % nyquist
+% Stimulation parameters
+N = 100000;         % Number of sample points
+T = 10;             % Period of stimulation, in sample points
+dt =.1;             % Time step, in ms
+pw = 5;             % Pulse width, in sample points
+IPI = 1000;         % Interpulse interval, in sample points
+stimAmp = 200;      % Amplitude of stimulation
 
-% Create stimulation waveform
-stim = zeros(N,1);
-stimOnsets = zeros(N,1);
-stimRespDel = 70;   % Stimulation response delay
-amp = 200;          % Amplitude of stimulation
-Int = 1000;         % Interpulse interval
-width = 5;          % Pulse width
-stimOnsets(Int+stimRespDel:Int:end) = 1;
-for i=1:width;
-    stim(Int+i-1:Int:end)=1;
-    stim(Int+i-1+width:Int:end)=-1;
-end;
-[b,a]=butter(2,[0.02 0.05],'bandpass');
-stimart = amp*filter(b,a,stim);
+% Response parameters
+respDelay = 70;     % Delay in evoked response after a stimulus has occured
+tRise = 20;         % Rising time constant for evoked response
+tFall = 16;         % Falling time constant for evoked response
 
-% Alpha function coefficient
-A = exp(-1/20);
-B = exp(-1/16);
+% Neural signal parameters
+sysAmp = 0.8;
 
-% Ornstein-Uhlenbeck process parameters
-mu = period/dt;             % Center frequency
-TC = period*20/dt;          % Time constant
-Theta=(1-exp(-1/TC));       % Smootheness of the process
-STD = period*0/dt;          % Standard deviation of the period
-sigma=STD*sqrt(Theta*dt);   % Determine the size of noise component
-DampTC = mu*1;              % Damped time constant
 
-% Decay rate of cosine signal
-a=exp(-1/DampTC);
+% Generate period stimultion
+[stim,stimArt,responseInput] = periodic_stimulation(N,dt,IPI,pw,stimAmp...
+    ,respDelay,tRise,tFall);
 
-% Generate noise input into the system
-noise=1*randn(N,1);
-
-% Output vectors
-c1=zeros(N,1);
-s1=zeros(N,1);
-amp = zeros(N,1);
-signal = zeros(N,1);
-AlphaInput = zeros(N,1);
-WobbleInput = zeros(N,1);
-WobbleStimAmp = 0.8;
-
-% actual simulation
-ThisPeriod=mu;
-r = randn;
-for i=3:N
-    % Difference of exponential
-    AlphaInput(i) = (A-B)*stimOnsets(i)+(A+B)*AlphaInput(i-1)-...
-        A*B*AlphaInput(i-2);
-    
-    % Convert the difference of exponential to the actual input into the
-    % system
-    WobbleInput(i) = WobbleStimAmp*AlphaInput(i)*amp(i-1);
-    
-    % Update Ornstein-Uhlenbeck process frequency
-    ThisPeriod=ThisPeriod+Theta*(mu-ThisPeriod)+sigma*randn(1);
-    
-    % system
-    RLast = r;
-    r=randn+WobbleInput(i);
-    w1=2*pi/(ThisPeriod);
-    c1(i)=r-(a*RLast-2*a*c1(i-1))*cos(w1)-a^2*c1(i-2);     
-    s1(i)=a*sin(w1)*RLast+2*a*s1(i-1)*cos(w1)-a^2*s1(i-2);
-    amp(i)=sqrt(c1(i)^2+s1(i)^2);
-    signal(i) = c1(i)+stimart(i);
-end;
-
-% subplot 211; hold on;
-% % plot(c1); hold on; plot(hpf_periodic_stim,'-r'); hold off;
-% plot(signal); plot(WobbleInput);
-% subplot 212
-% pwelch(c1,4096,512,4096, 1000/dt)
+% Generate simulated neural signal using "wobble" oscillator
+[nSignal,stimTime,sysInput] = WobbleOscillator(N,T,dt,stimArt,...
+    responseInput,sysAmp);
 
 %% Template filter
 StimOnsetTimes = find(stimOnsets)-stimRespDel;
