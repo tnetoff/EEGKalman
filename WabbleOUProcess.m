@@ -104,7 +104,7 @@ plot(template_filt_data,'-r'); hold off;
 title('Template Filter');
 
 H(2)= subplot(2,1,2); plot(stim,'-b'); hold on;
-plot(stim_input,'--r'); hold off;
+% plot(stim_input,'--r'); hold off;
 title('Stim Input');
 linkaxes(H,'x');
 
