@@ -1,4 +1,4 @@
-close all;
+close all; clc;
 
 % Stimulation parameters
 N = 100000;         % Number of sample points
@@ -16,13 +16,12 @@ tFall = 16;         % Falling time constant for evoked response
 % Neural signal parameters
 sysAmp = 0.8;
 
-
 % Generate period stimultion
-[stim,stimArt,responseInput] = periodic_stimulation(N,dt,IPI,pw,stimAmp...
+[stim,stimArt,stimTime,responseInput] = periodic_stimulation(N,dt,IPI,pw,stimAmp...
     ,respDelay,tRise,tFall);
 
 % Generate simulated neural signal using "wobble" oscillator
-[nSignal,stimTime,sysInput] = WobbleOscillator(N,T,dt,stimArt,...
+[nSignal,sysInput] = WobbleOscillator(N,T,dt,stimArt,...
     responseInput,sysAmp);
 
 %% Template filter

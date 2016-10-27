@@ -6,7 +6,7 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
 % Version: 1.0
-% Date Completed: v1.0 10/26/2016
+% Date Completed: v1.0 10/27/2016
 % DESCRIPTION:
 %   Using the inverse Z-transform of a decaying cosine function, a input
 %   and output is generated. 
@@ -79,7 +79,7 @@ for i=3:N
     signal(i) = decay_cos(i)+stimArt(i);
 end
 
+% Set output
 varargout{1} = signal;
-varargout{2} = stimTime;
-varargout{3} = stimWave;
+varargout{2} = sysInput;
 end
