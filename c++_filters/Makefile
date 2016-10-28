@@ -1,9 +1,9 @@
 
-PLUGIN_NAME = AdaptiveStimRemove
+PLUGIN_NAME = AdaptiveIIRStimRemove
 
-HEADERS = AdaptiveStimRemove.h
+HEADERS = AdaptiveIIRStimRemove.h
 
-SOURCES = AdaptiveStimRemove.cpp
+SOURCES = AdaptiveIIRStimRemove.cpp
 
 LIBS = 
 

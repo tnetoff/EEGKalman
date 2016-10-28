@@ -52,9 +52,9 @@ private:
   int Taps;
   
   // Filter variables
-  double * Weights;
-  double * StimHist;
-  double sigModel, filtSig;
+  double  Weights1, Weights2;
+  double  StimHist;
+  double  sigModel_init, sigModel, filtSig;
   
   // Input variables
   double Vm, Stim

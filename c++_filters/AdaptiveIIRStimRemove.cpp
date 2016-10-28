@@ -79,32 +79,42 @@ and the estimated signal is the final output, also called the filtered signal.
 void AdaptiveIIRStimRemove::execute(void)
 {
 	// Build estimated stimulation artifact
-  Vm = input(0);				// Recorded neural response voltage
-  Stim = input(1);				// Stimulation indicator
-  StimHist[count%Taps] = Stim;	// Keep rewriting the stimulation history array.
-								// This array will never be larger than the number of Taps
-  sigModel = 0.0;				// Initial value of modeled neural signal
-
-  // Build the neural signal model looking back Taps number of history points 
-  // and multiplying the stimulation history array by weights
-  for(int j = 0; i<Taps; i++)
-  {
-	sigModel += StimHist[(count-j)%Taps]*Weights[i];
-  }
-  
-  // Calculate the difference between the signal model and the neural signal
-  // The signal model will be 0's until there is stimulation in which case a stim artifact model
-  // is made. Thus subtracting it from the neural signal should remove the stimulation artifact
-  filtSig = Vm-sigModel;
-  
-  // Update the weights
-  for(int k = 0; i<Taps; i++)
-  {
-	Weights[k] += mu*StimHist[(count-k)%Taps]*filtSig;
-  }
-  output(0)=filtSig;
-  output(1)=sigModel;
-  count++;
+	Vm = input(0);					// Recorded neural response voltage
+	Stim = input(1);				// Stimulation indicator
+	StimHist[count%Taps] = Stim;	// Keep rewriting the stimulation history array.
+									// This array will never be larger than the number of Taps
+	sigModel_init[count%Taps] = 0.0;// Initial value of modeled neural signal at this time point
+	
+	// Build the inital neural signal model by looking back "Taps" number of history points 
+	// and multiplying the stimulation history array by the first weights
+	for(int i = 0; i<Taps; i++)
+	{
+		sigModel_init[count%Taps] += StimHist[(count-i)%Taps]*Weights1[i];
+	}
+	
+	// Refine the neural signal model by multiplying the signal model by the second set of weights
+	sigModel = sigModel_init
+	for (int j = 0; j<Taps; j++)
+	{
+		sigModel += sigModel_init[(count-j)%Taps]*Weights2[j];  
+	}
+	
+	// Calculate the difference between the signal model and the neural signal
+	// The signal model will be 0's until there is stimulation in which case a stim artifact model
+	// is made. Thus subtracting it from the neural signal should remove the stimulation artifact
+	filtSig = Vm-sigModel;
+	
+	// Update the weights
+	for(int k = 0; k<Taps; k++)
+	{
+		Weights1[k] += mu*StimHist[(count-k)%Taps]*filtSig;
+		Weights2[k] += mu*sigModel_init[(count-k)%Taps]*filtSig;
+	}
+	
+	// Set outputs and update counter variable
+	output(0)=filtSig;
+	output(1)=sigModel;
+	count++;
 }
 
 // Function is called when the module is created, modified, or paused.
@@ -140,12 +150,16 @@ void AdaptiveIIRStimRemove::update(DefaultGUIModel::update_flags_t flag)
 	
 	// Instantiate double arrays for filter variables
 	StimHist = new double [Taps];
-	Weights = new double [Taps];
+	Weights1 = new double [Taps];
+	Weights2 = new double [Taps];
+	sigModel_init = new double [Taps];
 	
 	// Initialize filter variable arrays
 	for(int i = 0; i<Taps; i++)
 	{ 
 		StimHist[i] = 0.0;
-		Weights[i] = 0.0;		
+		Weights1[i] = 0.0;		
+		Weights2[i] = 0.0;
+		sigModel_init[i] = 0.0;
 	} 
 }
