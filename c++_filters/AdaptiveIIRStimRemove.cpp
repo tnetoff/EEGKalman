@@ -7,7 +7,15 @@ Affiliation: University of Minnesota Department of Biomedical Engineering
 Author: Kenneth Louie
 
 Description: 
-
+	Implementation of an adaptive IIR filter for stimulation removal.
+Taking the history of stimulation, the filter will make an estimated 
+model of the stimuluation artifact using the first set of weights. The
+stimulation artifact model is further refined using a second set of weights.
+With the weights set to 0 initially, the error between the model and the 
+actual neural signal will be large. Using the error, the weights of the
+filter will be modified until it captures the stimulation artifact fairly
+well. 
+	
 Notes:
 
 Changelog:

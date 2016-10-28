@@ -1,23 +1,18 @@
 /*
 =========================================================================
-Module Name: AdaptiveStimRemove
-
+Module Name: AdaptiveIIRStimRemove
 Module Version: v1.0
 
-Date: 2011-10-07
+Affiliation: University of Minnesota Department of Biomedical Engineering
+Author: Kenneth Louie
 
-Created by: Theoden Netoff
-
-Description: This module detects spikes crossing a threshold. 0-below, 1-just crossed up, 2-above threshold, 3-just crossed down, 4-stayed above threshold for more than 100msec
-
-Analysis File: none
-
-References: none 
-
+Description: 
+	Header file for the adaptive IIR filter for stimulation removal.
+	
 Notes:
 
 Changelog:
-	-v1.0-Initial version of the module.
+	-2016/10/28 - v1.0 - Initial version of the module.
 
 =========================================================================
 */
