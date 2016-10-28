@@ -29,8 +29,7 @@ class AdaptiveStimRemove : public DefaultGUIModel
 public:
 
   AdaptiveStimRemove(void);
-  virtual
-  ~AdaptiveStimRemove(void);
+  virtual ~AdaptiveStimRemove(void);
 
   // the main function runs every time step, contains model logic
   virtual void
