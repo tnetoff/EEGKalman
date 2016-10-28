@@ -201,14 +201,14 @@ noise_vals.raw_data = 1e-10;
 % linkaxes(H,'x');
 
 
-% [iir_filt_data,err] = aIIR_filt(signal,fake_input,20);
-% figure; 
-% H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
-% H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
-% linkaxes(H,'x');
+[iir_filt_data,err] = aIIR_filt(signal,fake_input,20);
+figure; 
+H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+linkaxes(H,'x');
 
-% [fir_filt_data,err] = aFIR_filt(signal,fake_input,30);
-% figure; 
-% H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
-% H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
-% linkaxes(H,'x');
+[fir_filt_data,err] = aFIR_filt(signal,fake_input,30);
+figure; 
+H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+linkaxes(H,'x');
