@@ -14,7 +14,7 @@ function varargout = periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,...
 %                           points
 %           dt          [=] Time step of the simulation in ms
 %           IPI         [=] Interpulse interval
-%           pw          [=] Pulse width of the stimulus
+%           pw          [=] Pulse width of each phase the stimulus
 %           stimAmp     [=] Stimulation amplitude
 %           respDelay   [=] Evoked response delay after the stimulation is
 %                           turned on
@@ -60,15 +60,20 @@ responseInput = zeros(N,1);
 for i = 3:N
     % Calculate alpha function
     responseInput(i) = (A-B)*responseOnsets(i)+...
-        (A+B)*responseOnsets(i-1)- A*B*responseOnsets(i-2);
+        (A+B)*responseInput(i-1)- A*B*responseInput(i-2);
 end
 
 % Find stimulation times
 stimTime = find(responseOnsets)-respDelay;
 
+% Generate boolean stimulation vector the size of N
+stimVec = zeros(1,N);
+stimVec(stimTime) = 1;
+
 % Set output
 varargout{1} = stim;
 varargout{2} = stimArt;
 varargout{3} = stimTime;
-varargout{4} = responseInput;
+varargout{4} = stimVec;
+varargout{5} = responseInput;
 end
