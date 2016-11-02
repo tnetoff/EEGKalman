@@ -188,3 +188,27 @@ noise_vals.SA = 1e-1;
 noise_vals.ER = 5;
 noise_vals.raw_data = 1e-10;
 [FiltData,Artifact] = KalmanStimRemove(signal,fake_input,SA_Models{5},ER_Models{5},noise_vals);
+
+
+%% Run Filters
+
+% template_filt_data = template_filt(signal,StimOnsetTimes,stimRespDel,template);
+% figure;
+% H(1) = subplot(2,1,1);
+% plot(signal,'-b'); hold on; plot(template_filt_data,'-r'); hold off;
+% H(2)= subplot(2,1,2);
+% plot(WobbleInput);
+% linkaxes(H,'x');
+
+
+[iir_filt_data,err] = aIIR_filt(signal,fake_input,20);
+figure; 
+H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+linkaxes(H,'x');
+
+[fir_filt_data,err] = aFIR_filt(signal,fake_input,30);
+figure; 
+H(1) = subplot(2,1,1); plot(signal); hold on; plot(err); hold off;
+H(2) = subplot(2,1,2); plot(stim,'-b'); hold on; plot(fake_input,'--r'); hold off;
+linkaxes(H,'x');
