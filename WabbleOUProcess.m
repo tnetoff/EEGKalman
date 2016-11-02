@@ -1,33 +1,8 @@
  close all; clc;
+ 
+ load('Simulation_Data/Data.mat');
 
-% Stimulation parameters
-N = 100000;         % Number of sample points
-T = 10;             % Period of stimulation, in sample points
-dt =.1;             % Time step, in ms
-pw = 5;             % Pulse width, in sample points
-IPI = 1000;         % Interpulse interval, in sample points
-stimAmp = 200;      % Amplitude of stimulation
-
-% Response parameters
-respDelay = 150;    % Delay in evoked response after a stimulus has occured
-tRise = 20;         % Rising time constant for evoked response
-tFall = 16;         % Falling time constant for evoked response
-
-% Neural signal parameters
-sysAmp = 0.8;
-
-% seed the random number generator
-
-
-% Generate period stimultion
-[stim,stimArt,stimTime,stimVec,responseInput] = ...
-    periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,tRise,tFall);
-
-% Generate Poisson stimulation train
-[pStim,pStimArt,pStimTime,pStimVec,pResponseInput] = ...
-    poisson_stimulation(N,dt,pw,stimAmp,respDelay,tRise,tFall,250);
-
-% Generate simulated neural signal using periodic stimulation
+ % Generate simulated neural signal using periodic stimulation
 [nSignal1,sysInput1] = WobbleOscillator(N,T,dt,stimArt,...
     responseInput,sysAmp);
     

@@ -30,7 +30,7 @@ IPI = round(N/length(pStimTime));
 [stim,stimArt,stimTime,stimVec,responseInput] = ...
     periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,tRise,tFall);
 
-clear max_int min_int N mu_ISI_int
+clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 save('Data.mat');
