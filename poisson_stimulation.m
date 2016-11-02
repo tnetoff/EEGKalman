@@ -31,11 +31,11 @@ function varargout = poisson_stimulation(N,dt,pw,stimAmp,respDelay,...
 Fs = (1/dt)*1000;
 
 % Create stimulation waveform
-stim = zeros(N,1);                  % Output vector
+stim = zeros(N,1);  % Output vector
 stimTime(1) = 1 + floor(-AvgInterval*(log(rand()))/dt);
 while stimTime(end)+2*pw < length(stim) % Create bi-phasic stimulus
     stim(stimTime(end):stimTime(end)+pw) = 1;
-    stim(stimTime(end)+pw:stimTime(end)+2*pw) = -1;
+    stim(stimTime(end)+pw:stimTime(end)+2*pw-1) = -1;
     stimTime(end+1) = stimTime(end) + 2*pw;
     stimTime(end) = stimTime(end) + floor(-AvgInterval*(log(rand()))/dt);
     if stimTime(end) > length(stim)
@@ -51,6 +51,9 @@ wc1 = 2*100/Fs; wc2 = 2*500/Fs;
 stimArt = stimAmp*filter(b,a,stim);
 
 % Create response waveform
+if isempty(respDelay)
+    respDelay = min(diff(stimTime));
+end
 responseOnsets = zeros(N,1);
 responseOnsets(stimTime+respDelay) = 1;
 
@@ -82,5 +85,5 @@ varargout{2} = stimArt;
 varargout{3} = stimTime;
 varargout{4} = stimVec;
 varargout{5} = responseInput;
+varargout{6} = respDelay;
 end
-

@@ -1,0 +1,36 @@
+clear all; close all; clc;
+
+% Stimulation parameters
+N = 1000000;        % Number of sample points
+T = 10;             % Period of stimulation, in sample points
+dt =.1;             % Time step, in ms
+pw = 5;             % Pulse width, in sample points
+stimAmp = 200;      % Amplitude of stimulation
+mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
+
+% Response parameters
+tRise = 20;         % Rising time constant for evoked response
+tFall = 16;         % Falling time constant for evoked response
+
+% Neural signal parameters
+sysAmp = 0.8;
+
+% Generate Poisson stimulation train
+[pStim,pStimArt,pStimTime,pStimVec,pResponseInput,respDelay] = ...
+    poisson_stimulation(N,dt,pw,stimAmp,[],tRise,tFall,mu_ISI_int);
+
+max_int = round(max(diff(pStimTime))*dt);
+min_int = round(min(diff(pStimTime))*dt);
+
+figure;
+hist(diff(pStimTime)*dt,linspace(min_int,max_int,max_int-min_int));
+
+% Generate period stimultion
+IPI = round(N/length(pStimTime));
+[stim,stimArt,stimTime,stimVec,responseInput] = ...
+    periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,tRise,tFall);
+
+clear max_int min_int N mu_ISI_int
+
+save_data = input('Save data? [0] = no, [1] = yes\n');
+save('Data.mat');
