@@ -51,6 +51,7 @@ wc1 = 2*100/Fs; wc2 = 2*500/Fs;
 stimArt = stimAmp*filter(b,a,stim);
 
 % Create response waveform
+fprintf('Smallest ISI of Poisson train: %d\n',min(diff(stimTime)));
 if isempty(respDelay)
     respDelay = min(diff(stimTime));
 end
