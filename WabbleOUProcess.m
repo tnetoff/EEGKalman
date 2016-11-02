@@ -200,7 +200,7 @@ hold all;
 plot(template,'linewidth',3); 
 hold off;
 
-SR = length(StimResp);
+SR = size(StimResp,2);
 M = ceil(SR/2) - 1;
 H = hankel(template(2:M+1),template(M+1:2*M+1));
 H_hat = H(:,1:end-1);
@@ -220,16 +220,17 @@ plot(1:M,s_vals_est,'o-');
 
 % Build Model of Stimulus Artifact
 MdlOrders = 3:7;
+Fs = (1/dt)*1000;
 SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
 
 % Acquire Stimulus Artifact for Evoked Response model
-k = respDel;
-g = respDel*3.5;
+k = respDelay;
+g = respDelay*3.5;
 StimResp = zeros(length(stimTime),g-k);
 mu_s = mean(nSignals{2});
 mu_u = mean(stimArt);
 y = nSignals{2} - mu_s;
-for i=1:length(stimTime)
+for i=1:length(stimTime)-3
     StimResp(i,:)=y(stimTime(i)+k:stimTime(i)+g-1);
 end;
 template = mean(StimResp,1);
@@ -239,7 +240,7 @@ hold all;
 plot(template,'linewidth',3); 
 hold off;
 
-SR = length(StimResp);
+SR = size(StimResp,2);
 M = ceil(SR/2) - 1;
 H = hankel(template(2:M+1),template(M+1:2*M+1));
 H_hat = H(:,1:end-1);
@@ -262,10 +263,10 @@ MdlOrders = 3:5;
 ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
 
 % Run Kalman Filter
-noise_vals.SA = 1e-1;
+noise_vals.SA = 1e-10;
 noise_vals.ER = 5;
-noise_vals.raw_data = 1e-10;
-[FiltData,Artifact] = KalmanStimRemove(signal,fake_input,SA_Models{5},...
+noise_vals.raw_data = 1;
+[FiltData,Artifact] = KalmanStimRemove(nSignals{2},stim,SA_Models{5},...
     ER_Models{5},noise_vals);
 
 
