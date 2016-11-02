@@ -5,8 +5,9 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 1.0
-% Date Completed: v1.0 10/27/2016
+% Version: 1.1
+% Date Completed:   v1.0 10/27/2016
+%                   v1.1 11/02/2016
 % DESCRIPTION:
 %   Using the inverse Z-transform of a decaying cosine function, a input
 %   and output is generated. 
