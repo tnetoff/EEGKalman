@@ -185,89 +185,30 @@ title('Adaptive FIR filter - Poisson Input');
 
 %% Kalman Filter
 % PERIODIC INPUT
-% Acquire Stimulus Artifact for stimulus model
-StimResp = zeros(length(stimTime),respDelay);
-mu_s = mean(nSignals{2});
-mu_u = mean(stimArt);
-y = nSignals{2} - mu_s;
-for i=1:length(stimTime)
-    StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
-end;
-template = mean(StimResp,1);
-figure(101);clf;
-plot(StimResp');
-hold all;
-plot(template,'linewidth',3); 
-hold off;
+[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{2},stimTime,stimVec,...
+    stimArt,(1/dt)*1000,respDelay);
+figure; 
+plot(nSignals{2},'-r'); hold on;
+plot(kalman_filt_sig,'-b');
+plot(kalman_stim_art,'-g'); hold off
+leg_hand = legend('Raw Signal','Filtered Signal',...
+    'Stimulus Artifact Model');
+set(leg_hand,'box','off');
+set(gca,'box','off','tickdir','out');
+title('Kalman filter - Periodic Input');
 
-SR = size(StimResp,2);
-M = ceil(SR/2) - 1;
-H = hankel(template(2:M+1),template(M+1:2*M+1));
-H_hat = H(:,1:end-1);
-Hs_hat = H(:,2:end);
-
-[U_hat,S_hat,V_hat] = svd(H_hat);
-s_vals_est = diag(S_hat);
-
-data.U = U_hat;
-data.S = S_hat;
-data.V = V_hat;
-data.Hs = Hs_hat;
-
-% Plot Signular Values to determine best model order
-figure(3);clf;
-plot(1:M,s_vals_est,'o-');
-
-% Build Model of Stimulus Artifact
-MdlOrders = 3:7;
-Fs = (1/dt)*1000;
-SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
-
-% Acquire Stimulus Artifact for Evoked Response model
-k = respDelay;
-g = respDelay*3.5;
-StimResp = zeros(length(stimTime),g-k);
-mu_s = mean(nSignals{2});
-mu_u = mean(stimArt);
-y = nSignals{2} - mu_s;
-for i=1:length(stimTime)-3
-    StimResp(i,:)=y(stimTime(i)+k:stimTime(i)+g-1);
-end;
-template = mean(StimResp,1);
-figure(102);clf;
-plot(StimResp');
-hold all;
-plot(template,'linewidth',3); 
-hold off;
-
-SR = size(StimResp,2);
-M = ceil(SR/2) - 1;
-H = hankel(template(2:M+1),template(M+1:2*M+1));
-H_hat = H(:,1:end-1);
-Hs_hat = H(:,2:end);
-
-[U_hat,S_hat,V_hat] = svd(H_hat);
-s_vals_est = diag(S_hat);
-
-data.U = U_hat;
-data.S = S_hat;
-data.V = V_hat;
-data.Hs = Hs_hat;
-
-% Plot Signular Values to determine best model order
-figure(3);clf;
-plot(1:M,s_vals_est,'o-')
-
-% Build Model for Evoked Response
-MdlOrders = 3:5;
-ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,template,MdlOrders);
-
-% Run Kalman Filter
-noise_vals.SA = 1e-10;
-noise_vals.ER = 5;
-noise_vals.raw_data = 1;
-[FiltData,Artifact] = KalmanStimRemove(nSignals{2},stim,SA_Models{5},...
-    ER_Models{5},noise_vals);
+% POISSON INPUT
+[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{3},stimTime,stimVec,...
+    stimArt,(1/dt)*1000,respDelay);
+figure; 
+plot(nSignals{3},'-r'); hold on;
+plot(kalman_filt_sig,'-b');
+plot(kalman_stim_art,'-g'); hold off
+leg_hand = legend('Raw Signal','Filtered Signal',...
+    'Stimulus Artifact Model');
+set(leg_hand,'box','off');
+set(gca,'box','off','tickdir','out');
+title('Kalman filter - Periodic Input');
 
 
 %% Printing
