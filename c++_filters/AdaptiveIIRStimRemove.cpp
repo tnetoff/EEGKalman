@@ -49,7 +49,7 @@ static DefaultGUIModel::variable_t vars[] =
 	//PARAMETERS
     { "mu", "Learning Rate",DefaultGUIModel::PARAMETER | DefaultGUIModel::DOUBLE,},
     { "Taps", "Number of Delay Taps",DefaultGUIModel::PARAMETER | DefaultGUIModel::DOUBLE,},
-}
+};
 
 // Necessary variable to be passed into the constructor
 static size_t num_vars = sizeof(vars)/sizeof(DefaultGUIModel::variable_t);

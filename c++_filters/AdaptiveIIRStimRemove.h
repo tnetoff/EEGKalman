@@ -52,5 +52,5 @@ private:
   double  sigModel_init, sigModel, filtSig;
   
   // Input variables
-  double Vm, Stim
+  double Vm, Stim;
 };
