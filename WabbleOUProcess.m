@@ -24,11 +24,11 @@ rng('default'); % Seed rng
 nSignals = {nSignal,nSignal_period,nSignal_poisson};
 sysInpus = {sysInput,sysInput_period,sysInput_poisson};
 
-% % Plot PSD of simulated neural signals
-% plotPSD(nSignals,(1/dt)*1000,512,256,[]);
-% title('Power Spectral Density - Neural Signal');
-% leg_hand = legend('No Input','Periodic Input','Poisson Input');
-% set(leg_hand,'box','off');
+% Plot PSD of simulated neural signals
+plotPSD(nSignals,(1/dt)*1000,512,256,[]);
+title('Power Spectral Density - Neural Signal');
+leg_hand = legend('No Input','Periodic Input','Poisson Input');
+set(leg_hand,'box','off');
 
 %% Comb filter
 comb_filt_sig = cell(1,length(nSignals)-1);
@@ -58,13 +58,13 @@ plot(sysInput_poisson);
 title('Poisson Input');
 linkaxes(h,'x');
 
-% % Plot PSD of filtered neural signals
-% nSignals_comb = {nSignals{1},comb_filt_sig{1},comb_filt_sig{2}};
-% plotPSD(nSignals_comb,(1/dt)*1000,512,256,[]);
-% title('Power Spectral Density - Comb Filter');
-% leg_hand = legend('No Input','Periodic Input','Poisson Input');
-% set(leg_hand,'box','off');
-% clear comb_filt_sig;
+% Plot PSD of filtered neural signals
+nSignals_comb = {nSignals{1},comb_filt_sig{1},comb_filt_sig{2}};
+plotPSD(nSignals_comb,(1/dt)*1000,512,256,[]);
+title('Power Spectral Density - Comb Filter');
+leg_hand = legend('No Input','Periodic Input','Poisson Input');
+set(leg_hand,'box','off');
+clear comb_filt_sig;
 
 %% Template filter
 template = cell(1,2);
@@ -108,13 +108,13 @@ set(leg_hand,'box','off');
 linkaxes(H,'x');
 
 % Plot PSD of filtered neural signals
-% nSignals_template = {nSignals{1},...
-%     template_filt_sig{1},template_filt_sig{2}};
-% plotPSD(nSignals_template,(1/dt)*1000,512,256,[]);
-% title('Power Spectral Density - Template Filter');
-% leg_hand = legend('No Input','Periodic Input','Poisson Input');
-% set(leg_hand,'box','off');
-% clear template_filt_sig;
+nSignals_template = {nSignals{1},...
+    template_filt_sig{1},template_filt_sig{2}};
+plotPSD(nSignals_template,(1/dt)*1000,512,256,[]);
+title('Power Spectral Density - Template Filter');
+leg_hand = legend('No Input','Periodic Input','Poisson Input');
+set(leg_hand,'box','off');
+clear template_filt_sig;
 
 %% IIR filter
 order_IIR = 30; LR_IIR = 0.001;
@@ -147,23 +147,24 @@ title('Adaptive IIR filter - Poisson Input');
 set(gca,'box','off','tickdir','out');
 
 % Plot PSD of filtered neural signals
-% plotPSD(nSignals_IIR,(1/dt)*1000,512,256,[]);
-% title('Power Spectral Density - Adaptive IIR Filter');
-% leg_hand = legend('No Input','Periodic Input','Poisson Input');
-% set(leg_hand,'box','off');
+plotPSD(nSignals_IIR,(1/dt)*1000,512,256,[]);
+title('Power Spectral Density - Adaptive IIR Filter');
+leg_hand = legend('No Input','Periodic Input','Poisson Input');
+set(leg_hand,'box','off');
 
 %% FIR filter
-order_FIR = 30; LR_FIR = 0.09;
+order_FIR = 50; LR_FIR = 0.09;
 nSignals_FIR = cell(1,3);
 nSignals_FIR{1} = nSignals{1};
-[~,FIR_filt_sig] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
+[stim_est,FIR_filt_sig] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
 nSignals_FIR{2} = FIR_filt_sig;
 [~,FIR_filt_sig] = aFIR_filt(nSignals{3},pStimVec,order_FIR,LR_FIR);
 nSignals_FIR{3} = FIR_filt_sig;
 
 figure;
 plot(nSignals{2},'-r'); hold on;
-plot(nSignals_FIR{2},'-b'); hold off;
+plot(nSignals_FIR{2},'-b');
+plot(stim_est,'-g'); hold off;
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off');
 title('Adaptive FIR filter - Periodic Input');
@@ -178,15 +179,19 @@ set(gca,'box','off','tickdir','out');
 title('Adaptive FIR filter - Poisson Input');
 
 % Plot PSD of filtered neural signals
-% plotPSD(nSignals_FIR,(1/dt)*1000,512,256,[]);
-% title('Power Spectral Density - Adaptive FIR Filter');
-% leg_hand = legend('No Input','Periodic Input','Poisson Input');
-% set(leg_hand,'box','off');
+plotPSD(nSignals_FIR,(1/dt)*1000,512,256,[]);
+title('Power Spectral Density - Adaptive FIR Filter');
+leg_hand = legend('No Input','Periodic Input','Poisson Input');
+set(leg_hand,'box','off');
 
 %% Kalman Filter
+nSignals_Kalman = cell(1,3);
+nSignals_Kalman{1} = nSignals{1};
+
 % PERIODIC INPUT
 [kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{2},stimTime,stimVec,...
-    stimArt,(1/dt)*1000,respDelay);
+    stimArt,(1/dt)*1000,respDelay+20);
+nSignals_Kalman{2} = kalman_filt_sig;
 figure; 
 plot(nSignals{2},'-r'); hold on;
 plot(kalman_filt_sig,'-b');
@@ -198,8 +203,9 @@ set(gca,'box','off','tickdir','out');
 title('Kalman filter - Periodic Input');
 
 % POISSON INPUT
-[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{3},stimTime,stimVec,...
-    stimArt,(1/dt)*1000,respDelay);
+[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{3},...
+    pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
+nSignals_Kalman{3} = kalman_filt_sig;
 figure; 
 plot(nSignals{3},'-r'); hold on;
 plot(kalman_filt_sig,'-b');
@@ -208,8 +214,41 @@ leg_hand = legend('Raw Signal','Filtered Signal',...
     'Stimulus Artifact Model');
 set(leg_hand,'box','off');
 set(gca,'box','off','tickdir','out');
-title('Kalman filter - Periodic Input');
+title('Kalman filter - Poisson Input');
 
+% Plot PSD of filtered neural signals
+plotPSD(nSignals_Kalman,(1/dt)*1000,512,256,[]);
+title('Power Spectral Density - Kalman Filter');
+leg_hand = legend('No Input','Periodic Input','Poisson Input');
+set(leg_hand,'box','off');
+
+% Plot spectrograms
+figure; 
+h(1) = subplot(3,1,1);
+[s,f,t,p] = spectrogram(nSignals_Kalman{1},512,256,0:500,(1/dt)*1000);
+imagesc(t,f,10*log10(p),[-100 20]);
+colorbar;
+xlabel('Time'); ylabel('Frequency');
+set(gca,'Ydir','norm','ylim',[0 500]);
+title('Wobble Oscillator - No Input');
+
+h(2) = subplot(3,1,2);
+[s,f,t,p] = spectrogram(nSignals_Kalman{2},512,256,0:500,(1/dt)*1000);
+imagesc(t,f,10*log10(p),[-100 20]);
+colorbar;
+xlabel('Time'); ylabel('Frequency');
+set(gca,'Ydir','norm','ylim',[0 500]);
+title('Wobble Oscillator - Periodic Input');
+
+h(3) = subplot(3,1,3);
+[s,f,t,p] = spectrogram(nSignals_Kalman{3},512,256,0:500,(1/dt)*1000);
+imagesc(t,f,10*log10(p),[-100 20]);
+colorbar;
+xlabel('Time'); ylabel('Frequency');
+set(gca,'Ydir','norm','ylim',[0 500]);
+title('Wobble Oscillator - Poisson Input');
+
+linkaxes(h,'xy');
 
 %% Printing
 figure_format;

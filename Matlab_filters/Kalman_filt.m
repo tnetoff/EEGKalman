@@ -8,7 +8,7 @@ StimResp = zeros(length(stimTime),respDelay);
 mu_s = mean(raw_sign);
 mu_u = mean(stimArt);
 y = raw_sign - mu_s;
-for i=1:length(stimTime)
+for i=1:length(stimTime)-3
     StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
 end;
 stimTemplate = mean(StimResp,1);
