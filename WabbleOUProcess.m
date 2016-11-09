@@ -30,6 +30,10 @@ title('Power Spectral Density - Neural Signal');
 leg_hand = legend('No Input','Periodic Input','Poisson Input');
 set(leg_hand,'box','off');
 
+% RMSE vector
+RMSE_period = zeros(1,5);
+RMSE_poisson = zeros(1,5);
+
 %% Comb filter
 comb_filt_sig = cell(1,length(nSignals)-1);
 for i = 1:length(nSignals)-1
@@ -44,13 +48,12 @@ leg_hand = legend('Raw Periodic Input Signal','Filtered Signal');
 set(leg_hand,'box','off');
 h(2) = subplot(2,2,3);
 plot(sysInput_period);
+title('Periodic Input');
 ylabel('Input','fontsize',14);
-
 
 g(1) = subplot(2,2,2);
 plot(nSignals{3},'-r'); hold on;
 plot(comb_filt_sig{2},'-b'); hold off;
-title('Periodic Input');
 leg_hand = legend('Raw Poisson Input Signal','Filtered Signal');
 set(leg_hand,'box','off');
 g(2) = subplot(2,2,4);
@@ -59,11 +62,18 @@ title('Poisson Input');
 linkaxes(h,'x');
 
 % Plot PSD of filtered neural signals
-nSignals_comb = {nSignals{1},comb_filt_sig{1},comb_filt_sig{2}};
+nSignals_comb = {nSignals{1},nSignals{2},comb_filt_sig{1},...
+    nSignals{3},comb_filt_sig{2}};
 plotPSD(nSignals_comb,(1/dt)*1000,512,256,[]);
 title('Power Spectral Density - Comb Filter');
-leg_hand = legend('No Input','Periodic Input','Poisson Input');
+leg_hand = legend('No Input','Periodic Input',...
+    'Filtered Periodic Input','Poisson Input','Filtered Poisson Input');
 set(leg_hand,'box','off');
+
+% Calculate root mean square error
+RMSE_period(1) = RMSE(nSignals_comb{1}(120000:end),nSignals_comb{3}(120000:end));
+RMSE_poisson(1) = RMSE(nSignals_comb{1}(120000:end),nSignals_comb{5}(120000:end));
+
 clear comb_filt_sig;
 
 %% Template filter
@@ -85,9 +95,9 @@ end
 template{2} = mean(StimResp,1);
 
 % Apply template filter
-template_filt_sig{1} = template_filt(nSignals{2},stimTime,...
+template_filt_sig{1} = template_filt(nSignals{1},stimTime,...
     respDelay,template{1});
-template_filt_sig{2} = template_filt(nSignals{3},pStimTime,...
+template_filt_sig{2} = template_filt(nSignals{1},pStimTime,...
     respDelay,template{2});
 
 figure;
@@ -108,12 +118,18 @@ set(leg_hand,'box','off');
 linkaxes(H,'x');
 
 % Plot PSD of filtered neural signals
-nSignals_template = {nSignals{1},...
-    template_filt_sig{1},template_filt_sig{2}};
+nSignals_template = {nSignals{1},nSignals{2},template_filt_sig{1},...
+    nSignals{3},template_filt_sig{2}};
 plotPSD(nSignals_template,(1/dt)*1000,512,256,[]);
 title('Power Spectral Density - Template Filter');
-leg_hand = legend('No Input','Periodic Input','Poisson Input');
+leg_hand = legend('No Input','Periodic Input',...
+    'Filtered Periodic Input','Poisson Input','Filtered Poisson Input');
 set(leg_hand,'box','off');
+
+% Calculate root mean square error
+RMSE_period(2) = RMSE(nSignals_template{1}(120000:end),nSignals_template{3}(120000:end));
+RMSE_poisson(2) = RMSE(nSignals_template{1}(120000:end),nSignals_template{5}(120000:end));
+
 clear template_filt_sig;
 
 %% IIR filter
@@ -123,16 +139,18 @@ nSignals_IIR{1} = nSignals{1};
 
 % Periodic stim
 [~,IIR_filt_sig] = aIIR_filt(nSignals{2},stimVec,order_IIR,LR_IIR);
-nSignals_IIR{2} = IIR_filt_sig;
+nSignals_IIR{2} = nSignals{2};
+nSignals_IIR{3} = IIR_filt_sig;
 
 % Poisson stim
 [~,IIR_filt_sig] = aIIR_filt(nSignals{3},pStimVec,order_IIR,LR_IIR);
-nSignals_IIR{3} = IIR_filt_sig;
+nSignals_IIR{4} = nSignals{3};
+nSignals_IIR{5} = IIR_filt_sig;
 
 % Plot periodic results
 figure;
 plot(nSignals{2},'-r'); hold on;
-plot(nSignals_IIR{2},'-b'); hold off; 
+plot(nSignals_IIR{3},'-b'); hold off; 
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off');
 title('Adaptive IIR filter - Periodic Input');
@@ -140,7 +158,7 @@ set(gca,'box','off','tickdir','out');
 
 figure;
 plot(nSignals{3},'-r'); hold on;
-plot(nSignals_IIR{3},'-b'); hold off; 
+plot(nSignals_IIR{5},'-b'); hold off; 
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off');
 title('Adaptive IIR filter - Poisson Input');
@@ -149,22 +167,29 @@ set(gca,'box','off','tickdir','out');
 % Plot PSD of filtered neural signals
 plotPSD(nSignals_IIR,(1/dt)*1000,512,256,[]);
 title('Power Spectral Density - Adaptive IIR Filter');
-leg_hand = legend('No Input','Periodic Input','Poisson Input');
+leg_hand = legend('No Input','Periodic Input',...
+    'Filtered Periodic Input','Poisson Input','Filtered Poisson Input');
 set(leg_hand,'box','off');
+
+% Calculate root mean square error
+RMSE_period(3) = RMSE(nSignals_IIR{1}(120000:end),nSignals_IIR{3}(120000:end));
+RMSE_poisson(3) = RMSE(nSignals_IIR{1}(120000:end),nSignals_IIR{5}(120000:end));
 
 %% FIR filter
 order_FIR = 50; LR_FIR = 0.09;
 nSignals_FIR = cell(1,3);
 nSignals_FIR{1} = nSignals{1};
 [stim_est,FIR_filt_sig] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
-nSignals_FIR{2} = FIR_filt_sig;
-[~,FIR_filt_sig] = aFIR_filt(nSignals{3},pStimVec,order_FIR,LR_FIR);
+nSignals_FIR{2} = nSignals{2};
 nSignals_FIR{3} = FIR_filt_sig;
+[~,FIR_filt_sig] = aFIR_filt(nSignals{3},pStimVec,order_FIR,LR_FIR);
+nSignals_FIR{4} = nSignals{3};
+nSignals_FIR{5} = FIR_filt_sig;
 
 figure;
 plot(nSignals{2},'-r'); hold on;
-plot(nSignals_FIR{2},'-b');
-plot(stim_est,'-g'); hold off;
+plot(nSignals_FIR{3},'-b'); hold off;
+% plot(stim_est,'-g'); hold off;
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off');
 title('Adaptive FIR filter - Periodic Input');
@@ -172,7 +197,7 @@ set(gca,'box','off','tickdir','out');
 
 figure;
 plot(nSignals{3},'-r'); hold on;
-plot(nSignals_FIR{3},'-b'); hold off;
+plot(nSignals_FIR{5},'-b'); hold off;
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off');
 set(gca,'box','off','tickdir','out');
@@ -181,17 +206,23 @@ title('Adaptive FIR filter - Poisson Input');
 % Plot PSD of filtered neural signals
 plotPSD(nSignals_FIR,(1/dt)*1000,512,256,[]);
 title('Power Spectral Density - Adaptive FIR Filter');
-leg_hand = legend('No Input','Periodic Input','Poisson Input');
+leg_hand = legend('No Input','Periodic Input',...
+    'Filtered Periodic Input','Poisson Input','Filtered Poisson Input');
 set(leg_hand,'box','off');
+
+% Calculate root mean square error
+RMSE_period(4) = RMSE(nSignals_FIR{1}(120000:end),nSignals_FIR{3}(120000:end));
+RMSE_poisson(4) = RMSE(nSignals_FIR{1}(120000:end),nSignals_FIR{5}(120000:end));
 
 %% Kalman Filter
 nSignals_Kalman = cell(1,3);
 nSignals_Kalman{1} = nSignals{1};
 
 % PERIODIC INPUT
-[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{2},stimTime,stimVec,...
-    stimArt,(1/dt)*1000,respDelay+20);
-nSignals_Kalman{2} = kalman_filt_sig;
+[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{2},stimTime,...
+    stimVec,stimArt,(1/dt)*1000,respDelay+20);
+nSignals_Kalman{2} = nSignals{2};
+nSignals_Kalman{3} = kalman_filt_sig;
 figure; 
 plot(nSignals{2},'-r'); hold on;
 plot(kalman_filt_sig,'-b');
@@ -205,7 +236,8 @@ title('Kalman filter - Periodic Input');
 % POISSON INPUT
 [kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{3},...
     pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
-nSignals_Kalman{3} = kalman_filt_sig;
+nSignals_Kalman{4} = nSignals{3};
+nSignals_Kalman{5} = kalman_filt_sig;
 figure; 
 plot(nSignals{3},'-r'); hold on;
 plot(kalman_filt_sig,'-b');
@@ -219,7 +251,8 @@ title('Kalman filter - Poisson Input');
 % Plot PSD of filtered neural signals
 plotPSD(nSignals_Kalman,(1/dt)*1000,512,256,[]);
 title('Power Spectral Density - Kalman Filter');
-leg_hand = legend('No Input','Periodic Input','Poisson Input');
+leg_hand = legend('No Input','Periodic Input',...
+    'Filtered Periodic Input','Poisson Input','Filtered Poisson Input');
 set(leg_hand,'box','off');
 
 % Plot spectrograms
@@ -233,22 +266,35 @@ set(gca,'Ydir','norm','ylim',[0 500]);
 title('Wobble Oscillator - No Input');
 
 h(2) = subplot(3,1,2);
-[s,f,t,p] = spectrogram(nSignals_Kalman{2},512,256,0:500,(1/dt)*1000);
-imagesc(t,f,10*log10(p),[-100 20]);
-colorbar;
-xlabel('Time'); ylabel('Frequency');
-set(gca,'Ydir','norm','ylim',[0 500]);
-title('Wobble Oscillator - Periodic Input');
-
-h(3) = subplot(3,1,3);
 [s,f,t,p] = spectrogram(nSignals_Kalman{3},512,256,0:500,(1/dt)*1000);
 imagesc(t,f,10*log10(p),[-100 20]);
 colorbar;
 xlabel('Time'); ylabel('Frequency');
 set(gca,'Ydir','norm','ylim',[0 500]);
-title('Wobble Oscillator - Poisson Input');
+title('Wobble Oscillator - Kalman Filtered Periodic Input');
 
+h(3) = subplot(3,1,3);
+[s,f,t,p] = spectrogram(nSignals_Kalman{5},512,256,0:500,(1/dt)*1000);
+imagesc(t,f,10*log10(p),[-100 20]);
+colorbar;
+xlabel('Time'); ylabel('Frequency');
+set(gca,'Ydir','norm','ylim',[0 500]);
+title('Wobble Oscillator - Kalman Filtered Poisson Input');
 linkaxes(h,'xy');
+
+% Calculate root mean square error
+RMSE_period(5) = RMSE(nSignals_Kalman{1}(120000:end),nSignals_Kalman{3}(120000:end));
+RMSE_poisson(5) = RMSE(nSignals_Kalman{1}(120000:end),nSignals_Kalman{5}(120000:end));
+
+%% Plot RMSE
+figure;
+plot(1:5,RMSE_period,'ob','Linewidth',2); hold on;
+plot(1:5,RMSE_poisson,'or','Linewidth',2); hold off
+
+xlabel('Algorithm','fontsize',14); ylabel('RMSE','fontsize',14);
+leg_hand = legend('Periodic','Poisson');
+set(gca,'XTick',1:5,'Xticklabel',{'Comb','Template','IIR','FIR','Kalman'});
+grid minor
 
 %% Printing
 figure_format;

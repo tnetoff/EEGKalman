@@ -29,8 +29,8 @@ data.V = V_hat;
 data.Hs = Hs_hat;
 
 % Plot Signular Values to determine best model order
-figure(3);clf;
-plot(1:M,s_vals_est,'o-');
+% figure;
+% plot(1:M,s_vals_est,'o-');
 
 % Build Model of Stimulus Artifact
 MdlOrders = 3:7;
@@ -65,8 +65,8 @@ data.V = V_hat;
 data.Hs = Hs_hat;
 
 % Plot Signular Values to determine best model order
-figure(3);clf;
-plot(1:M,s_vals_est,'o-')
+% figure;
+% plot(1:M,s_vals_est,'o-')
 
 % Build Model for Evoked Response
 MdlOrders = 3:5;

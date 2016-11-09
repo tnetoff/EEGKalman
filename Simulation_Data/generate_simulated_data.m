@@ -36,5 +36,5 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 if save_data
-    save('Data.mat');
+    save('Data2.mat');
 end

@@ -15,13 +15,17 @@ function filt_sig = comb_filt(raw_sig,Ts)
 
 v_prev = raw_sig(1:Ts);
 filt_sig = v_prev;
-for i = 1:(length(raw_sig)/Ts)-1
+for i = 1:round(length(raw_sig)/Ts)-1
     % apply comb
     v_cur = raw_sig(Ts*i+1:Ts*(i+1));
     filt_sig = [filt_sig;v_cur-v_prev];
     
     % Update v_prev
     v_prev = v_cur;
+end
+
+if length(filt_sig)~=length(raw_sig)
+    filt_sig = [filt_sig;raw_sig(length(filt_sig)+1:end)];
 end
 
 end
