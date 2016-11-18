@@ -25,7 +25,25 @@ rng('default'); % Seed rng
 
 % Store all oscillations in a cell variable
 nSignals = {nSignal,nSignal_period,nSignal_poisson};
-sysInpus = {sysInput,sysInput_period,sysInput_poisson};
+sysInputs = {sysInput,sysInput_period,sysInput_poisson};
+
+% Plot output and input trace examples
+figure; hold on;
+h(1) = subplot(2,2,1); plot(time,nSignal_period,'-k');
+ylabel('Output, A.U.','fontsize',14);
+title('Periodic Stimulation');
+set(gca,'ylim',[-110 130]);
+h(2) = subplot(2,2,3); plot(time,sysInput_period,'-k');
+xlabel('Time, s','fontsize',14);
+ylabel('Input, A.U','fontsize',14);
+h(3) = subplot(2,2,2); plot(time,nSignal_poisson,'-k');
+title('Poisson Stimulation');
+set(gca,'ylim',[-110 130]);
+h(4) = subplot(2,2,4); plot(time,sysInput_poisson,'-k');
+xlabel('Time, s','fontsize',14);
+hold off;
+linkaxes(h,'x');
+set(gca','xlim',[16 17]);
 
 % Plot PSD of simulated neural signals
 plotPSD(nSignals,(1/dt)*1000,512,256,[]);
@@ -43,29 +61,24 @@ for i = 1:length(nSignals)-1
     comb_filt_sig{i} = comb_filt(nSignals{i},IPI);
 end
 figure;
-h(1) = subplot(2,2,1);
+subplot(2,1,1);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,comb_filt_sig{1},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
-leg_hand = legend('Raw Periodic Input Signal','Filtered Signal');
+title({'Comb Filter';'Periodic Input'});
+leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[16 17],'ylim',[-110,100]);
-h(2) = subplot(2,2,3);
-plot(time,sysInput_period);
-title('Periodic Input');
-ylabel('Input','fontsize',14);
-linkaxes(h,'x');
+set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
-g(1) = subplot(2,2,2);
+subplot(2,1,2);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,comb_filt_sig{2},'-b'); hold off;
-leg_hand = legend('Raw Poisson Input Signal','Filtered Signal');
-set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[16 17],'ylim',[-110,100]);
-g(2) = subplot(2,2,4);
-plot(time,sysInput_poisson);
+ylabel('Output, a.u.','fontsize',14);
+xlabel('Time, s','fontsize',14);
 title('Poisson Input');
-linkaxes(g,'x');
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 % Plot PSD of filtered neural signals
 nSignals_comb = {nSignals{1},nSignals{2},comb_filt_sig{1},...
@@ -113,17 +126,21 @@ figure;
 h(1) = subplot(2,1,1);
 plot(time,nSignals{2},'-b'); hold on;
 plot(time,template_filt_sig{1},'-r'); hold off;
-title('Template Filter');
-leg_hand = legend('Raw Periodic Input Signal','Filtered Signal');
+title({'Template Filter';'Periodic Input'});
+ylabel('Output, a.u.','fontsize',14);
+leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[16 17],'ylim',[-110,100]);
+set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 h(2)= subplot(2,1,2); 
 plot(time,nSignals{3},'-b'); hold on;
 plot(time,template_filt_sig{2},'-r'); hold off;
-set(gca,'box','off','tickdir','out');
-leg_hand = legend('Raw Poisson Input Signal','Filtered Signal');
+ylabel('Output, a.u.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+title('Poisson Input');
+leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
+set(gca,'ylim',[-110 130]);
 linkaxes(h,'x');
 
 % Plot PSD of filtered neural signals
@@ -165,16 +182,19 @@ plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals_IIR{3},'-b'); hold off; 
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-title('Adaptive IIR filter - Periodic Input');
-set(gca,'box','off','tickdir','out');
+title({'Adaptive IIR filter';'Periodic Input'});
+ylabel('Output, a.u.','fontsize',14);
+set(gca,'ylim',[-110 130]);
 
 subplot(2,1,2);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals_IIR{5},'-b'); hold off; 
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-title('Adaptive IIR filter - Poisson Input');
-set(gca,'box','off','tickdir','out');
+title('Poisson Input');
+ylabel('Output, a.u.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+set(gca,'ylim',[-110 130]);
 
 % Plot PSD of filtered neural signals
 plotPSD(nSignals_IIR,(1/dt)*1000,512,256,[]);
@@ -207,16 +227,20 @@ plot(time,nSignals_FIR{3},'-b'); hold off;
 % plot(stim_est,'-g'); hold off;
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-title('Adaptive FIR filter - Periodic Input');
-set(gca,'box','off','tickdir','out');
+title({'Adaptive FIR filter';'Periodic Input'});
+ylabel('Output, A.U.','fontsize',14);
+set(gca,'ylim',[-110 130]);
 
 subplot(2,1,2);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals_FIR{5},'-b'); hold off;
+ylabel('Output, A.U.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+title('Poisson Input');
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'box','off','tickdir','out');
-title('Adaptive FIR filter - Poisson Input');
+set(gca,'ylim',[-110 130]);
+
 
 % Plot PSD of filtered neural signals
 plotPSD(nSignals_FIR,(1/dt)*1000,512,256,[]);
@@ -246,11 +270,12 @@ subplot(2,1,1);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,kalman_filt_sig,'-b');
 plot(time,kalman_stim_art,'-g'); hold off
+ylabel('Output, A.U.','fontsize',14);
 leg_hand = legend('Raw Signal','Filtered Signal',...
     'Stimulus Artifact Model');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'box','off','tickdir','out');
-title('Kalman filter - Periodic Input');
+set(gca,'ylim',[-110 130]);
+title({'Kalman filter';'Periodic Input'});
 
 % POISSON INPUT
 [kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{3},...
@@ -262,11 +287,13 @@ subplot(2,1,2);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,kalman_filt_sig,'-b');
 plot(time,kalman_stim_art,'-g'); hold off
+xlabel('Time, s','fontsize',14);
+ylabel('Output, A.U.','fontsize',14);
+title('Poisson Input');
 leg_hand = legend('Raw Signal','Filtered Signal',...
     'Stimulus Artifact Model');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'box','off','tickdir','out');
-title('Kalman filter - Poisson Input');
+set(gca,'ylim',[-110 130]);
 
 % Plot PSD of filtered neural signals
 plotPSD(nSignals_Kalman,(1/dt)*1000,512,256,[]);
@@ -320,10 +347,53 @@ subplot(3,1,1); title({'Spectrogram - Kalman filter';'No Input'});
 subplot(3,1,2); title('Periodic Input');
 subplot(3,1,3); title('Poisson Input');
 
+%% Plot time series for each filter
+% Comb Periodic
+figure;
+subplot(2,1,1);
+plot(time,nSignals_comb{2},'-r'); hold on;
+plot(time,nSignals_comb{3},'-b'); hold off;
+title({'Time Series - Comb Filter';'Periodic Input'});
+ylabel('Output, A.U.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[16 17]);
+subplot(2,1,2);
+plot(time,nSignals_comb{2},'-r'); hold on;
+plot(time,nSignals_comb{3},'-b'); hold off;
+ylabel('Output, A.U.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[16.21 16.23],'xtick',[16.21 16.22 16.23],...
+    'xticklabel',{'16.21','16.22','16.23'});
+
+% Comb Poisson
+figure;
+subplot(2,1,1);
+plot(time,nSignals_comb{4},'-r'); hold on;
+plot(time,nSignals_comb{5},'-b'); hold off;
+title({'Time Series - Comb Filter';'Periodic Input'});
+ylabel('Output, A.U.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[16 17]);
+subplot(2,1,2);
+plot(time,nSignals_comb{4},'-r'); hold on;
+plot(time,nSignals_comb{5},'-b'); hold off;
+ylabel('Output, A.U.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[16.87 16.89],'xtick',[16.87 16.88 16.89],...
+    'xticklabel',{'16.87','16.88','16.89'});
+
 %% Plot RMSE
 figure;
-plot(1:5,RMSE_period,'ob','Linewidth',2); hold on;
-plot(1:5,RMSE_poisson,'or','Linewidth',2); hold off
+plot(1:5,RMSE_period,'ok','Linewidth',2); hold on;
+plot(1:5,RMSE_poisson,'xk','Linewidth',2); hold off
 xlabel('Algorithm','fontsize',14); ylabel('RMSE','fontsize',14);
 leg_hand = legend('Periodic','Poisson');
 set(leg_hand,'box','off','fontsize',8);
@@ -332,3 +402,25 @@ grid minor
 
 %% Format the images to my liking
 figure_format;
+
+%% Save figures
+% figure(1); print -dtiff Model_IO.tiff -r300
+% figure(2); print -dtiff PSD_IO.tiff -r300
+% figure(3); print -dtiff Comb_filt.tiff -r300
+% figure(4); print -dtiff PSD_comb.tiff -r300
+% figure(5); print -dtiff Template_filt.tiff -r300
+% figure(6); print -dtiff PSD_template.tiff -r300
+% figure(7); print -dtiff IIR_filt.tiff -r300
+% figure(8); print -dtiff PSD_IIR.tiff -r300
+% figure(9); print -dtiff FIR_filt.tiff -r300
+% figure(10); print -dtiff PSD_FIR.tiff -r300
+% figure(11); print -dtiff Kalman_filt.tiff -r300
+% figure(12); print -dtiff PSD_Kalman.tiff -r300
+% figure(13); print -dtiff Spect_comb.tiff -r300
+% figure(14); print -dtiff Spect_template.tiff -r300
+% figure(15); print -dtiff Spect_IIR.tiff -r300
+% figure(16); print -dtiff Spect_FIR.tiff -r300
+% figure(17); print -dtiff Spect_Kalman.tiff -r300
+% figure(18); print -dtiff Time_Series_Periodic -r300
+% figure(19); print -dtiff Time_Series_Poisson -r300
+% figure(20); print -dtiff RMSE_filters.tiff -r300
