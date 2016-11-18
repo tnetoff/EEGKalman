@@ -78,7 +78,8 @@ stimTime = find(responseOnsets)-respDelay;
 
 % Generate boolean stimulation vector the size of N
 stimVec = zeros(1,N);
-stimVec(stimTime) = 1;
+% stimVec(stimTime) = 1;
+stimVec(stim~=0) = 1;
 
 % Set output
 varargout{1} = stim;

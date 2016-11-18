@@ -1,5 +1,5 @@
 function KH_Models = ModelResponse(SR,fs,data,mu_s,mu_u,AvgResp,MdlOrders)
-% figure
+figure; hold all;
 for order = MdlOrders(1):MdlOrders(end)
     rt_hat = sqrt(data.S);
     Obs_hat = data.U * rt_hat(:,1:order);
@@ -19,13 +19,11 @@ for order = MdlOrders(1):MdlOrders(end)
     abs(eig(sss.A))'
     sys = ss(sss.A,sss.B,sss.C,sss.D,1);
     impulseResp = impulse(sys);
-%     plotIR = impulseResp(1:SR/2 - 1);
-%     figure;
-%     plot((0:length(plotIR)-1)./fs,plotIR,'--','LineWidth',2);
-%     hold off;
+    plotIR = impulseResp(1:SR/2 - 1);
+    plot((0:length(plotIR)-1)./fs,plotIR,'--','LineWidth',2);
     KH_Models{order} = sss;
 end
-% figure;
-% plot((0:length(plotIR)-1)./fs,AvgResp(1:SR/2 - 1),'LineWidth',3);
-% hold off;
+% figure(1);
+plot((0:length(plotIR)-1)./fs,AvgResp(1:SR/2 - 1),'LineWidth',3);
+hold off;
 end

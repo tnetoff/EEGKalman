@@ -17,8 +17,14 @@ v_prev = raw_sig(1:Ts);
 filt_sig = v_prev;
 for i = 1:round(length(raw_sig)/Ts)-1
     % apply comb
-    v_cur = raw_sig(Ts*i+1:Ts*(i+1));
-    filt_sig = [filt_sig;v_cur-v_prev];
+    range = Ts*i+1:Ts*(i+1);
+    if range(end)>length(raw_sig)
+        range = Ts*i:length(raw_sig);
+        v_cur = raw_sig(range);
+    else
+        v_cur = raw_sig(range);
+        filt_sig = [filt_sig;v_cur-v_prev];
+    end
     
     % Update v_prev
     v_prev = v_cur;
