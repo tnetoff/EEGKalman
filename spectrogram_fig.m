@@ -1,5 +1,15 @@
 % parameters
 window = 512; noverlap = 256; F = 0:500; fs = (1/dt)*1000;
+db_scale = [-100 20];
+imagesc(t,f,10*log10(p),[-100 20]);
+    cHand = colorbar;
+    cHand.Label.String = 'dB';
+    xlabel('Time'); ylabel('Frequency');
+    set(gca,'Ydir','norm','ylim',[0 500]);
+
+% Periodic
+figure;
+
 
 % Comb filter
 signals = {nSignals_comb{1},nSignals_comb{3},nSignals_comb{5}};
