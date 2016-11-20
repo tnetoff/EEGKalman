@@ -29,8 +29,8 @@ data.V = V_hat;
 data.Hs = Hs_hat;
 
 % Plot Signular Values to determine best model order
-figure;
-plot(1:M,s_vals_est,'o-');
+% figure;
+% plot(1:M,s_vals_est,'o-');
 
 % Build Model of Stimulus Artifact
 MdlOrders = 3:7;
@@ -40,7 +40,7 @@ SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,stimTemplate,MdlOrders);
 
 % Acquire Stimulus Artifact for Evoked Response model
 k = respDelay;
-g = respDelay*3.5;
+g = respDelay+175;
 StimResp = zeros(length(stimTime),g-k);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
@@ -65,8 +65,8 @@ data.V = V_hat;
 data.Hs = Hs_hat;
 
 % Plot Signular Values to determine best model order
-figure;
-plot(1:M,s_vals_est,'o-')
+% figure;
+% plot(1:M,s_vals_est,'o-')
 
 % Build Model for Evoked Response
 MdlOrders = 3:7;
@@ -80,6 +80,6 @@ noise_vals.ER = 1e-2;
 noise_vals.raw_data = 1;
 
 [FiltData,Artifact] = KalmanStimRemove(raw_sig,stimVec,SA_Models{5},...
-    ER_Models{5},noise_vals);
+    ER_Models{7},noise_vals);
 
 end

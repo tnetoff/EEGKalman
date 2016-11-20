@@ -11,7 +11,7 @@ stimAmp = 200;      % Amplitude of stimulation
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 
 % Response parameters
-respDelay = 70;    % Delay for evoked response. Should be at least as long
+respDelay = 150;    % Delay for evoked response. Should be at least as long
                     % as the smallest ISI of the poisson train.
 tRise = 20;         % Rising time constant for evoked response
 tFall = 16;         % Falling time constant for evoked response
@@ -38,5 +38,5 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 if save_data
-    save('Data.mat');
+    save('Data2.mat');
 end
