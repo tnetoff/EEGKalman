@@ -42,7 +42,7 @@ end
 % stimulation artifact
 wc1 = 2*100/Fs; wc2 = 2*500/Fs;
 [b,a]=butter(2,[wc1,wc2],'bandpass');
-stimArt = stimAmp*filter(b,a,stim);
+stimArt = stimAmp.*filter(b,a,stim);
 
 % Create response waveform
 responseOnsets = zeros(N,1);
@@ -68,8 +68,7 @@ stimTime = find(responseOnsets)-respDelay;
 
 % Generate boolean stimulation vector the size of N
 stimVec = zeros(1,N);
-% stimVec(stimTime) = 1;
-stimVec(stim~=0) = 1;
+stimVec(stimTime) = 1;
 
 % Set output
 varargout{1} = stim;

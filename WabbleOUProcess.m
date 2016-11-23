@@ -1,7 +1,7 @@
 clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-load('Simulation_Data/Data.mat');
+load('Simulation_Data/Data4.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -31,7 +31,7 @@ stimArt_clean = zeros(size(stimArt));
     responseInput,sysAmp);
 
 % Store all oscillations in a cell variable
-nSignals = {nSignal,nSignal_period,nSignal_poisson};
+nSignals = {nSignal,nSignal_period,nSignal_poisson,nSignal_clean};
 sysInputs = {sysInput,sysInput_period,sysInput_poisson};
 print_fig_hands = [];
 
@@ -54,7 +54,8 @@ linkaxes(h,'x');
 set(gca','xlim',[16 17]);
 
 % Plot PSD of simulated neural signals
-plotPSD(nSignals,(1/dt)*1000,512,256,[],{'k','b','r'},{'-','-','-'});
+plotPSD(nSignals,(1/dt)*1000,512,256,[],{'k','b','r',[255,215,0]./256}...
+    ,{'-','-','-','-'},{1.5,1.5,1.5,1.5});
 title('Power Spectral Density - Neural Signal');
 leg_hand = legend('No Input','Periodic Input','Poisson Input');
 set(leg_hand,'box','off');
@@ -64,7 +65,7 @@ RMSE_period = zeros(1,5);
 RMSE_poisson = zeros(1,5);
 
 %% Comb filter
-nSignals_comb{1} = nSignals{1};
+nSignals_comb{1} = nSignals{4};
 nSignals_comb{2} = nSignals{2};
 nSignals_comb{3} = comb_filt(nSignals{2},IPI);
 nSignals_comb{4} = nSignals{3};
@@ -98,7 +99,7 @@ RMSE_poisson(1) = RMSE(nSignals_comb{1}(120000:end-100),...
 
 %% Template filter
 template = cell(1,2);
-nSignals_template{1} = nSignals{1};
+nSignals_template{1} = nSignals{4};
 nSignals_template{2} = nSignals{2};
 nSignals_template{4} = nSignals{3};
 
@@ -150,9 +151,9 @@ RMSE_poisson(2) = RMSE(nSignals_template{1}(120000:end-100),...
     nSignals_template{5}(120000:end-100));
 
 %% IIR filter
-order_IIR = 30; LR_IIR = 0.0005;
+order_IIR = 30; LR_IIR = 0.001;
 nSignals_IIR = cell(1,3);
-nSignals_IIR{1} = nSignals{1};
+nSignals_IIR{1} = nSignals{4};
 
 % Periodic stim
 [~,IIR_filt_sig] = aIIR_filt(nSignals{2},stimVec,order_IIR,LR_IIR);
@@ -194,7 +195,7 @@ RMSE_poisson(3) = RMSE(nSignals_IIR{1}(120000:end-100),...
 %% FIR filter
 order_FIR = 50; LR_FIR = 0.09;
 nSignals_FIR = cell(1,3);
-nSignals_FIR{1} = nSignals{1};
+nSignals_FIR{1} = nSignals{4};
 [stim_est,FIR_filt_sig] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
 nSignals_FIR{2} = nSignals{2};
 nSignals_FIR{3} = FIR_filt_sig;
@@ -231,7 +232,7 @@ RMSE_poisson(4) = RMSE(nSignals_FIR{1}(120000:end-100),...
 
 %% Kalman Filter
 nSignals_Kalman = cell(1,3);
-nSignals_Kalman{1} = nSignals{1};
+nSignals_Kalman{1} = nSignals{4};
 
 % PERIODIC INPUT
 [kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{2},stimTime,...
