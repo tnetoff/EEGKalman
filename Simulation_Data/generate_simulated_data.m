@@ -8,7 +8,9 @@ T = 10;             % Period of stimulation, in sample points
 dt =.1;             % Time step, in ms
 pw = 5;             % Pulse width, in sample points
 % stimAmp = 200;      % Amplitude of stimulation
-stimAmp = 175+25.*randn(N,1);
+stimAmp = zeros(1,N);
+stimAmp(1:N/2) = 175.*ones(1,N/2);
+stimAmp(N/2+1:end) = 225.*ones(1,N/2);
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 
 % Response parameters
@@ -39,5 +41,5 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 if save_data
-    save('Data4.mat');
+    save('Data.mat');
 end

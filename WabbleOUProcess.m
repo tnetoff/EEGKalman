@@ -1,7 +1,7 @@
 clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-load('Simulation_Data/Data4.mat');
+load('Simulation_Data/Data.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -57,7 +57,8 @@ set(gca','xlim',[16 17]);
 plotPSD(nSignals,(1/dt)*1000,512,256,[],{'k','b','r',[255,215,0]./256}...
     ,{'-','-','-','-'},{1.5,1.5,1.5,1.5});
 title('Power Spectral Density - Neural Signal');
-leg_hand = legend('No Input','Periodic Input','Poisson Input');
+leg_hand = legend('No Input','Periodic Input','Poisson Input',...
+    'Clean Signal');
 set(leg_hand,'box','off');
 
 % RMSE vector
