@@ -68,9 +68,11 @@ RMSE_poisson = zeros(1,5);
 %% Comb filter
 nSignals_comb{1} = nSignals{4};
 nSignals_comb{2} = nSignals{2};
-nSignals_comb{3} = comb_filt(nSignals{2},IPI);
+% nSignals_comb{3} = comb_filt(nSignals{2},IPI);
+nSignals_comb{3} = comb_filt(nSignals{2},stimTime,1/(respDelay*3));
 nSignals_comb{4} = nSignals{3};
-nSignals_comb{5} = comb_filt(nSignals{3},IPI);
+% nSignals_comb{5} = comb_filt(nSignals{3},IPI);
+nSignals_comb{5} = comb_filt(nSignals{3},pStimTime,1/(respDelay*3));
 
 figure;
 subplot(2,1,1);
