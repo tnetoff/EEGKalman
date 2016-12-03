@@ -15,7 +15,7 @@ pos(3) = pos(3)+0.05;
 pos(4) = pos(4)+0.035;
 set(gca,'pos',pos);
 
-colormap gray;
+% colormap gray;
 
 % Plot clean signal
 H(2) = subplot(N-1,1,2);

@@ -12,6 +12,7 @@ pos(3) = pos(3)+0.1;
 pos(4) = pos(4)+0.1;
 set(gca,'xlim',[16 16.25],'ylim',[-100 900],'xtick',[],'ytick',[],...
     'pos',pos);
+r = rectangle('Position',[16.05 -100 16.10-16.05 1000],'linewidth',2);
 
 H(2) = subplot(5,2,2);
 plot(time,nSignals{3},'-r'); hold on;

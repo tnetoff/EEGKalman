@@ -1,5 +1,5 @@
 figure; % All filtered signals
-H(1) = subplot(5,2,[1:2:9]); hold on;
+H(1) = subplot(5,2,1:2:9); hold on;
 plot(time,nSignals{2}+800,'-r'); plot(time,nSignals_comb{3}+800,'-b');
 plot(time,nSignals{2}+600,'-r'); plot(time,nSignals_template{3}+600,'-g');
 plot(time,nSignals{2}+400,'-r'); plot(time,nSignals_IIR{3}+400,'-c');
@@ -10,7 +10,8 @@ pos(1) = pos(1)-0.1;
 pos(2) = pos(2)-0.08;
 pos(3) = pos(3)+0.1;
 pos(4) = pos(4)+0.1;
-set(gca,'xlim',[16 16.25],'xtick',[],'ytick',[],'pos',pos);
+set(gca,'xlim',[16.10 16.27],'xtick',[],'ytick',[],'pos',pos);
+r = rectangle('Position',[16.215 -100 16.25-16.215 1000],'linewidth',2);
 
 H(2) = subplot(5,2,2);
 plot(time,nSignals{2},'-r'); hold on;
