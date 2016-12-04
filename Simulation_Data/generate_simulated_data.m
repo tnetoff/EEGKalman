@@ -3,14 +3,17 @@ clear all; close all; clc;
 rng('shuffle');
 
 % Stimulation parameters
-N = 200000;         % Number of sample points
-T = 10;             % Period of stimulation, in sample points
-dt =.1;             % Time step, in ms
-pw = 5;             % Pulse width, in sample points
-% stimAmp = 200;      % Amplitude of stimulation
+N = 200000;                     % Number of sample points
+T = 10;                         % Period of stimulation, in sample points
+dt =.1;                         % Time step, in ms
+pw = 5;                         % Pulse width, in sample points
+% stimAmp = 200.*ones(1,N);     % Amplitude of stimulation
 stimAmp = zeros(1,N);
-stimAmp(1:N/2) = 175.*ones(1,N/2);
-stimAmp(N/2+1:end) = 225.*ones(1,N/2);
+% stimAmp(1:N/2) = 175.*ones(1,N/2);
+% stimAmp(N/2+1:end) = 225.*ones(1,N/2);
+stimAmp(1:round(N/3)) = 175.*ones(1,round(N/3));
+stimAmp(round(N/3)+1:2*round(N/3)) = 200.*ones(1,round(N/3));
+stimAmp(2*round(N/3)+1:end) = 225.*ones(1,N-2*round(N/3));
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 
 % Response parameters
@@ -41,5 +44,5 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 if save_data
-    save('Data_increased_stim_amp_half.mat');
+    save('Data.mat');
 end

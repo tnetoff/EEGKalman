@@ -2,7 +2,8 @@ clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
 % load('Simulation_Data/Data.mat');
-load('Simulation_Data/Data_increased_stim_amp_half.mat');
+% load('Simulation_Data/Data_increased_stim_amp_half.mat');
+load('Simulation_Data/Data2.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
