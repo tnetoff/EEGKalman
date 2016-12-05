@@ -16,16 +16,12 @@ r_time = linspace(0,length(RandomStimData)/fs1,length(RandomStimData));
 
 [~,p_stimTime] = findpeaks(PeriodicStimData(:,1),'MinPeakHeight',0.1);
 p_stimVec = zeros(length(p_time),1);
-for i = 1:length(p_stimTime)
-    p_stimVec(p_stimTime(i):p_stimTime(i)+9) = 1;
-end
-% p_stimVec(p_stimTime:p_stimTime+9) = 1;
+p_stimVec(p_stimTime) = 1;
+
 [~,r_stimTime] = findpeaks(RandomStimData(:,1),'MinPeakHeight',0.1);
 r_stimVec = zeros(length(r_time),1);
-for i = 1:length(r_stimTime)
-    r_stimVec(r_stimTime(i):r_stimTime(i)+9) = 1;
-end
-% r_stimVec(r_stimTime:r_stimTime+9) = 1;
+r_stimVec(r_stimTime) = 1;
+
 % [~,s_stimTime] = findpeaks(SeizureStimData(:,1),'MinPeakHeight',0.1);
 % s_stimVec = zeros(length(s_time),1);
 % s_stimVec(s_stimTime) = 1;
@@ -176,7 +172,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% FIR filter
-order_FIR = 150; LR_FIR = 0.01;
+order_FIR = 150; LR_FIR = 0.1;
 nSignals_FIR = cell(1,4);
 
 nSignals_FIR{1} = PeriodicStimData(:,2);
