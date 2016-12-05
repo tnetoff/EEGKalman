@@ -40,7 +40,7 @@ SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,stimTemplate,MdlOrders);
 
 % Acquire Stimulus Artifact for Evoked Response model
 k = respDelay;
-g = respDelay+175;
+g = respDelay+300;
 StimResp = zeros(length(stimTime),g-k);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
@@ -79,6 +79,10 @@ noise_vals.SA = 1;
 noise_vals.ER = 1;
 noise_vals.raw_data = 1;
 
+% FOR SIMULATION
+% [FiltData,Artifact] = KalmanStimRemove(raw_sig,stimVec,SA_Models{4},...
+%     ER_Models{3},noise_vals);
+% FOR IN VIVO
 [FiltData,Artifact] = KalmanStimRemove(raw_sig,stimVec,SA_Models{4},...
     ER_Models{3},noise_vals);
 

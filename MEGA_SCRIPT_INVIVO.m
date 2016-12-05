@@ -1,12 +1,12 @@
 clear all; close all; clc;
 
-addpath C:\Users\nagar030.AD\Documents\GitHub\EEGKalman\Matlab_filters
+% addpath C:\Users\nagar030.AD\Documents\GitHub\EEGKalman\Matlab_filters
 
 % Run all filters for all simulation data files
 % Load simulated poisson and periodic stim
-load('RandomStimData.mat');
-load('PeriodicStimData.mat');
-% load('SeizureStimData.mat');
+load('Experimental_Data/RandomStimData.mat');
+load('Experimental_Data/PeriodicStimData.mat');
+% load('Experimental_Data/SeizureStimData.mat');
 
 fs1 = 5000;
 % fs2 = 1000;
@@ -16,10 +16,16 @@ r_time = linspace(0,length(RandomStimData)/fs1,length(RandomStimData));
 
 [~,p_stimTime] = findpeaks(PeriodicStimData(:,1),'MinPeakHeight',0.1);
 p_stimVec = zeros(length(p_time),1);
-p_stimVec(p_stimTime) = 1;
+for i = 1:length(p_stimTime)
+    p_stimVec(p_stimTime(i):p_stimTime(i)+9) = 1;
+end
+% p_stimVec(p_stimTime:p_stimTime+9) = 1;
 [~,r_stimTime] = findpeaks(RandomStimData(:,1),'MinPeakHeight',0.1);
 r_stimVec = zeros(length(r_time),1);
-r_stimVec(r_stimTime) = 1;
+for i = 1:length(r_stimTime)
+    r_stimVec(r_stimTime(i):r_stimTime(i)+9) = 1;
+end
+% r_stimVec(r_stimTime:r_stimTime+9) = 1;
 % [~,s_stimTime] = findpeaks(SeizureStimData(:,1),'MinPeakHeight',0.1);
 % s_stimVec = zeros(length(s_time),1);
 % s_stimVec(s_stimTime) = 1;
@@ -27,31 +33,34 @@ r_stimVec(r_stimTime) = 1;
 print_fig_hands = [];
 
 %% Comb filter
-tau_comb = 1000;
+tau_comb = 70;
 
-nSignals_comb{1} = comb_filt(PeriodicStimData(:,2),p_stimTime,1/tau_comb);
-nSignals_comb{2} = comb_filt(RandomStimData(:,2),r_stimTime,1/tau_comb);
+nSignals_comb = cell(1,4);
+nSignals_comb{1} = PeriodicStimData(:,2);
+nSignals_comb{2} = comb_filt(PeriodicStimData(:,2),p_stimTime,1/(3*tau_comb));
+nSignals_comb{3} = RandomStimData(:,2);
+nSignals_comb{4} = comb_filt(RandomStimData(:,2),r_stimTime,1/(3*tau_comb));
 % nSignals_comb{3} = comb_filt(SeizureStimData(:,2),s_stimTime,1/tau_comb);
 
 figure;
-ax(1) = subplot(6,1,1);
+ax(1) = subplot(4,1,1);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_comb{1},'-b'); hold off;
+plot(p_time,nSignals_comb{2},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 title({'Comb Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
-ax(2) = subplot(6,1,2);
+ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
-aX(1) = subplot(6,1,3);
+aX(1) = subplot(4,1,3);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
-plot(r_time,nSignals_comb{2},'-b'); hold off;
+plot(r_time,nSignals_comb{4},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -59,7 +68,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 15],'ylim',[-1e-3,1e-3]);
 
-aX(2) = subplot(6,1,4);
+aX(2) = subplot(4,1,4);
 plot(r_time,RandomStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 15],'ylim',[-0.5,0.55]);
@@ -82,7 +91,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% Template Filter
-ArtifactDelay1 = 20;
+ArtifactDelay1 = 200;
 ArtifactDelay2 = 10;
 
 % Get template for periodic stim
@@ -108,32 +117,35 @@ template{2} = mean(StimResp,1);
 
 
 % Apply template filter
-nSignals_template{1} = template_filt(PeriodicStimData(:,2),p_stimTime,...
+nSignals_template = cell(1,4);
+nSignals_template{1} = PeriodicStimData(:,2);
+nSignals_template{2} = template_filt(PeriodicStimData(:,2),p_stimTime,...
     ArtifactDelay1,template{1});
-nSignals_template{2} = template_filt(RandomStimData(:,2),r_stimTime,...
+nSignals_template{3} = RandomStimData(:,2);
+nSignals_template{4} = template_filt(RandomStimData(:,2),r_stimTime,...
     ArtifactDelay1,template{2});
 % nSignals_template{3} = template_filt(SeizureStimData(:,2),s_stimTime,...
 %     ArtifactDelay2,template{3});
 
 figure;
-ax(1) = subplot(6,1,1);
+ax(1) = subplot(4,1,1);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_template{1},'-b'); hold off;
+plot(p_time,nSignals_template{2},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
-title({'Comb Filter';'Periodic Input'});
+title({'Template Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
-ax(2) = subplot(6,1,2);
+ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
-aX(1) = subplot(6,1,3);
+aX(1) = subplot(4,1,3);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
-plot(r_time,nSignals_template{2},'-b'); hold off;
+plot(r_time,nSignals_template{4},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -141,7 +153,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 15],'ylim',[-1e-3,1e-3]);
 
-aX(2) = subplot(6,1,4);
+aX(2) = subplot(4,1,4);
 plot(r_time,RandomStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 15],'ylim',[-0.5,0.55]);
@@ -164,37 +176,39 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% FIR filter
-order_FIR = 10; LR_FIR = 0.05;
-nSignals_FIR = cell(1,3);
+order_FIR = 150; LR_FIR = 0.01;
+nSignals_FIR = cell(1,4);
 
+nSignals_FIR{1} = PeriodicStimData(:,2);
 [stim_est,FIR_filt_sig] = aFIR_filt(PeriodicStimData(:,2),p_stimVec,order_FIR,LR_FIR);
-nSignals_FIR{1} = FIR_filt_sig;
-
-[~,FIR_filt_sig] = aFIR_filt(RandomStimData(:,2),r_stimVec,order_FIR,LR_FIR);
 nSignals_FIR{2} = FIR_filt_sig;
+
+nSignals_FIR{3} = RandomStimData(:,2);
+[~,FIR_filt_sig] = aFIR_filt(RandomStimData(:,2),r_stimVec,order_FIR,LR_FIR);
+nSignals_FIR{4} = FIR_filt_sig;
 
 % [~,FIR_filt_sig] = aFIR_filt(SeizureStimData(:,2),s_stimVec,order_FIR,LR_FIR);
 % nSignals_FIR{3} = FIR_filt_sig;
 
 figure;
-ax(1) = subplot(6,1,1);
+ax(1) = subplot(4,1,1);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_FIR{1},'-b'); hold off;
+plot(p_time,nSignals_FIR{2},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
-title({'Comb Filter';'Periodic Input'});
+title({'FIR Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
-ax(2) = subplot(6,1,2);
+ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
-aX(1) = subplot(6,1,3);
+aX(1) = subplot(4,1,3);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
-plot(r_time,nSignals_FIR{2},'-b'); hold off;
+plot(r_time,nSignals_FIR{4},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -202,7 +216,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 15],'ylim',[-1e-3,1e-3]);
 
-aX(2) = subplot(6,1,4);
+aX(2) = subplot(4,1,4);
 plot(r_time,RandomStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 15],'ylim',[-0.5,0.55]);
@@ -226,36 +240,38 @@ linkaxes(aX,'x');
 
 %% IIR filter
 order_IIR = 5; LR_IIR = 0.05;
-nSignals_IIR = cell(1,3);
+nSignals_IIR = cell(1,4);
 
+nSignals_IIR{1} = PeriodicStimData(:,2);
 [stim_est,IIR_filt_sig] = aIIR_filt(PeriodicStimData(:,2),p_stimVec,order_FIR,LR_FIR);
-nSignals_IIR{1} = IIR_filt_sig;
-
-[~,IIR_filt_sig] = aIIR_filt(RandomStimData(:,2),r_stimVec,order_FIR,LR_FIR);
 nSignals_IIR{2} = IIR_filt_sig;
+
+nSignals_IIR{3} = RandomStimData(:,2);
+[~,IIR_filt_sig] = aIIR_filt(RandomStimData(:,2),r_stimVec,order_FIR,LR_FIR);
+nSignals_IIR{4} = IIR_filt_sig;
 
 % [~,IIR_filt_sig] = aIIR_filt(SeizureStimData(:,2),s_stimVec,order_FIR,LR_FIR);
 % nSignals_IIR{3} = IIR_filt_sig;
 
 figure;
-ax(1) = subplot(6,1,1);
+ax(1) = subplot(4,1,1);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_IIR{1},'-b'); hold off;
+plot(p_time,nSignals_IIR{2},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
-title({'Comb Filter';'Periodic Input'});
+title({'IIR Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
-ax(2) = subplot(6,1,2);
+ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
-aX(1) = subplot(6,1,3);
+aX(1) = subplot(4,1,3);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
-plot(r_time,nSignals_IIR{2},'-b'); hold off;
+plot(r_time,nSignals_IIR{4},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -263,7 +279,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 15],'ylim',[-1e-3,1e-3]);
 
-aX(2) = subplot(6,1,4);
+aX(2) = subplot(4,1,4);
 plot(r_time,RandomStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 15],'ylim',[-0.5,0.55]);
@@ -308,17 +324,19 @@ figure(4);
 plot(t_AvgResp,AvgResp);
 
 %% Kalman Filter
-nSignals_Kalman = cell(1,3);
+nSignals_Kalman = cell(1,4);
 
 % PERIODIC INPUT
+nSignals_Kalman{1} = PeriodicStimData(:,2);
 [kalman_filt_sig,kalman_stim_art] = Kalman_filt_invivo(PeriodicStimData(:,2),p_stimTime,...
     p_stimVec,PeriodicStimData(:,1),fs1,ArtifactDelay1);
-nSignals_Kalman{1} = kalman_filt_sig;
+nSignals_Kalman{2} = kalman_filt_sig;
 
 % POISSON INPUT
+nSignals_Kalman{3} = RandomStimData;
 [kalman_filt_sig,~] = Kalman_filt(RandomStimData(:,2),...
     r_stimTime,r_stimVec,RandomStimData(:,1),fs1,ArtifactDelay1);
-nSignals_Kalman{2} = kalman_filt_sig;
+nSignals_Kalman{4} = kalman_filt_sig;
 
 % SEIZURE DATA INPUT
 % [kalman_filt_sig,~] = Kalman_filt(SeizureStimData(:,2),...
@@ -326,24 +344,24 @@ nSignals_Kalman{2} = kalman_filt_sig;
 % nSignals_Kalman{3} = kalman_filt_sig;
 
 figure;
-ax(1) = subplot(6,1,1);
+ax(1) = subplot(4,1,1);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_Kalman{1},'-b'); hold off;
+plot(p_time,nSignals_Kalman{2},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
-title({'Comb Filter';'Periodic Input'});
+title({'Kalman Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
-ax(2) = subplot(6,1,2);
+ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
-aX(1) = subplot(6,1,3);
+aX(1) = subplot(4,1,3);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
-plot(r_time,nSignals_Kalman{2},'-b'); hold off;
+plot(r_time,nSignals_Kalman{4},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -351,7 +369,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[0 15],'ylim',[-1e-3,1e-3]);
 
-aX(2) = subplot(6,1,4);
+aX(2) = subplot(4,1,4);
 plot(r_time,RandomStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
 set(gca,'xlim',[0 15],'ylim',[-0.5,0.55]);
