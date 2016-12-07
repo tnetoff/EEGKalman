@@ -1,4 +1,4 @@
-clear all; close all; clc;
+% clear all; close all; clc;
 
 list = dir('Simulation_Data/Switching_Stim_Amp');
 nSim = length(list)-2;

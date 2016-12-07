@@ -10,7 +10,7 @@ set(gca,'xtick',[],'ytick',[],'xlim',[0 10]);
 
 % Format the position of the axes so that it fills up the entire figure
 pos = get(gca,'Pos');
-pos(1) = pos(1)-0.1;
+pos(1) = pos(1)+0.005;
 pos(3) = pos(3)+0.05;
 pos(4) = pos(4)+0.035;
 set(gca,'pos',pos);
@@ -41,12 +41,13 @@ for i = 2:length(H)
     set(H(i),'pos',pos);
 end
 % Create colorbar
-axes('Position', [0.35 0.055 0.60 0.77],'Visible','off','clim',[-10,25]);
+axes('Position', [0.39 0.055 0.60 0.772],'Visible','off','clim',[-10,25]);
 c_hand = colorbar('Fontsize',14,'limits',[-10 25],'ytick',[-10 25],...
     'yticklabel',{'-10','25'},'Box','off');
 c_hand.Label.String = 'dB';
+c_hand.Label.Rotation = 270;
 cpos = c_hand.Label.Position;
-cpos(1) = cpos(1)+1;
+cpos(1) = cpos(1)+2;
 cpos(2) = cpos(2)+7.5;
 c_hand.Label.Position = cpos;
 end

@@ -1,5 +1,5 @@
 %% Plot spectrograms
-spectrogram_fig;
+spectrogram_invivo_fig;
 
 %% Plot PSD
 PSD_fig;
