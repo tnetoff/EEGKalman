@@ -10,7 +10,7 @@ pos(1) = pos(1)-0.1;
 pos(2) = pos(2)-0.08;
 pos(3) = pos(3)+0.1;
 pos(4) = pos(4)+0.1;
-set(gca,'xlim',[16.10 16.27],'xtick',[],'ytick',[],'pos',pos);
+set(gca,'xlim',[16.10 16.27],'ylim',[-100 900],'xtick',[],'ytick',[],'pos',pos);
 r = rectangle('Position',[16.215 -100 16.25-16.215 1000],'linewidth',2);
 
 H(2) = subplot(5,2,2);

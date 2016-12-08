@@ -2,7 +2,7 @@
 spectrogram_invivo_fig;
 
 %% Plot PSD
-PSD_fig;
+PSD_invivo_fig;
 
 %% Plot time series for each type of stimulation
 % Periodic
