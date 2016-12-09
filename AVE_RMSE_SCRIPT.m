@@ -1,4 +1,4 @@
-% clear all; close all; clc;
+clear all; close all; clc;
 
 list = dir('Simulation_Data/Switching_Stim_Amp');
 nSim = length(list)-2;
@@ -151,13 +151,15 @@ end
 figure;
 % plot(1:5,mean(RMSE_period,1),'ok','Linewidth',2); hold on;
 % plot(1:5,mean(RMSE_poisson,1),'xk','Linewidth',2);
-errorbar(1:5,mean(RMSE_period,1),std(RMSE_period,0,1),'ok','linewidth',2); hold on;
-errorbar(1:5,mean(RMSE_poisson,1),std(RMSE_poisson,0,1),'xk','linewidth',2); hold off;
+% errorbar(1:5,mean(RMSE_period,1),std(RMSE_period,0,1),'ok','linewidth',2); hold on;
+% errorbar(1:5,mean(RMSE_poisson,1),std(RMSE_poisson,0,1),'xk','linewidth',2); hold off;
+filter_titles = {'Comb','Template','IIR','FIR','Kalman'};
+boxplot(RMSE_period,filter_titles,'positions',1:5,'width',0.18); hold on;
+boxplot(RMSE_poisson,filter_titles,'positions',1.3:5.3,'width',0.18); hold off;
 xlabel('Algorithm','fontsize',14); ylabel('RMSE','fontsize',14);
-leg_hand = legend('Periodic','Poisson');
-set(leg_hand,'box','off','fontsize',8);
-set(gca,'XTick',1:5,'Xticklabel',{'Comb','Template','IIR','FIR','Kalman'});
-set(gca','xlim',[0.5 5.5]);
+% leg_hand = legend('Periodic','Poisson');
+% set(leg_hand,'box','off','fontsize',8);
+set(gca','ylim',[0,8.5]);
 grid minor
 
 %% Format the images to my liking

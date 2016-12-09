@@ -14,7 +14,7 @@ plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
 leg_hand = legend('Unfiltered','Comb','Template','IIR','FIR',...
     'Kalman');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 1000]);
+set(gca,'xscale','log','yscale','log');
 title('Periodic');
 
 % Poisson
@@ -25,5 +25,5 @@ plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
 leg_hand = legend('Clean','Unfiltered','Comb','Template','IIR',...
     'FIR','Kalman');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 1000]);
+set(gca,'xscale','log','yscale','log');
 title('Poisson');

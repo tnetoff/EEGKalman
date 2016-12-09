@@ -1,4 +1,4 @@
-% clear all; close all; clc;
+clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
 % load('Simulation_Data/Data.mat');
@@ -62,6 +62,11 @@ title('Power Spectral Density - Neural Signal');
 leg_hand = legend('No Input','Periodic Input','Poisson Input',...
     'Clean Signal');
 set(leg_hand,'box','off');
+set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',[-35,-1],...
+    'ytick',[-35,-30,-25,-20,-15,-10,-5,-2],'yticklabel',...
+    {'-35','-30','-25','-20','-15','-10','-5','-2'},...
+    'xtick',[10,20,50,100,200,500,1000],'xticklabel',...
+    {'10','20','50','100','200','500','1000'});
 
 % RMSE vector
 RMSE_period = zeros(1,5);
