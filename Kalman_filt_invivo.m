@@ -33,14 +33,14 @@ data.Hs = Hs_hat;
 % plot(1:M,s_vals_est,'o-');
 
 % Build Model of Stimulus Artifact
-MdlOrders = 3:7;
+MdlOrders = 3:5;
 SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,stimTemplate,MdlOrders);
 
 %%%%%%%%%%%% Create Evoked Response model %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Acquire Stimulus Artifact for Evoked Response model
 k = respDelay;
-g = respDelay+300;
+g = respDelay+211;
 StimResp = zeros(length(stimTime),g-k);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);

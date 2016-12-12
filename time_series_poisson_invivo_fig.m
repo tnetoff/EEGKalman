@@ -1,5 +1,18 @@
 figure; % All filtered signals
+
+% Plot traces so I can make a legend. Then rewrite over it
 H(1) = subplot(5,2,[1:2:9]); hold on;
+plot(r_time,RandomStimData(:,2)+0.0020,'-r'); 
+plot(r_time,nSignals_comb{4}+0.0020,'-b');
+plot(r_time,nSignals_template{4}+0.0015,'-g');
+plot(r_time,nSignals_IIR{4}+0.0010,'-c');
+plot(r_time,nSignals_FIR{4}+0.0005,'-m');
+plot(r_time,nSignals_Kalman{4},'-k');
+% Place legend
+leg_hand = legend(H(1),'Raw','Comb','Template','IIR','FIR','Kalman',...
+    'orientation','horizontal');
+set(leg_hand,'box','off','position',[0 0.95 0.9 0.041]);
+
 plot(r_time,RandomStimData(:,2)+0.0020,'-r'); plot(r_time,nSignals_comb{4}+0.0020,'-b');
 plot(r_time,RandomStimData(:,2)+0.0015,'-r'); plot(r_time,nSignals_template{4}+0.0015,'-g');
 plot(r_time,RandomStimData(:,2)+0.0010,'-r'); plot(r_time,nSignals_IIR{4}+0.0010,'-c');

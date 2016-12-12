@@ -23,9 +23,7 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 %                           evoked response portion of the signal
 %
 % OUTPUTS:  varargout{1}[=] Signal of length N
-%           varargout{2}[=] Stimulation vector. REDO
-%           varargout{3}[=] Stimulation waveform presented to the decaying
-%                           cosine function
+%           varargout{2}[=] Stimulation vector.
 
 % Simulation Parameters
 Fs = (1/dt)*1000;   % Sampling frequency

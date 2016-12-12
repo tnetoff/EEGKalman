@@ -6,7 +6,9 @@ figure;
 % Plot of stimulus on times
 H(1) = subplot(N-1,1,1);
 plot(signals{1},signals{2},'-k');
-set(gca,'xtick',[],'ytick',[],'ylim',[0 1.2],'xlim',[0,20]);
+% set(gca,'xtick',[],'ytick',[],'ylim',[0 1.2],'xlim',[0,20]);
+set(gca','xtick',[],'ytick',[],'ylim',[0 1.2]);
+
 
 % Add Color bars indicating stim amplitude
 rectangle('Position',[0 1.1 signals{1}(66667) 0.1],...
@@ -21,6 +23,7 @@ rectangle('Position',...
 % Format the position of the axes so that it fills up the entire figure
 pos = get(gca,'Pos'); pos2 = pos;
 pos(1) = pos(1)-0.08; pos2(1) = pos2(1)-0.08;
+pos(2) = pos(2)+0.05; pos2(2) = pos(2);
 pos(3) = pos(3)+0.05; pos2(3) = pos2(3)+0.05;
 pos(4) = pos(4)+0.035; pos2(4) = pos2(4)-0.01;
 set(gca,'pos',pos2);
@@ -50,7 +53,7 @@ for i = 2:length(H)
 end
 
 % Create colorbar
-axes('Position', [0.36 0.055 0.60 0.772],'Visible','off','clim',[-10,25]);
+axes('Position', [0.38 0.1074 0.60 0.772],'Visible','off','clim',[-10,25]);
 c_hand = colorbar('Fontsize',14,'limits',[-10 25],'ytick',[-10 25],...
     'yticklabel',{'-10','25'},'Box','off');
 c_hand.Label.String = 'dB';
@@ -66,3 +69,4 @@ end
 % Add x label to last subplot
 set(get(H(end),'XLabel'),'String','Time, s','fontsize',14);
 set(H(end),'xlim',[0 20],'xtick',[0,10,20],'XTickLabel',{'0','10','20'});
+end

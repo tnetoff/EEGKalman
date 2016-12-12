@@ -1,4 +1,4 @@
-function filt_sig = comb_filt(varargin)
+function [filt_sig,runTime] = comb_filt(varargin)
 %% Comb filter for electrical stimulation artifact removal
 % Authors: Kenneth Louie[1] and Vivek Nagaraj[2]
 % Affliation:   [1] University of Minnesota Department of Biomedical
@@ -29,11 +29,12 @@ function filt_sig = comb_filt(varargin)
 %                           indices where a stimulation occured.
 % OUTPUTS:  filt_sig    [=] The filtered signal after the Comb filter was
 %                           applied
+%           runTime     [=] Time it took to run the filter on the data
 
 if nargin>2  % Comb filter type 1
-    filt_sig = type1(varargin{1},varargin{2},varargin{3});
+    [filt_sig,runTime] = type1(varargin{1},varargin{2},varargin{3});
 else         % Comb filter type 2
-    filt_sig = type2(varargin{1},varargin{2});
+    [filt_sig,runTime] = type2(varargin{1},varargin{2});
 end
 
 end
@@ -51,10 +52,11 @@ end
 %                           evoked response. This value should be ~3x the
 %                           number of sample points needed to capture the
 %                           stim artifact.
-function filt_sig = type1(raw_sig,stimTime,tau)
+function [filt_sig,runTime] = type1(raw_sig,stimTime,tau)
 filt_sig = raw_sig;
 alpha = 0;
 count = 2;
+A = tic;
 for i = stimTime(count):length(raw_sig)
     if stimTime(count) == i
         prevStim = stimTime(count-1);
@@ -66,11 +68,13 @@ for i = stimTime(count):length(raw_sig)
     alpha = (1/(tau+1))^(i-currStim);
     filt_sig(i) = raw_sig(i)-alpha*raw_sig((i-currStim)+prevStim);
 end
+runTime = toc(A);
 end
 
 % LEGACY CODE. Comb filter that filters the incoming signal by the period
 % of the stimulation
 function filt_sig = type2(raw_sig,Ts)
+A = tic;
 v_prev = raw_sig(1:Ts);
 filt_sig = v_prev;
 for i = 1:round(length(raw_sig)/Ts)-1
@@ -91,4 +95,5 @@ end
 if length(filt_sig)~=length(raw_sig)
     filt_sig = [filt_sig;raw_sig(length(filt_sig)+1:end)];
 end
+runTime = toc(A);
 end

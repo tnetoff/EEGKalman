@@ -1,4 +1,4 @@
-function [stim_est,filt_sig] = aIIR_filt(raw_data,stimTime,order,LR)
+function [stim_est,filt_sig,runTime] = aIIR_filt(raw_data,stimTime,order,LR)
 %% Adaptive IIR filter for electrical stimulation artifact removal
 % Authors: Kenneth Louie[1] and Vivek Nagaraj[2]
 % Affliation:   [1] University of Minnesota Department of Biomedical
@@ -22,6 +22,7 @@ function [stim_est,filt_sig] = aIIR_filt(raw_data,stimTime,order,LR)
 %                           subtracted from the raw data.
 %           filt_sig    [=] The filtered signal after the FIR filter was
 %                           applied
+%           runTime     [=] Time it took to run the filter on the data
 
 % Miscellaneous variables
 N = length(raw_data);   % Length of the raw data
@@ -34,6 +35,7 @@ stim_est = zeros(N,1);
 filt_sig = zeros(N,1);
 
 % Run filter
+A = tic;
 for i=order+1:N
     % B Coefficient 
     for j=1:order;
@@ -55,4 +57,5 @@ for i=order+1:N
         b(j) = b(j) + LR*filt_sig(i)*stimTime(i-j+1);
     end
 end
+runTime = toc(A);
 end

@@ -29,13 +29,13 @@ r_stimVec(r_stimTime) = 1;
 print_fig_hands = [];
 
 %% Comb filter
-tau_comb = 70;
+tau_comb = 10;
 
 nSignals_comb = cell(1,4);
 nSignals_comb{1} = PeriodicStimData(:,2);
-nSignals_comb{2} = comb_filt(PeriodicStimData(:,2),p_stimTime,1/(3*tau_comb));
+nSignals_comb{2} = comb_filt(PeriodicStimData(:,2),p_stimTime,1/(tau_comb));
 nSignals_comb{3} = RandomStimData(:,2);
-nSignals_comb{4} = comb_filt(RandomStimData(:,2),r_stimTime,1/(3*tau_comb));
+nSignals_comb{4} = comb_filt(RandomStimData(:,2),r_stimTime,1/(tau_comb));
 % nSignals_comb{3} = comb_filt(SeizureStimData(:,2),s_stimTime,1/tau_comb);
 
 figure;
@@ -87,7 +87,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% Template Filter
-ArtifactDelay1 = 200;
+ArtifactDelay1 = 11;
 ArtifactDelay2 = 10;
 
 % Get template for periodic stim
@@ -172,7 +172,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% FIR filter
-order_FIR = 150; LR_FIR = 0.1;
+order_FIR = 10; LR_FIR = 0.5;
 nSignals_FIR = cell(1,4);
 
 nSignals_FIR{1} = PeriodicStimData(:,2);
@@ -235,7 +235,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% IIR filter
-order_IIR = 5; LR_IIR = 0.05;
+order_IIR = 5; LR_IIR = 0.5;
 nSignals_IIR = cell(1,4);
 
 nSignals_IIR{1} = PeriodicStimData(:,2);
@@ -330,7 +330,7 @@ nSignals_Kalman{2} = kalman_filt_sig;
 
 % POISSON INPUT
 nSignals_Kalman{3} = RandomStimData;
-[kalman_filt_sig,~] = Kalman_filt(RandomStimData(:,2),...
+[kalman_filt_sig,~] = Kalman_filt_invivo(RandomStimData(:,2),...
     r_stimTime,r_stimVec,RandomStimData(:,1),fs1,ArtifactDelay1);
 nSignals_Kalman{4} = kalman_filt_sig;
 

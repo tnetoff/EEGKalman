@@ -5,8 +5,9 @@ function varargout = periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,...
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 1.0
+% Version: 1.1
 % Date Completed: v1.0 10/27/2016
+%                 v1.1 12/11/2016
 % DESCRIPTION:
 %   Using the inverse Z-transform of a decaying cosine function, a input
 %   and output is generated. 
@@ -24,8 +25,12 @@ function varargout = periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,...
 % OUTPUTS:  varargout{1}[=] Bi-phasic stimulation vector
 %           varargout{2}[=] Stimulation artifact
 %           varargout{3}[=] A vector of stimulation onset time.
-%           varargout{4}[=] Evoked response waveform. Note, it is not
+%           varargout{4}[=] A vector of length N of 1's and 0's denoting if
+%                           there was a stimulation at that simulated time
+%           varargout{5}[=] Evoked response waveform. Note, it is not
 %                           scaled to the model output
+%           varargout{6}[=] Time delay, in number of sample, for the evoked
+%                           response to show up.
 
 
 % Determine sampling frequency of input signal

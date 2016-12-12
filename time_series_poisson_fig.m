@@ -23,9 +23,9 @@ pos(1) = pos(1)-0.1;
 pos(2) = pos(2)-0.08;
 pos(3) = pos(3)+0.1;
 pos(4) = pos(4)+0.1;
-set(gca,'xlim',[17 17.25],'ylim',[-120 920],'xtick',[],'ytick',[],...
+set(gca,'xlim',[8.470 8.510],'ylim',[-120 920],'xtick',[],'ytick',[],...
     'pos',pos);
-r = rectangle('Position',[17.05 -120 17.10-17.05 1040],'linewidth',2);
+r = rectangle('Position',[8.470 -120 8.495-8.470 1040],'linewidth',2);
 
 H(2) = subplot(5,2,2);
 plot(time,nSignals{3},'-r'); hold on;
@@ -35,31 +35,31 @@ pos(1) = pos(1)-0.07;
 pos(2) = pos(2);
 pos(3) = pos(3)+0.1;
 pos(4) = pos(4)+0.05;
-set(gca,'xlim',[17.05 17.10],'ylim',[-120 95],...
+set(gca,'xlim',[8.470 8.495],'ylim',[-120 95],...
     'xtick',[],'ytick',[],'pos',pos);
 
 H(3) = subplot(5,2,4);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals_template{5},'-g'); hold off;
-set(gca,'xlim',[17.05 17.10],'ylim',[-120 95],...
+set(gca,'xlim',[8.470 8.495],'ylim',[-120 95],...
     'xtick',[],'ytick',[]);
 
 H(4) = subplot(5,2,6);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals_IIR{5},'-c'); hold off;
-set(gca,'xlim',[17.05 17.10],'ylim',[-120 95],...
+set(gca,'xlim',[8.470 8.495],'ylim',[-120 95],...
     'xtick',[],'ytick',[]);
 
 H(5) = subplot(5,2,8);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals_FIR{5},'-m'); hold off
-set(gca,'xlim',[17.05 17.10],'ylim',[-120 95],...
+set(gca,'xlim',[8.470 8.495],'ylim',[-120 95],...
     'xtick',[],'ytick',[]);
 
 H(6) = subplot(5,2,10);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals_Kalman{5},'-k'); hold off;
-set(gca,'xlim',[17.05 17.10],'ylim',[-120 95],...
+set(gca,'xlim',[8.470 8.495],'ylim',[-120 95],...
     'xtick',[],'ytick',[]);
 
 pos = get(H(2),'pos');

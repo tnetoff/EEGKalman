@@ -3,7 +3,7 @@ clear all; close all; clc;
 % Load simulated poisson and periodic stim
 % load('Simulation_Data/Data.mat');
 % load('Simulation_Data/Data_increased_stim_amp_half.mat');
-load('Simulation_Data/Switching_Stim_Amp/Data.mat');
+load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -72,14 +72,20 @@ set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',[-35,-1],...
 RMSE_period = zeros(1,5);
 RMSE_poisson = zeros(1,5);
 
+% Run Time vectors
+RT_period = zeros(1,5);
+RT_poisson = zeros(1,5);
+
 %% Comb filter
 nSignals_comb{1} = nSignals{4};
 nSignals_comb{2} = nSignals{2};
 % nSignals_comb{3} = comb_filt(nSignals{2},IPI);
-nSignals_comb{3} = comb_filt(nSignals{2},stimTime,1/(respDelay*3));
+[nSignals_comb{3},RT_period(1)] = ...
+    comb_filt(nSignals{2},stimTime,1/(respDelay*3));
 nSignals_comb{4} = nSignals{3};
 % nSignals_comb{5} = comb_filt(nSignals{3},IPI);
-nSignals_comb{5} = comb_filt(nSignals{3},pStimTime,1/(respDelay*3));
+[nSignals_comb{5},RT_poisson(1)] = ...
+    comb_filt(nSignals{3},pStimTime,1/(respDelay*3));
 
 figure;
 subplot(2,1,1);
@@ -128,10 +134,10 @@ end
 template{2} = mean(StimResp,1);
 
 % Apply template filter
-nSignals_template{3} = template_filt(nSignals{2},stimTime,...
-    respDelay,template{1});
-nSignals_template{5} = template_filt(nSignals{3},pStimTime,...
-    respDelay,template{2});
+[nSignals_template{3},RT_period(2)] = ...
+    template_filt(nSignals{2},stimTime,respDelay,template{1});
+[nSignals_template{5},RT_poisson(2)] = ...
+    template_filt(nSignals{3},pStimTime,respDelay,template{2});
 
 figure;
 h(1) = subplot(2,1,1);
@@ -166,14 +172,16 @@ nSignals_IIR = cell(1,3);
 nSignals_IIR{1} = nSignals{4};
 
 % Periodic stim
-[~,IIR_filt_sig] = aIIR_filt(nSignals{2},stimVec,order_IIR,LR_IIR);
+[~,IIR_filt_sig,runTime] = aIIR_filt(nSignals{2},stimVec,order_IIR,LR_IIR);
 nSignals_IIR{2} = nSignals{2};
 nSignals_IIR{3} = IIR_filt_sig;
+RT_period(3) = runTime;
 
 % Poisson stim
-[~,IIR_filt_sig] = aIIR_filt(nSignals{3},pStimVec,order_IIR,LR_IIR);
+[~,IIR_filt_sig,runTime] = aIIR_filt(nSignals{3},pStimVec,order_IIR,LR_IIR);
 nSignals_IIR{4} = nSignals{3};
 nSignals_IIR{5} = IIR_filt_sig;
+RT_poisson(3) = runTime;
 
 % Plot periodic results
 figure;
@@ -206,12 +214,14 @@ RMSE_poisson(3) = RMSE(nSignals_IIR{1}(120000:end-100),...
 order_FIR = 50; LR_FIR = 0.09;
 nSignals_FIR = cell(1,3);
 nSignals_FIR{1} = nSignals{4};
-[stim_est,FIR_filt_sig] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
+[~,FIR_filt_sig,runTime] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
 nSignals_FIR{2} = nSignals{2};
 nSignals_FIR{3} = FIR_filt_sig;
-[~,FIR_filt_sig] = aFIR_filt(nSignals{3},pStimVec,order_FIR,LR_FIR);
+RT_period(4) = runTime;
+[~,FIR_filt_sig,runTime] = aFIR_filt(nSignals{3},pStimVec,order_FIR,LR_FIR);
 nSignals_FIR{4} = nSignals{3};
 nSignals_FIR{5} = FIR_filt_sig;
+RT_poisson(4) = runTime;
 
 figure;
 subplot(2,1,1);
@@ -245,10 +255,11 @@ nSignals_Kalman = cell(1,3);
 nSignals_Kalman{1} = nSignals{4};
 
 % PERIODIC INPUT
-[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{2},stimTime,...
+[kalman_filt_sig,kalman_stim_art,runTime] = Kalman_filt(nSignals{2},stimTime,...
     stimVec,stimArt,(1/dt)*1000,respDelay);
 nSignals_Kalman{2} = nSignals{2};
 nSignals_Kalman{3} = kalman_filt_sig;
+RT_period(5) = runTime;
 
 figure; 
 subplot(2,1,1);
@@ -263,10 +274,11 @@ set(gca,'ylim',[-110 130]);
 title({'Kalman filter';'Periodic Input'});
 
 % POISSON INPUT
-[kalman_filt_sig,kalman_stim_art] = Kalman_filt(nSignals{3},...
+[kalman_filt_sig,kalman_stim_art,runTime] = Kalman_filt(nSignals{3},...
     pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
 nSignals_Kalman{4} = nSignals{3};
 nSignals_Kalman{5} = kalman_filt_sig;
+RT_poisson(5) = runTime;
 
 subplot(2,1,2);
 plot(time,nSignals{3},'-r'); hold on;
@@ -308,6 +320,17 @@ leg_hand = legend('Periodic','Poisson');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'XTick',1:5,'Xticklabel',{'Comb','Template','IIR','FIR','Kalman'});
 set(gca','xlim',[0.5 5.5]);
+grid minor
+
+%% Run Time
+figure;
+plot(1:5,RT_period,'ok','Linewidth',2); hold on;
+plot(1:5,RT_poisson,'xk','Linewidth',2); hold off
+xlabel('Algorithm','fontsize',14); ylabel('Computational Cost, sec','fontsize',14);
+leg_hand = legend('Periodic','Poisson');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'XTick',1:5,'Xticklabel',{'Comb','Template','IIR','FIR','Kalman'});
+set(gca','xlim',[0.5 5.5],'yscale','log');
 grid minor
 
 %% Format the images to my liking

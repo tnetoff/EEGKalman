@@ -1,4 +1,4 @@
-function [FiltData,Artifact] = Kalman_filt(raw_sig,stimTime,...
+function [FiltData,Artifact,runTime] = Kalman_filt(raw_sig,stimTime,...
     stimVec,stimArt,Fs,respDelay)
 
 %%%%%%%%%%%% Create Stimulus artifact model %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -79,7 +79,7 @@ noise_vals.SA = 1e-10;
 noise_vals.ER = 1e-2;
 noise_vals.raw_data = 1;
 
-[FiltData,Artifact] = KalmanStimRemove(raw_sig,stimVec,SA_Models{5},...
+[FiltData,Artifact,runTime] = KalmanStimRemove(raw_sig,stimVec,SA_Models{5},...
     ER_Models{5},noise_vals);
 
 end

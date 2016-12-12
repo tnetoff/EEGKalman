@@ -5,6 +5,7 @@ window = 512; noverlap = 256; F = 0:500;
 % Generate neural signal with the stim response but with the stimulation
 % absent from the signal
 
+
 signals = {p_time,p_stimVec,nSignals_comb{2},...
     nSignals_template{2},nSignals_IIR{2},nSignals_FIR{2},...
     nSignals_Kalman{2}};
