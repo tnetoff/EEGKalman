@@ -35,27 +35,32 @@ pos(1) = pos(1)-0.07;
 pos(2) = pos(2);
 pos(3) = pos(3)+0.1;
 pos(4) = pos(4)+0.05;
-set(gca,'xlim',[10.35 10.50],'xtick',[],'ytick',[],'pos',pos);
+set(gca,'xlim',[10.35 10.50],'ylim',[-0.00025, 0.00025],...
+    'xtick',[],'ytick',[],'pos',pos);
 
 H(3) = subplot(5,2,4);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
 plot(r_time,nSignals_template{4},'-g'); hold off;
-set(gca,'xlim',[10.35 10.50],'xtick',[],'ytick',[]);
+set(gca,'xlim',[10.35 10.50],'ylim',[-0.00025, 0.00025],...
+    'xtick',[],'ytick',[],'pos',pos);
 
 H(4) = subplot(5,2,6);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
 plot(r_time,nSignals_IIR{4},'-c'); hold off;
-set(gca,'xlim',[10.35 10.50],'xtick',[],'ytick',[]);
+set(gca,'xlim',[10.35 10.50],'ylim',[-0.00025, 0.00025],...
+    'xtick',[],'ytick',[],'pos',pos);
 
 H(5) = subplot(5,2,8);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
 plot(r_time,nSignals_FIR{4},'-m'); hold off
-set(gca,'xlim',[10.35 10.50],'xtick',[],'ytick',[]);
+set(gca,'xlim',[10.35 10.50],'ylim',[-0.00025, 0.00025],...
+    'xtick',[],'ytick',[],'pos',pos);
 
 H(6) = subplot(5,2,10);
 plot(r_time,RandomStimData(:,2),'-r'); hold on;
 plot(r_time,nSignals_Kalman{4},'-k'); hold off;
-set(gca,'xlim',[10.35 10.50],'xtick',[],'ytick',[]);
+set(gca,'xlim',[10.35 10.50],'ylim',[-0.00025, 0.00025],...
+    'xtick',[],'ytick',[],'pos',pos);
 
 pos = get(H(2),'pos');
 pos(1) = pos(1)-0.02;
