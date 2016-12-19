@@ -5,8 +5,8 @@ function [filt_data,runTime] = template_filt(raw_data,stimTime,...
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 1.0
-%          1.1
+% Version: 1.0  Initial
+%          1.1  Added run time output
 % Date Completed: v1.0 10/25/2016
 %                 v1.1 12/12/2016
 % DESCRIPTION:

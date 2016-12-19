@@ -8,6 +8,10 @@ nSim = length(list)-2;
 RMSE_period_drift = zeros(nSim,5);
 RMSE_poisson_drift = zeros(nSim,5);
 
+% Run time vector
+RT_period_drift = zeros(nSim,5);
+RT_poisson_drift = zeros(nSim,5);
+
 for z = 3:nSim+2
 % Run all filters for all simulation data files
 % Load simulated poisson and periodic stim
@@ -158,6 +162,10 @@ nSim = length(list)-2;
 % RMSE vector
 RMSE_period_const = zeros(nSim,5);
 RMSE_poisson_const = zeros(nSim,5);
+
+% Run time vector
+RT_period_const = zeros(nSim,5);
+RT_poisson_const = zeros(nSim,5);
 
 for z = 3:nSim+2
 % Run all filters for all simulation data files
@@ -313,12 +321,14 @@ figure; hold on;
 %     'Poisson Non-Stationary','Poisson Stationary');
 % set(leg_hand,'box','off','fontsize',8);
 
-
-errorbar(1:5,mean(RMSE_period_drift,1),std(RMSE_period_drift,0,1),'--ok','linewidth',2);
-errorbar(1:5,mean(RMSE_period_const,1),std(RMSE_period_const,0,1),'-or','linewidth',2);
-errorbar(1:5,mean(RMSE_poisson_drift,1),std(RMSE_poisson_drift,0,1),'--xk','linewidth',2);
-errorbar(1:5,mean(RMSE_poisson_const,1),std(RMSE_poisson_const,0,1),'-xr','linewidth',2);
+errorbar(1:5,mean(RMSE_period_const,1),std(RMSE_period_const,0,1),'-ok','markersize',6);
+errorbar(1:5,mean(RMSE_period_drift,1),std(RMSE_period_drift,0,1),'--or','markersize',6);
+errorbar(1:5,mean(RMSE_poisson_const,1),std(RMSE_poisson_const,0,1),'-xk','markersize',6);
+errorbar(1:5,mean(RMSE_poisson_drift,1),std(RMSE_poisson_drift,0,1),'--xr','markersize',6);
 hold off;
+legend('Periodic Constant Stim Amp','Periodic Changing Stim Amp',...
+    'Poisson Constant Stim Amp','Poisson Changing Stim Amp');
+legend('boxoff');
 
 % filter_titles = {'Comb','Template','IIR','FIR','Kalman'};
 % boxplot(RMSE_period,filter_titles,'positions',1:5,'width',0.18); hold on;

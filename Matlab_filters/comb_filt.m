@@ -4,9 +4,10 @@ function [filt_sig,runTime] = comb_filt(varargin)
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 2.0
+% Version: 1.0  Initial 
+%          1.1  Added run time output
 % Date Completed: v1.0 10/25/2016
-%                 v2.0 12/02/2016
+%                 v1.1 12/02/2016
 % DESCRIPTION:  Filters a signal that has stimulation artifacts. Taking the
 % signal, a comb filter will be passed through the signal. Depending on how
 % many inputs are put into the function a different type of comb filter

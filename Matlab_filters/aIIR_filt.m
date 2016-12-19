@@ -4,8 +4,10 @@ function [stim_est,filt_sig,runTime] = aIIR_filt(raw_data,stimTime,order,LR)
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 1.0
+% Version: 1.0  Initial
+%          1.1  Added run time output
 % Date Completed: v1.0 10/25/2016
+%                 v1.1 12/19/2016
 % DESCRIPTION:
 %  Uses the least mean squares (LMS) algorithm to tune FIR filter
 %  coefficients. This is done to minimize the error between the desired and

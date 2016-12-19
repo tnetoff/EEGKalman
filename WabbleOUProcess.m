@@ -324,10 +324,11 @@ grid minor
 
 %% Run Time
 figure;
-plot(1:5,RT_period,'ok','Linewidth',2); hold on;
-plot(1:5,RT_poisson,'xk','Linewidth',2); hold off
-xlabel('Algorithm','fontsize',14); ylabel('Computational Cost, sec','fontsize',14);
-leg_hand = legend('Periodic','Poisson');
+plot(1:5,RT_period.*1000,'ok','Linewidth',2); hold on;
+plot(1:5,RT_poisson.*1000,'xr','Linewidth',2); hold off
+xlabel('Algorithm','fontsize',14); ylabel('Computational Cost, msec',...
+    'fontsize',14);
+leg_hand = legend('Periodic','Poisson','location','northwest');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'XTick',1:5,'Xticklabel',{'Comb','Template','IIR','FIR','Kalman'});
 set(gca','xlim',[0.5 5.5],'yscale','log');
