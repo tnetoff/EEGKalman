@@ -28,6 +28,45 @@ r_stimVec(r_stimTime) = 1;
 
 print_fig_hands = [];
 
+
+%% Blanking filter
+nSignals_blank = cell(1,4);
+nSignals_blank{1} = PeriodicStimData(:,2);
+nSignals_blank{2} = blanking_filt(PeriodicStimData(:,2),p_stimTime,10);
+nSignals_blank{3} = RandomStimData(:,2);
+nSignals_blank{4} = blanking_filt(RandomStimData(:,2),r_stimTime,10);
+figure;
+ax(1) = subplot(4,1,1);
+plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
+plot(p_time,nSignals_blank{2},'-b'); hold off;
+ylabel('Output, a.u.','fontsize',14);
+title({'Blanking Filter';'Periodic Input'});
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+
+ax(2) = subplot(4,1,2);
+plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
+ylabel('Input','fontsize',14);
+set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+linkaxes(ax,'x');
+
+aX(1) = subplot(4,1,3);
+plot(r_time,RandomStimData(:,2),'-r'); hold on;
+plot(r_time,nSignals_blank{4},'-b'); hold off;
+ylabel('Output, a.u.','fontsize',14);
+xlabel('Time, s','fontsize',14);
+title('Poisson Input');
+leg_hand = legend('Raw Signal','Filtered Signal');
+set(leg_hand,'box','off','fontsize',8);
+set(gca,'xlim',[0 15],'ylim',[-1e-3,1e-3]);
+
+aX(2) = subplot(4,1,4);
+plot(r_time,RandomStimData(:,1),'-k'); hold on;
+ylabel('Input','fontsize',14);
+set(gca,'xlim',[0 15],'ylim',[-0.5,0.55]);
+linkaxes(aX,'x');
+
 %% Comb filter
 tau_comb = 10;
 

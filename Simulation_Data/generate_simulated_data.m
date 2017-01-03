@@ -17,7 +17,9 @@ stimAmp(1:round(N/3)) = 175.*ones(1,round(N/3));
 stimAmp(round(N/3)+1:2*round(N/3)) = 175*1.20.*ones(1,round(N/3));
 stimAmp(2*round(N/3)+1:end) = 175*1.20*1.20.*ones(1,N-2*round(N/3));
 
-mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
+% mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
+%                     % in ms
+mu_ISI_int = 50;
 
 % Response parameters
 respDelay = 150;    % Delay for evoked response. Should be at least as long
@@ -47,5 +49,5 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 if save_data
-    save('Data20.mat');
+    save('Data5.mat');
 end

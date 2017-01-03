@@ -1,7 +1,7 @@
 function plotSpectrogram(signals,window,noverlap,F,fs)
 N = length(signals);
 H =[];
-figure;
+figure; hold on;
 
 % Plot of stimulus on times
 H(1) = subplot(N-1,1,1);
@@ -46,22 +46,22 @@ for i = 3:N-1
         'xtick',[],'ytick',[]);
 end
 
-% Move subplots to reduce white space
-for i = 2:length(H)
-    pos(2) = pos(2)-0.13;
-    set(H(i),'pos',pos);
-end
-
-% Create colorbar
-axes('Position', [0.38 0.1074 0.60 0.772],'Visible','off','clim',[-10,25]);
-c_hand = colorbar('Fontsize',14,'limits',[-10 25],'ytick',[-10 25],...
-    'yticklabel',{'-10','25'},'Box','off');
-c_hand.Label.String = 'dB';
-c_hand.Label.FontSize = 14;
-c_hand.Label.Rotation = 270;
-
+% % Move subplots to reduce white space
+% for i = 2:length(H)
+%     pos(2) = pos(2)-0.13;
+%     set(H(i),'pos',pos);
+% end
+% 
+% % Create colorbar
+% axes('Position', [0.38 0.1074 0.60 0.772],'Visible','off','clim',[-10,25]);
+% c_hand = colorbar('Fontsize',14,'limits',[-10 25],'ytick',[-10 25],...
+%     'yticklabel',{'-10','25'},'Box','off');
+% c_hand.Label.String = 'dB';
+% c_hand.Label.FontSize = 14;
+% c_hand.Label.Rotation = 270;
+% 
 % Add filter title to y-axis
-y_labels = {'Clean','Comb','Template','IIR','FIR','Kalman'};
+y_labels = {'Clean','Blanking','Comb','Template','IIR','FIR','Kalman'};
 for i = 2:N-1
     set(get(H(i),'YLabel'),'String',y_labels{i-1},'fontsize',14);
 end
