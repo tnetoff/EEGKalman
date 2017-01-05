@@ -4,8 +4,16 @@ clear all; close all; clc;
 
 % Run all filters for all simulation data files
 % Load simulated poisson and periodic stim
-load('Experimental_Data/RandomStimData.mat');
-load('Experimental_Data/PeriodicStimData.mat');
+% load('Experimental_Data/RandomStimData.mat');
+myStruct = load('Experimental_Data/poisson_stim_data_02252015.mat');
+RandomStimData(:,1) = myStruct.poisson_stim_data_02252015(:,2); 
+RandomStimData(:,2) = myStruct.poisson_stim_data_02252015(:,1);
+clear myStruct;
+% load('Experimental_Data/PeriodicStimData.mat');
+myStruct = load('Experimental_Data/RawData.mat');
+PeriodicStimData(:,1) = myStruct.Data(:,2);
+PeriodicStimData(:,2) = myStruct.Data(:,1);
+clear myStruct;
 % load('Experimental_Data/SeizureStimData.mat');
 
 fs1 = 5000;
@@ -43,12 +51,12 @@ ylabel('Output, a.u.','fontsize',14);
 title({'Blanking Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+% set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
 ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
-set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+% set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
 aX(1) = subplot(4,1,3);
@@ -85,12 +93,12 @@ ylabel('Output, a.u.','fontsize',14);
 title({'Comb Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+% set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
 ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
-set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+% set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
 aX(1) = subplot(4,1,3);
@@ -170,12 +178,12 @@ ylabel('Output, a.u.','fontsize',14);
 title({'Template Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+% set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
 ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
-set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+% set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
 aX(1) = subplot(4,1,3);
@@ -233,12 +241,12 @@ ylabel('Output, a.u.','fontsize',14);
 title({'FIR Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+% set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
 ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
-set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+% set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
 aX(1) = subplot(4,1,3);
@@ -296,12 +304,12 @@ ylabel('Output, a.u.','fontsize',14);
 title({'IIR Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+% set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
 ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
-set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+% set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
 aX(1) = subplot(4,1,3);

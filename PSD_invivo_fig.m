@@ -1,5 +1,5 @@
 % PSD parameters
-winL = 2048;
+winL = 1024;
 noverlap = 512;
 % winL = 256;
 % noverlap = 128;
