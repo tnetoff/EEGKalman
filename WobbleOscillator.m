@@ -29,7 +29,7 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 Fs = (1/dt)*1000;   % Sampling frequency
 
 % Ornstein-Uhlenbeck process parameters
-mu = T/dt;                  % Center frequency
+mu = T/dt;                  % Center period
 TC = T*20/dt;               % Time constant
 Theta=(1-exp(-1/TC));       % Smootheness of the process
 STD = T*0/dt;               % Standard deviation of the period
@@ -80,4 +80,5 @@ end
 % Set output
 varargout{1} = signal;
 varargout{2} = sysInput;
+varargout{3} = decay_cos;
 end
