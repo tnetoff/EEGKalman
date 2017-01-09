@@ -1,30 +1,44 @@
 clear all; close all; clc;
 
-load('Simulation_Data/Switching_Stim_Amp/Data.mat');
+load('Simulation_Data/Switching_Stim_Amp_2/Data.mat');
 
 % Generate simulated neural signal using periodic stimulation
 rng('default'); % Seed rng
-[nSignal,sysInput,oscillator] = WobbleOscillator(N,T,dt,stimArt,...
-    responseInput,sysAmp);
+[nSignal,sysInput,oscillator,oscillator_clean] = ...
+    WobbleOscillator(N,T,dt,stimArt,responseInput,sysAmp);
 
-figure;
+% ind = 35699;
+% ind = 35112;
 
-% Stim Artifact
-sArt = stimArt(35699-5:35699+144);
-subplot(3,2,1); plot(sArt);
-set(gca,'ylim',[-90,71],'xlim',[0,146],'xtick',{},'ytick',{});
+stop = 0;
+for i = 1:length(stimTime)
+figure(1); clf;
 
-% Evoked Response
-rIn = sysInput(35699+145:35699+145+200);
-subplot(3,2,2); plot(rIn);
-set(gca,'xlim',[0,201],'ylim',[0,0.35],'xtick',{},'ytick',{});
-
-% Oscillator with nothing
-oNo = oscillator(35699-5:35699+145+200);
-subplot(3,2,[3,4]); plot(oNo);
-set(gca,'xlim',[0,351],'xtick',{},'ytick',{});
+ind = stimTime(i);
 
 % Oscillator with everything
-oYes = nSignal(35699-5:35699+145+200);
-subplot(3,2,[5,6]); plot(oYes);
-set(gca,'xlim',[0,351],'ylim',[-90,71],'xtick',{},'ytick',{});
+oYes = nSignal(ind-5:ind+145+200);
+subplot(2,1,1); plot(0:350,oYes,'-k'); hold on;
+% set(gca,'xlim',[0,350],'ylim',[-90,72],'xtick',{},'ytick',{});
+set(gca,'xlim',[0,350]);
+
+% Stim Artifact
+sArt = stimArt(ind-5:ind+144);
+
+% Evoked Response
+rIn = oscillator(ind+145:ind+145+200);
+
+% Plot the stim and artifact superimposed on oscillator with everything
+plot(0:350,[sArt,rIn'],'color',[0,0,0,0.60]); hold off;
+
+% Oscillator with nothing
+oNo = oscillator_clean(ind-5:ind+145+200);
+subplot(2,1,2); plot(oNo,'-k');
+% set(gca,'xlim',[0,350],'xtick',{},'ytick',{});
+set(gca,'xlim',[0,350]);
+
+stop = input('Stop?');
+if stop
+    break;
+end
+end

@@ -1,5 +1,8 @@
 clear all; close all; clc;
 
+save_data = 0;
+
+while save_data == 0
 rng('shuffle');
 
 % Stimulation parameters
@@ -22,10 +25,10 @@ mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 % mu_ISI_int = 50;
 
 % Response parameters
-respDelay = 150;    % Delay for evoked response. Should be at least as long
+respDelay = 100;    % Delay for evoked response. Should be at least as long
                     % as the smallest ISI of the poisson train.
-tRise = 20;         % Rising time constant for evoked response
-tFall = 16;         % Falling time constant for evoked response
+tRise = 100;        % Rising time constant for evoked response
+tFall = 18;         % Falling time constant for evoked response
 
 % Neural signal parameters
 sysAmp = 0.8;
@@ -37,7 +40,7 @@ sysAmp = 0.8;
 max_int = round(max(diff(pStimTime))*dt);
 min_int = round(min(diff(pStimTime))*dt);
 
-figure;
+figure(1); clf;
 hist(diff(pStimTime)*dt,linspace(min_int,max_int,max_int-min_int));
 
 % Generate period stimultion
@@ -48,6 +51,5 @@ IPI = round(N/length(pStimTime));
 clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
-if save_data
-    save('Data30.mat');
 end
+save('Switching_Stim_Amp_2/Data.mat');

@@ -1,39 +1,48 @@
 clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-% load('Simulation_Data/High_Freq/Data.mat');
-% load('Simulation_Data/Data_increased_stim_amp_half.mat');
 load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
+% load('Simulation_Data/Switching_Stim_Amp_2/Data.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
+
+% Response amplitude
+respAmp = 0.8;
 
 % Generate simulated neural signal without any stimulation
 rng('default'); % Seed rng
 stimArt_none = zeros(N,1);
 responseInput_none = zeros(N,1);
 [nSignal,sysInput] = WobbleOscillator(N,T,dt,stimArt_none,...
-    responseInput_none,sysAmp);
+    responseInput_none,respAmp);
 
 % Generate simulated neural signal using periodic stimulation
 rng('default'); % Seed rng
 [nSignal_period,sysInput_period] = WobbleOscillator(N,T,dt,stimArt,...
-    responseInput,sysAmp);
+    responseInput,respAmp);
     
 % Generate simulated neural signal using Poisson stimulation
 rng('default'); % Seed rng
 [nSignal_poisson,sysInput_poisson] = WobbleOscillator(N,T,dt,pStimArt,...
-    pResponseInput,sysAmp);
+    pResponseInput,respAmp);
 
 % Generate neural signal with the stim response but with the stimulation
-% absent from the signal
+% absent from the signal (Periodic)
 rng('default'); 
 stimArt_clean = zeros(size(stimArt));
-[nSignal_clean,sysInput_clean] = WobbleOscillator(N,T,dt,stimArt_clean,...
-    responseInput,sysAmp);
+[nSignal_clean_period] = WobbleOscillator(N,T,dt,stimArt_clean,...
+    responseInput,respAmp);
+
+% Generate neural signal with the stim response but with the stimulation
+% absent from the signal (Poisson)
+rng('default');
+[nSignal_clean_poisson] = WobbleOscillator(N,T,dt,stimArt_clean,...
+    pResponseInput,respAmp);
 
 % Store all oscillations in a cell variable
-nSignals = {nSignal,nSignal_period,nSignal_poisson,nSignal_clean};
+nSignals = {nSignal,nSignal_period,nSignal_poisson,nSignal_clean_period,...
+    nSignal_clean_poisson};
 sysInputs = {sysInput,sysInput_period,sysInput_poisson};
 print_fig_hands = [];
 
@@ -42,31 +51,31 @@ figure; hold on;
 h(1) = subplot(2,2,1); plot(time,nSignal_period,'-k');
 ylabel('Output, A.U.','fontsize',14);
 title('Periodic Stimulation');
-set(gca,'ylim',[-110 100]);
+% set(gca,'ylim',[-110 100]);
 h(2) = subplot(2,2,3); plot(time,sysInput_period,'-k');
 xlabel('Time, s','fontsize',14);
 ylabel('Input, A.U','fontsize',14);
 h(3) = subplot(2,2,2); plot(time,nSignal_poisson,'-k');
 title('Poisson Stimulation');
-set(gca,'ylim',[-110 100]);
+% set(gca,'ylim',[-110 100]);
 h(4) = subplot(2,2,4); plot(time,sysInput_poisson,'-k');
 xlabel('Time, s','fontsize',14);
 hold off;
 linkaxes(h,'x');
-set(gca','xlim',[16 17]);
+% set(gca','xlim',[16 17]);
 
-% Plot PSD of simulated neural signals
-plotPSD(nSignals,(1/dt)*1000,512,256,[],{'k','b','r',[255,215,0]./256}...
-    ,{'-','-','-','-'},{1.5,1.5,1.5,1.5});
-title('Power Spectral Density - Neural Signal');
-leg_hand = legend('No Input','Periodic Input','Poisson Input',...
-    'Clean Signal');
-set(leg_hand,'box','off');
-set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',[-35,-1],...
-    'ytick',[-35,-30,-25,-20,-15,-10,-5,-2],'yticklabel',...
-    {'-35','-30','-25','-20','-15','-10','-5','-2'},...
-    'xtick',[10,20,50,100,200,500,1000],'xticklabel',...
-    {'10','20','50','100','200','500','1000'});
+% % Plot PSD of simulated neural signals
+% plotPSD(nSignals,(1/dt)*1000,512,256,[],{'k','b','r',[255,215,0]./256}...
+%     ,{'-','-','-','-','-'},{1.5,1.5,1.5,1.5});
+% title('Power Spectral Density - Neural Signal');
+% leg_hand = legend('No Input','Periodic Input','Poisson Input',...
+%     'Clean Signal');
+% set(leg_hand,'box','off');
+% set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',[-35,-1],...
+%     'ytick',[-35,-30,-25,-20,-15,-10,-5,-2],'yticklabel',...
+%     {'-35','-30','-25','-20','-15','-10','-5','-2'},...
+%     'xtick',[10,20,50,100,200,500,1000],'xticklabel',...
+%     {'10','20','50','100','200','500','1000'});
 
 % RMSE vector
 RMSE_period = zeros(1,5);
@@ -77,13 +86,14 @@ RT_period = zeros(1,6);
 RT_poisson = zeros(1,6);
 
 %% Blanking filter
-nSignals_blank = cell(1,5);
-nSignals_blank{1} = nSignals{4};
-nSignals_blank{2} = nSignals{2};
-[nSignals_blank{3},RT_period(1)] = ...
+nSignals_blank = cell(1,6);
+nSignals_blank{1} = nSignals{4};                    % Clean periodic
+nSignals_blank{2} = nSignals{2};                    % Periodic unfilt
+[nSignals_blank{3},RT_period(1)] = ...              % Periodic filt
     blanking_filt(nSignals{2},stimTime,respDelay);
-nSignals_blank{4} = nSignals{3};
-[nSignals_blank{5},RT_poisson(1)] = ...
+nSignals_blank{4} = nSignals{5};                    % Clean poisson
+nSignals_blank{5} = nSignals{3};                    % Poisson unfilt
+[nSignals_blank{6},RT_poisson(1)] = ...             % Poisson filt
     blanking_filt(nSignals{3},pStimTime,respDelay);
 
 figure;
@@ -91,14 +101,14 @@ subplot(2,1,1);
 plot(time,nSignals_blank{2},'-r'); hold on;
 plot(time,nSignals_blank{3},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
-title({'Comb Filter';'Periodic Input'});
+title({'Blanking Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 subplot(2,1,2);
-plot(time,nSignals_blank{4},'-r'); hold on;
-plot(time,nSignals_blank{5},'-b'); hold off;
+plot(time,nSignals_blank{5},'-r'); hold on;
+plot(time,nSignals_blank{6},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -109,19 +119,18 @@ set(gca,'xlim',[16 17],'ylim',[-110,130]);
 % Calculate root mean square error
 RMSE_period(1) = RMSE(nSignals_blank{1}(120000:end-100),...
     nSignals_blank{3}(120000:end-100));
-RMSE_poisson(1) = RMSE(nSignals_blank{1}(120000:end-100),...
-    nSignals_blank{5}(120000:end-100));
+RMSE_poisson(1) = RMSE(nSignals_blank{4}(120000:end-100),...
+    nSignals_blank{6}(120000:end-100));
 
 %% Comb filter
-nSignals_comb = cell(1,5);
-nSignals_comb{1} = nSignals{4};
-nSignals_comb{2} = nSignals{2};
-% nSignals_comb{3} = comb_filt(nSignals{2},IPI);
-[nSignals_comb{3},RT_period(2)] = ...
+nSignals_comb = cell(1,6);
+nSignals_comb{1} = nSignals{4};                     % Clean periodic
+nSignals_comb{2} = nSignals{2};                     % Periodic unfilt
+[nSignals_comb{3},RT_period(2)] = ...               % Periodic filt
     comb_filt(nSignals{2},stimTime,1/(respDelay*3));
-nSignals_comb{4} = nSignals{3};
-% nSignals_comb{5} = comb_filt(nSignals{3},IPI);
-[nSignals_comb{5},RT_poisson(2)] = ...
+nSignals_comb{4} = nSignals{5};                     % Clean poisson
+nSignals_comb{5} = nSignals{3};                     % Poisson unfilt
+[nSignals_comb{6},RT_poisson(2)] = ...              % Poisson filt
     comb_filt(nSignals{3},pStimTime,1/(respDelay*3));
 
 figure;
@@ -135,8 +144,8 @@ set(leg_hand,'box','off','fontsize',8);
 set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 subplot(2,1,2);
-plot(time,nSignals_comb{4},'-r'); hold on;
-plot(time,nSignals_comb{5},'-b'); hold off;
+plot(time,nSignals_comb{5},'-r'); hold on;
+plot(time,nSignals_comb{6},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -147,14 +156,15 @@ set(gca,'xlim',[16 17],'ylim',[-110,130]);
 % Calculate root mean square error
 RMSE_period(2) = RMSE(nSignals_comb{1}(120000:end-100),...
     nSignals_comb{3}(120000:end-100));
-RMSE_poisson(2) = RMSE(nSignals_comb{1}(120000:end-100),...
-    nSignals_comb{5}(120000:end-100));
+RMSE_poisson(2) = RMSE(nSignals_comb{4}(120000:end-100),...
+    nSignals_comb{6}(120000:end-100));
 
 %% Template filter
-template = cell(1,5);
-nSignals_template{1} = nSignals{4};
-nSignals_template{2} = nSignals{2};
-nSignals_template{4} = nSignals{3};
+template = cell(1,6);
+nSignals_template{1} = nSignals{4}; % Clean periodic
+nSignals_template{2} = nSignals{2}; % Periodic unfilt
+nSignals_template{4} = nSignals{5}; % Clean poisson
+nSignals_template{5} = nSignals{3}; % Poisson unfilt
 
 % Get template for periodic stim
 ind = find(stimTime<round(200000/3));
@@ -177,7 +187,7 @@ template{2} = mean(StimResp,1);
 % Apply template filter
 [nSignals_template{3},RT_period(3)] = ...
     template_filt(nSignals{2},stimTime,respDelay,template{1});
-[nSignals_template{5},RT_poisson(3)] = ...
+[nSignals_template{6},RT_poisson(3)] = ...
     template_filt(nSignals{3},pStimTime,respDelay,template{2});
 
 figure;
@@ -191,8 +201,8 @@ set(leg_hand,'box','off','fontsize',8);
 % set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 h(2)= subplot(2,1,2); 
-plot(time,nSignals_template{4},'-r'); hold on;
-plot(time,nSignals_template{5},'-b'); hold off;
+plot(time,nSignals_template{5},'-r'); hold on;
+plot(time,nSignals_template{6},'-b'); hold off;
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -204,25 +214,31 @@ set(leg_hand,'box','off','fontsize',8);
 % Calculate root mean square error
 RMSE_period(3) = RMSE(nSignals_template{1}(120000:end-100),...
     nSignals_template{3}(120000:end-100));
-RMSE_poisson(3) = RMSE(nSignals_template{1}(120000:end-100),...
-    nSignals_template{5}(120000:end-100));
+RMSE_poisson(3) = RMSE(nSignals_template{4}(120000:end-100),...
+    nSignals_template{6}(120000:end-100));
 
 %% FIR filter
 order_FIR = 50; LR_FIR = 0.09;
-nSignals_FIR = cell(1,5);
-nSignals_FIR{1} = nSignals{4};
+% order_FIR = 50; LR_FIR = 0.5;
+nSignals_FIR = cell(1,6);
+nSignals_FIR{1} = nSignals{4};  % Clean periodic
+nSignals_FIR{4} = nSignals{5};  % Clean poisson
+
+% Run filter periodic
 [~,FIR_filt_sig,runTime] = aFIR_filt(nSignals{2},stimVec,order_FIR,LR_FIR);
-nSignals_FIR{2} = nSignals{2};
-nSignals_FIR{3} = FIR_filt_sig;
+nSignals_FIR{2} = nSignals{2};  % Periodic unfilt
+nSignals_FIR{3} = FIR_filt_sig; % Periodic filt
 RT_period(4) = runTime;
+
+% Run filter poisson
 [~,FIR_filt_sig,runTime] = aFIR_filt(nSignals{3},pStimVec,order_FIR,LR_FIR);
-nSignals_FIR{4} = nSignals{3};
-nSignals_FIR{5} = FIR_filt_sig;
+nSignals_FIR{5} = nSignals{3};  % Poisson unfilt
+nSignals_FIR{6} = FIR_filt_sig; % Poisson filt
 RT_poisson(4) = runTime;
 
 figure;
 subplot(2,1,1);
-plot(time,nSignals{2},'-r'); hold on;
+plot(time,nSignals_FIR{2},'-r'); hold on;
 plot(time,nSignals_FIR{3},'-b'); hold off;
 % plot(stim_est,'-g'); hold off;
 leg_hand = legend('Raw Signal','Filtered Signal');
@@ -232,8 +248,8 @@ ylabel('Output, A.U.','fontsize',14);
 set(gca,'ylim',[-110 130]);
 
 subplot(2,1,2);
-plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals_FIR{5},'-b'); hold off;
+plot(time,nSignals_FIR{5},'-r'); hold on;
+plot(time,nSignals_FIR{6},'-b'); hold off;
 ylabel('Output, A.U.','fontsize',14);
 xlabel('Time, s','fontsize',14);
 title('Poisson Input');
@@ -244,31 +260,32 @@ set(gca,'ylim',[-110 130]);
 % Calculate root mean square error
 RMSE_period(4) = RMSE(nSignals_FIR{1}(120000:end-100),...
     nSignals_FIR{3}(120000:end-100));
-RMSE_poisson(4) = RMSE(nSignals_FIR{1}(120000:end-100),...
-    nSignals_FIR{5}(120000:end-100));
+RMSE_poisson(4) = RMSE(nSignals_FIR{4}(120000:end-100),...
+    nSignals_FIR{6}(120000:end-100));
 
 %% IIR filter
-% order_IIR = 30; LR_IIR = 0.001;
-order_IIR = 30; LR_IIR = 0.0001;
-nSignals_IIR = cell(1,5);
-nSignals_IIR{1} = nSignals{4};
+% order_IIR = 30; LR_IIR = 0.003;
+order_IIR = 30; LR_IIR = 0.001; % for "Data6.mat"
+nSignals_IIR = cell(1,6);
+nSignals_IIR{1} = nSignals{4};  % Clean periodic
+nSignals_IIR{4} = nSignals{5};  % Clean poisson
 
 % Periodic stim
 [~,IIR_filt_sig,runTime] = aIIR_filt(nSignals{2},stimVec,order_IIR,LR_IIR);
-nSignals_IIR{2} = nSignals{2};
-nSignals_IIR{3} = IIR_filt_sig;
+nSignals_IIR{2} = nSignals{2};  % Periodic unfilt
+nSignals_IIR{3} = IIR_filt_sig; % Periodic filt
 RT_period(5) = runTime;
 
 % Poisson stim
 [~,IIR_filt_sig,runTime] = aIIR_filt(nSignals{3},pStimVec,order_IIR,LR_IIR);
-nSignals_IIR{4} = nSignals{3};
-nSignals_IIR{5} = IIR_filt_sig;
+nSignals_IIR{5} = nSignals{3};  % Poisson unfilt
+nSignals_IIR{6} = IIR_filt_sig; % Poisson filt
 RT_poisson(5) = runTime;
 
 % Plot periodic results
 figure;
 subplot(2,1,1);
-plot(time,nSignals{2},'-r'); hold on;
+plot(time,nSignals_IIR{2},'-r'); hold on;
 plot(time,nSignals_IIR{3},'-b'); hold off; 
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
@@ -277,8 +294,8 @@ ylabel('Output, a.u.','fontsize',14);
 set(gca,'ylim',[-110 130]);
 
 subplot(2,1,2);
-plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals_IIR{5},'-b'); hold off; 
+plot(time,nSignals_IIR{5},'-r'); hold on;
+plot(time,nSignals_IIR{6},'-b'); hold off; 
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 title('Poisson Input');
@@ -289,18 +306,19 @@ set(gca,'ylim',[-110 130]);
 % Calculate root mean square error
 RMSE_period(5) = RMSE(nSignals_IIR{1}(120000:end-100),...
     nSignals_IIR{3}(120000:end-100));
-RMSE_poisson(5) = RMSE(nSignals_IIR{1}(120000:end-100),...
-    nSignals_IIR{5}(120000:end-100));
+RMSE_poisson(5) = RMSE(nSignals_IIR{4}(120000:end-100),...
+    nSignals_IIR{6}(120000:end-100));
 
 %% Kalman Filter
-nSignals_Kalman = cell(1,5);
-nSignals_Kalman{1} = nSignals{4};
+nSignals_Kalman = cell(1,6);
+nSignals_Kalman{1} = nSignals{4};   % Clean periodic
+nSignals_Kalman{4} = nSignals{5};   % Clean poisson
 
 % PERIODIC INPUT
 [kalman_filt_sig,kalman_stim_art,runTime] = Kalman_filt(nSignals{2},stimTime,...
     stimVec,stimArt,(1/dt)*1000,respDelay);
-nSignals_Kalman{2} = nSignals{2};
-nSignals_Kalman{3} = kalman_filt_sig;
+nSignals_Kalman{2} = nSignals{2};       % Periodic unfilt
+nSignals_Kalman{3} = kalman_filt_sig;   % Periodic filt
 RT_period(6) = runTime;
 
 figure; 
@@ -318,8 +336,8 @@ title({'Kalman filter';'Periodic Input'});
 % POISSON INPUT
 [kalman_filt_sig,kalman_stim_art,runTime] = Kalman_filt(nSignals{3},...
     pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
-nSignals_Kalman{4} = nSignals{3};
-nSignals_Kalman{5} = kalman_filt_sig;
+nSignals_Kalman{5} = nSignals{3};       % Poisson unfilt
+nSignals_Kalman{6} = kalman_filt_sig;   % Poisson filt
 RT_poisson(6) = runTime;
 
 subplot(2,1,2);
@@ -337,8 +355,8 @@ set(gca,'ylim',[-110 130]);
 % Calculate root mean square error
 RMSE_period(6) = RMSE(nSignals_Kalman{1}(120000:end-100),...
     nSignals_Kalman{3}(120000:end-100));
-RMSE_poisson(6) = RMSE(nSignals_Kalman{1}(120000:end-100),...
-    nSignals_Kalman{5}(120000:end-100));
+RMSE_poisson(6) = RMSE(nSignals_Kalman{4}(120000:end-100),...
+    nSignals_Kalman{6}(120000:end-100));
 
 %% Plot spectrograms
 spectrogram_fig;
@@ -348,10 +366,10 @@ PSD_fig;
 
 %% Plot time series for each type of stimulation
 % Periodic
-time_series_periodic_fig;
+% time_series_periodic_fig;
 
 % Poisson
-time_series_poisson_fig;
+% time_series_poisson_fig;
 
 %% Plot RMSE
 figure;

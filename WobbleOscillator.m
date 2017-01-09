@@ -5,15 +5,16 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 1.1
+% Version: 1.2
 % Date Completed:   v1.0 10/27/2016
 %                   v1.1 11/02/2016
+%                   v1.2 01/09/2016
 % DESCRIPTION:
 %   Using the inverse Z-transform of a decaying cosine function, a input
 %   and output is generated. 
 % INPUTS:   N           [=] Length of signal to generate in terms of data 
 %                           points
-%           T           [=] Period of stimulation in terms of data points
+%           T           [=] Period of oscillation in terms of data points
 %           dt          [=] Time step of the simulation in ms
 %           stimArt     [=] Stimulation artifact vector that is added to
 %                           the output signal when stimulation occurs
@@ -24,6 +25,7 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 %
 % OUTPUTS:  varargout{1}[=] Signal of length N
 %           varargout{2}[=] Stimulation vector.
+%           varargout{3}[=] Oscillator without any inputs
 
 % Simulation Parameters
 Fs = (1/dt)*1000;   % Sampling frequency
@@ -42,6 +44,7 @@ a=exp(-1/DampTC);
 % Variables
 decay_cos = zeros(N,1);
 decay_sin = zeros(N,1);
+decay_cos_clean = zeros(N,1);
 amp = zeros(N,1);
 signal = zeros(N,1);
 sysInput = zeros(N,1);
@@ -68,6 +71,8 @@ for i=3:N
         a^2*decay_cos(i-2);     
     decay_sin(i)=a*sin(w)*inputLast+2*a*decay_sin(i-1)*cos(w)-...
         a^2*decay_sin(i-2);
+    decay_cos_clean(i)=0-(a*0-2*a*decay_cos(i-1))*cos(w)-...
+        a^2*decay_cos(i-2);     
     
     % Update the amplitude (Don't really understand why this is done)
     amp(i)=sqrt(decay_cos(i)^2+decay_sin(i)^2);
@@ -81,4 +86,5 @@ end
 varargout{1} = signal;
 varargout{2} = sysInput;
 varargout{3} = decay_cos;
+varargout{4} = decay_cos_clean;
 end
