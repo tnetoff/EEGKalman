@@ -1,8 +1,8 @@
 clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
-% load('Simulation_Data/Switching_Stim_Amp_2/Data.mat');
+% load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
+load('Simulation_Data/Switching_Stim_Amp_2/Data2.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -218,7 +218,7 @@ RMSE_poisson(3) = RMSE(nSignals_template{4}(120000:end-100),...
     nSignals_template{6}(120000:end-100));
 
 %% FIR filter
-order_FIR = 50; LR_FIR = 0.09;
+order_FIR = 50; LR_FIR = 0.1;
 % order_FIR = 50; LR_FIR = 0.5;
 nSignals_FIR = cell(1,6);
 nSignals_FIR{1} = nSignals{4};  % Clean periodic
@@ -245,7 +245,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 title({'Adaptive FIR filter';'Periodic Input'});
 ylabel('Output, A.U.','fontsize',14);
-set(gca,'ylim',[-110 130]);
+% set(gca,'ylim',[-110 130]);
 
 subplot(2,1,2);
 plot(time,nSignals_FIR{5},'-r'); hold on;
@@ -255,7 +255,7 @@ xlabel('Time, s','fontsize',14);
 title('Poisson Input');
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'ylim',[-110 130]);
+% set(gca,'ylim',[-110 130]);
 
 % Calculate root mean square error
 RMSE_period(4) = RMSE(nSignals_FIR{1}(120000:end-100),...
@@ -264,8 +264,8 @@ RMSE_poisson(4) = RMSE(nSignals_FIR{4}(120000:end-100),...
     nSignals_FIR{6}(120000:end-100));
 
 %% IIR filter
-% order_IIR = 30; LR_IIR = 0.003;
-order_IIR = 30; LR_IIR = 0.001; % for "Data6.mat"
+order_IIR = 30; LR_IIR = 0.001;
+% order_IIR = 30; LR_IIR = 0.001; % for "Data6.mat"
 nSignals_IIR = cell(1,6);
 nSignals_IIR{1} = nSignals{4};  % Clean periodic
 nSignals_IIR{4} = nSignals{5};  % Clean poisson
@@ -291,7 +291,7 @@ leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
 title({'Adaptive IIR filter';'Periodic Input'});
 ylabel('Output, a.u.','fontsize',14);
-set(gca,'ylim',[-110 130]);
+% set(gca,'ylim',[-110 130]);
 
 subplot(2,1,2);
 plot(time,nSignals_IIR{5},'-r'); hold on;
@@ -301,7 +301,7 @@ set(leg_hand,'box','off','fontsize',8);
 title('Poisson Input');
 ylabel('Output, a.u.','fontsize',14);
 xlabel('Time, s','fontsize',14);
-set(gca,'ylim',[-110 130]);
+% set(gca,'ylim',[-110 130]);
 
 % Calculate root mean square error
 RMSE_period(5) = RMSE(nSignals_IIR{1}(120000:end-100),...
@@ -330,7 +330,7 @@ ylabel('Output, A.U.','fontsize',14);
 leg_hand = legend('Raw Signal','Filtered Signal',...
     'Stimulus Artifact Model');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'ylim',[-110 130]);
+% set(gca,'ylim',[-110 130]);
 title({'Kalman filter';'Periodic Input'});
 
 % POISSON INPUT
@@ -350,7 +350,7 @@ title('Poisson Input');
 leg_hand = legend('Raw Signal','Filtered Signal',...
     'Stimulus Artifact Model');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'ylim',[-110 130]);
+% set(gca,'ylim',[-110 130]);
 
 % Calculate root mean square error
 RMSE_period(6) = RMSE(nSignals_Kalman{1}(120000:end-100),...

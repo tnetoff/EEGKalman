@@ -19,6 +19,7 @@ stimAmp = zeros(1,N);
 stimAmp(1:round(N/3)) = 175.*ones(1,round(N/3));
 stimAmp(round(N/3)+1:2*round(N/3)) = 175*1.20.*ones(1,round(N/3));
 stimAmp(2*round(N/3)+1:end) = 175*1.20*1.20.*ones(1,N-2*round(N/3));
+stimAmp = stimAmp./5;
 
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
                     % in ms
@@ -27,8 +28,8 @@ mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 % Response parameters
 respDelay = 100;    % Delay for evoked response. Should be at least as long
                     % as the smallest ISI of the poisson train.
-tRise = 100;        % Rising time constant for evoked response
-tFall = 18;         % Falling time constant for evoked response
+tRise = 5;        % Rising time constant for evoked response
+tFall = 10;         % Falling time constant for evoked response
 
 % Neural signal parameters
 sysAmp = 0.8;
@@ -52,4 +53,4 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 end
-save('Switching_Stim_Amp_2/Data.mat');
+save('Switching_Stim_Amp_2/Data2.mat');

@@ -62,11 +62,14 @@ responseInput = zeros(N,1);
 
 % Fill in the vectors starting at index 3 as we look at the past two points
 % in history
-for i = 3:N
-    % Calculate alpha function
-    responseInput(i) = (A-B)*responseOnsets(i)+...
-        (A+B)*responseInput(i-1)- A*B*responseInput(i-2);
-end
+% for i = 3:N
+%     % Calculate alpha function
+%     responseInput(i) = (A-B)*responseOnsets(i)+...
+%         (A+B)*responseInput(i-1)- A*B*responseInput(i-2);
+% end
+t = 0:100;
+difExp = exp(-t/tFall)-exp(-t/tRise);
+responseInput = conv(difExp,responseOnsets);
 
 % Find stimulation times
 stimTime = find(responseOnsets)-respDelay;
