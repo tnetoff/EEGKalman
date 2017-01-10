@@ -37,7 +37,7 @@ for i = 1:length(stimTime)
     plot(oNo,'color',[0,0,1,0.60]);
     % set(gca,'xlim',[0,350],'xtick',{},'ytick',{});
     set(gca,'xlim',[0,210]);
-    
+        
     figure(2); clf; plot(rIn);
     
     stop = input('Stop?');

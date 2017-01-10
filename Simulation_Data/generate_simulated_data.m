@@ -19,7 +19,7 @@ stimAmp = zeros(1,N);
 stimAmp(1:round(N/3)) = 175.*ones(1,round(N/3));
 stimAmp(round(N/3)+1:2*round(N/3)) = 175*1.20.*ones(1,round(N/3));
 stimAmp(2*round(N/3)+1:end) = 175*1.20*1.20.*ones(1,N-2*round(N/3));
-stimAmp = stimAmp./5;
+% stimAmp = stimAmp./5;
 
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
                     % in ms

@@ -79,7 +79,39 @@ noise_vals.SA = 1e-10;
 noise_vals.ER = 1e-2;
 noise_vals.raw_data = 1;
 
-[FiltData,Artifact,runTime] = KalmanStimRemove(raw_sig,stimVec,SA_Models{5},...
-    ER_Models{5},noise_vals);
+% Determine "best" model order for stimulus artifact
+SA_Model_Ave = 99999999;
+SA_Model_Order = 0;
+for z = 3:length(SA_Models)
+    eigVals = abs(eig(SA_Models{z}.A));
+    if isempty(find(eigVals>=1))
+        if mean(eigVals)<SA_Model_Ave
+            SA_Model_Ave = mean(eigVals);
+            SA_Model_Order = z;
+        end
+    end
+end
+if SA_Model_Order == 0
+    SA_Model_Order = 5;
+end
+
+% Determine "best" model order for evoked response
+ER_Model_Ave = 99999999;
+ER_Model_Order = 0;
+for z = 3:length(ER_Models)
+    eigVals = abs(eig(ER_Models{z}.A));
+    if isempty(find(eigVals>=1))
+        if mean(eigVals)<ER_Model_Ave
+            ER_Model_Ave = mean(eigVals);
+            ER_Model_Order = z;
+        end
+    end
+end
+if ER_Model_Order == 0
+    ER_Model_Order = 5;
+end
+
+[FiltData,Artifact,runTime] = KalmanStimRemove(raw_sig,stimVec,...
+    SA_Models{SA_Model_Order},ER_Models{ER_Model_Order},noise_vals);
 
 end
