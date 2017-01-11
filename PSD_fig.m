@@ -3,14 +3,14 @@ Fs = (1/dt)*1000;
 winL = 512;
 noverlap = 256;
 nfft = [];
-cmap = {[255,215,0]./256,'r',[160,32,240]./255,'b','g','c','m','k'};
-linestyle = {'-','-','-','-','-','-','-','-'};
-linewidth = {3.5,1.5,1.5,1.5,1.5,1.5,1.5,1,5};
+cmap = {[255,215,0]./256,'r',[160,32,240]./255,'b','g','c','m','k','y'};
+linestyle = {'-','-','-','-','-','-','-','-','-'};
+linewidth = {3.5,1.5,1.5,1.5,1.5,1.5,1.5,1,5,5};
 
 % Periodic
 nSignals_period = {nSignals{4},nSignals{2},nSignals_blank{3},...
     nSignals_comb{3},nSignals_template{3},nSignals_FIR{3},...
-    nSignals_IIR{3},nSignals_Kalman{3}};
+    nSignals_IIR{3},nSignals_Kalman{3},Kalman_period_clean};
 plotPSD(nSignals_period,Fs,winL,noverlap,nfft,cmap,linestyle,linewidth);
 leg_hand = legend('Clean','Unfiltered','Blanking','Comb','Template',...
     'FIR','IIR','Kalman');
@@ -24,7 +24,7 @@ set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',[-40,-2],...
 % Poisson
 nSignals_poisson = {nSignals{5},nSignals{3},nSignals_blank{6},...
     nSignals_comb{6},nSignals_template{6},nSignals_FIR{6},...
-    nSignals_IIR{6},nSignals_Kalman{6}};
+    nSignals_IIR{6},nSignals_Kalman{6},Kalman_poisson_clean};
 plotPSD(nSignals_poisson,Fs,winL,noverlap,nfft,cmap,linestyle,linewidth);
 leg_hand = legend('Clean','Unfiltered','Blanking','Comb','Template',...
     'FIR','IIR','Kalman');

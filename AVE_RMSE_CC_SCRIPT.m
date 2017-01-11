@@ -199,6 +199,26 @@ RMSE_period_drift(z-2,6) = RMSE(nSignals_Kalman{1}(120000:end-100),...
     nSignals_Kalman{3}(120000:end-100));
 RMSE_poisson_drift(z-2,6) = RMSE(nSignals_Kalman{4}(120000:end-100),...
     nSignals_Kalman{6}(120000:end-100));
+
+% Since Kalman just doesn't follow the trace even outside of the stimulus
+% artifact, run the Kalman filter on the clean data set and subtract that
+% error from the RMSE of the Kalman filter run on the trace with
+% stimulation artifact.
+% PERIODIC INPUT
+stimVec_clean = zeros(size(stimVec));
+[Kalman_period_clean] = Kalman_filt(nSignals{4},...
+    stimTime,stimVec_clean,stimArt,(1/dt)*1000,respDelay);
+
+% POISSON INPUT
+pStimVec_clean = zeros(size(pStimVec));
+[Kalman_poisson_clean] = Kalman_filt(nSignals{5},...
+    pStimTime,pStimVec_clean,stimArt,(1/dt)*1000,respDelay);
+
+% Subtract RMSE error from previously calculated RMSE
+RMSE_period_drift(z-2,6) = RMSE_period_drift(z-2,6) - RMSE(nSignals_Kalman{1}(120000:end-100),...
+    Kalman_period_clean(120000:end-100));
+RMSE_poisson_drift(z-2,6) = RMSE_poisson_drift(z-2,6) - RMSE(nSignals_Kalman{4}(120000:end-100),...
+    Kalman_poisson_clean(120000:end-100));
 end
 
 %% Stationary Stim Amp
@@ -402,27 +422,47 @@ RMSE_period_const(z-2,6) = RMSE(nSignals_Kalman{1}(120000:end-100),...
     nSignals_Kalman{3}(120000:end-100));
 RMSE_poisson_const(z-2,6) = RMSE(nSignals_Kalman{4}(120000:end-100),...
     nSignals_Kalman{6}(120000:end-100));
+
+% Since Kalman just doesn't follow the trace even outside of the stimulus
+% artifact, run the Kalman filter on the clean data set and subtract that
+% error from the RMSE of the Kalman filter run on the trace with
+% stimulation artifact.
+% PERIODIC INPUT
+stimVec_clean = zeros(size(stimVec));
+[Kalman_period_clean] = Kalman_filt(nSignals{4},...
+    stimTime,stimVec_clean,stimArt,(1/dt)*1000,respDelay);
+
+% POISSON INPUT
+pStimVec_clean = zeros(size(pStimVec));
+[Kalman_poisson_clean] = Kalman_filt(nSignals{5},...
+    pStimTime,pStimVec_clean,stimArt,(1/dt)*1000,respDelay);
+
+% Subtract RMSE error from previously calculated RMSE
+RMSE_period_const(z-2,6) = RMSE_period_const(z-2,6) - RMSE(nSignals_Kalman{1}(120000:end-100),...
+    Kalman_period_clean(120000:end-100));
+RMSE_poisson_const(z-2,6) = RMSE_poisson_const(z-2,6) - RMSE(nSignals_Kalman{4}(120000:end-100),...
+    Kalman_poisson_clean(120000:end-100));
 end
 
 %% Plot RMSE
 figure; hold on;
-% plot(1:6,mean(RMSE_period_drift,1),'--ok','Linewidth',2,'markersize',8); 
-% plot(1:6,mean(RMSE_period_const,1),'-ok','linewidth',2,'markersize',8);
-% plot(1:6,mean(RMSE_poisson_drift,1),'--xr','Linewidth',2,'markersize',8);
-% plot(1:6,mean(RMSE_poisson_const,1),'-xr','linewidth',2,'markersize',8);
-% hold off;
-% leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
-%     'Poisson Non-Stationary','Poisson Stationary');
-% set(leg_hand,'box','off','fontsize',8);
-
-errorbar(1:6,mean(RMSE_period_const,1),std(RMSE_period_const,0,1),'-ok','markersize',6);
-errorbar(1:6,mean(RMSE_period_drift,1),std(RMSE_period_drift,0,1),'--ok','markersize',6);
-errorbar(1:6,mean(RMSE_poisson_const,1),std(RMSE_poisson_const,0,1),'-xr','markersize',6);
-errorbar(1:6,mean(RMSE_poisson_drift,1),std(RMSE_poisson_drift,0,1),'--xr','markersize',6);
+plot(1:6,mean(RMSE_period_drift,1),'--ok','Linewidth',2,'markersize',8); 
+plot(1:6,mean(RMSE_period_const,1),'-ok','linewidth',2,'markersize',8);
+plot(1:6,mean(RMSE_poisson_drift,1),'--xr','Linewidth',2,'markersize',8);
+plot(1:6,mean(RMSE_poisson_const,1),'-xr','linewidth',2,'markersize',8);
 hold off;
-legend('Periodic Constant Stim Amp','Periodic Changing Stim Amp',...
-    'Poisson Constant Stim Amp','Poisson Changing Stim Amp');
-legend('boxoff');
+leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
+    'Poisson Non-Stationary','Poisson Stationary');
+set(leg_hand,'box','off','fontsize',8);
+
+% errorbar(1:6,mean(RMSE_period_const,1),std(RMSE_period_const,0,1),'-ok','markersize',6);
+% errorbar(1:6,mean(RMSE_period_drift,1),std(RMSE_period_drift,0,1),'--ok','markersize',6);
+% errorbar(1:6,mean(RMSE_poisson_const,1),std(RMSE_poisson_const,0,1),'-xr','markersize',6);
+% errorbar(1:6,mean(RMSE_poisson_drift,1),std(RMSE_poisson_drift,0,1),'--xr','markersize',6);
+% hold off;
+% legend('Periodic Constant Stim Amp','Periodic Changing Stim Amp',...
+%     'Poisson Constant Stim Amp','Poisson Changing Stim Amp');
+% legend('boxoff');
 
 % filter_titles = {'Comb','Template','IIR','FIR','Kalman'};
 % boxplot(RMSE_period,filter_titles,'positions',1:5,'width',0.18); hold on;

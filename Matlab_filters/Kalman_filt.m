@@ -4,7 +4,6 @@ function [FiltData,Artifact,runTime] = Kalman_filt(raw_sig,stimTime,...
 %%%%%%%%%%%% Create Stimulus artifact model %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Get template of stimulus artifact with response
-StimResp = zeros(length(stimTime),respDelay);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
 y = raw_sig - mu_s;
@@ -12,6 +11,9 @@ for i=1:length(stimTime)-3
     StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
 end;
 stimTemplate = mean(StimResp,1);
+if isempty(find(stimVec>0))
+    stimTemplate = zeros(size(stimTemplate));
+end
 
 % I don't understand what is going on from here
 SR = size(StimResp,2);
@@ -77,7 +79,7 @@ ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,erTemplate,MdlOrders);
 % Kalman filter parameters
 noise_vals.SA = 1e-10;
 noise_vals.ER = 1e-2;
-noise_vals.raw_data = 1;
+noise_vals.raw_data = 1e-10;
 
 % Determine "best" model order for stimulus artifact
 SA_Model_Ave = 99999999;
