@@ -28,7 +28,7 @@ mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 % Response parameters
 respDelay = 100;    % Delay for evoked response. Should be at least as long
                     % as the smallest ISI of the poisson train.
-tRise = 5;        % Rising time constant for evoked response
+tRise = 5;          % Rising time constant for evoked response
 tFall = 10;         % Falling time constant for evoked response
 
 % Neural signal parameters
@@ -53,4 +53,4 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 end
-save('Switching_Stim_Amp_2/Data2.mat');
+save('Switching_Stim_Amp_2/Data10.mat');

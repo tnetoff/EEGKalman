@@ -9,6 +9,7 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 % Date Completed:   v1.0 10/27/2016
 %                   v1.1 11/02/2016
 %                   v1.2 01/09/2016
+%                   v1.3 01/13/2016
 % DESCRIPTION:
 %   Using the inverse Z-transform of a decaying cosine function, a input
 %   and output is generated. 
@@ -26,6 +27,9 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 % OUTPUTS:  varargout{1}[=] Signal of length N
 %           varargout{2}[=] Stimulation vector.
 %           varargout{3}[=] Oscillator without any inputs
+%
+% RECENT CHANGES:   - Reduced the process noise into the oscillator by an
+%                     order of magnitude.
 
 % Simulation Parameters
 Fs = (1/dt)*1000;   % Sampling frequency
@@ -46,7 +50,8 @@ decay_cos = zeros(N,1);
 decay_sin = zeros(N,1);
 decay_cos_clean = zeros(N,1);
 amp = zeros(N,1);
-signal = zeros(N,1);
+signal = [];
+signal_clean = zeros(N,1);
 sysInput = zeros(N,1);
 
 % actual simulation
@@ -62,7 +67,7 @@ for i=3:N
     
     % Add white noise to the response input
     inputLast = input;
-    input = randn+sysInput(i);
+    input = randn*1e-1+sysInput(i);
     w=2*pi/(f_cur);
     
     % Calculate the decaying cosine and decaying sine output given the
@@ -79,12 +84,15 @@ for i=3:N
     
     % Add the stimulation artifact to the output of the decaying cosine
     % function
-    signal(i) = decay_cos(i)+stimArt(i);
+    signal_clean(i) = decay_cos(i)+stimArt(i);
 end
+
+% Add 1/f (pink)measurement noise to the entire signal
+pNoise = dsp.ColoredNoise(1,length(signal_clean),1);
+signal = signal_clean+pNoise.step;
 
 % Set output
 varargout{1} = signal;
 varargout{2} = sysInput;
-varargout{3} = decay_cos;
-varargout{4} = decay_cos_clean;
+varargout{3} = signal_clean;
 end

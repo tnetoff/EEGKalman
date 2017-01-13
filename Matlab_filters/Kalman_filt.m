@@ -7,7 +7,10 @@ function [FiltData,Artifact,runTime] = Kalman_filt(raw_sig,stimTime,...
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
 y = raw_sig - mu_s;
-for i=1:length(stimTime)-3
+
+% Get template for periodic stim
+ind = find(stimTime<round(200000/3));
+for i=1:length(ind)
     StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
 end;
 stimTemplate = mean(StimResp,1);

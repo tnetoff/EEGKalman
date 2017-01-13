@@ -1,8 +1,8 @@
 % clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
-% load('Simulation_Data/Switching_Stim_Amp_2/Data2.mat');
+% load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
+load('Simulation_Data/Switching_Stim_Amp_2/Data2.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -101,10 +101,10 @@ set(leg_hand,'box','off','fontsize',8);
 % set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 % Calculate root mean square error
-RMSE_period(1) = RMSE(nSignals_blank{1}(120000:end-100),...
-    nSignals_blank{3}(120000:end-100));
-RMSE_poisson(1) = RMSE(nSignals_blank{4}(120000:end-100),...
-    nSignals_blank{6}(120000:end-100));
+RMSE_period(1) = RMSE(nSignals_blank{1}(110000:end-5000),...
+    nSignals_blank{3}(110000:end-5000));
+RMSE_poisson(1) = RMSE(nSignals_blank{4}(110000:end-5000),...
+    nSignals_blank{6}(110000:end-5000));
 
 %% Comb filter
 nSignals_comb = cell(1,6);
@@ -138,10 +138,10 @@ set(leg_hand,'box','off','fontsize',8);
 % set(gca,'xlim',[16 17],'ylim',[-110,130]);
 
 % Calculate root mean square error
-RMSE_period(2) = RMSE(nSignals_comb{1}(120000:end-100),...
-    nSignals_comb{3}(120000:end-100));
-RMSE_poisson(2) = RMSE(nSignals_comb{4}(120000:end-100),...
-    nSignals_comb{6}(120000:end-100));
+RMSE_period(2) = RMSE(nSignals_comb{1}(110000:end-5000),...
+    nSignals_comb{3}(110000:end-5000));
+RMSE_poisson(2) = RMSE(nSignals_comb{4}(110000:end-5000),...
+    nSignals_comb{6}(110000:end-5000));
 
 %% Template filter
 template = cell(1,6);
@@ -196,10 +196,10 @@ set(leg_hand,'box','off','fontsize',8);
 % linkaxes(h,'x');
 
 % Calculate root mean square error
-RMSE_period(3) = RMSE(nSignals_template{1}(120000:end-100),...
-    nSignals_template{3}(120000:end-100));
-RMSE_poisson(3) = RMSE(nSignals_template{4}(120000:end-100),...
-    nSignals_template{6}(120000:end-100));
+RMSE_period(3) = RMSE(nSignals_template{1}(110000:end-5000),...
+    nSignals_template{3}(110000:end-5000));
+RMSE_poisson(3) = RMSE(nSignals_template{4}(110000:end-5000),...
+    nSignals_template{6}(110000:end-5000));
 
 %% FIR filter
 % order_FIR = 50; LR_FIR = 0.1;
@@ -240,14 +240,14 @@ set(leg_hand,'box','off','fontsize',8);
 % set(gca,'ylim',[-110 130]);
 
 % Calculate root mean square error
-RMSE_period(4) = RMSE(nSignals_FIR{1}(120000:end-100),...
-    nSignals_FIR{3}(120000:end-100));
-RMSE_poisson(4) = RMSE(nSignals_FIR{4}(120000:end-100),...
-    nSignals_FIR{6}(120000:end-100));
+RMSE_period(4) = RMSE(nSignals_FIR{1}(110000:end-5000),...
+    nSignals_FIR{3}(110000:end-5000));
+RMSE_poisson(4) = RMSE(nSignals_FIR{4}(110000:end-5000),...
+    nSignals_FIR{6}(110000:end-5000));
 
 %% IIR filter
-% order_IIR = 30; LR_IIR = 0.002;
-order_IIR = 30; LR_IIR = 0.001; % for "Data6.mat"
+order_IIR = 30; LR_IIR = 0.001;
+% order_IIR = 30; LR_IIR = 0.001; % for "Data6.mat"
 nSignals_IIR = cell(1,6);
 nSignals_IIR{1} = nSignals{4};  % Clean periodic
 nSignals_IIR{4} = nSignals{5};  % Clean poisson
@@ -284,10 +284,10 @@ xlabel('Time, s','fontsize',14);
 % set(gca,'ylim',[-110 130]);
 
 % Calculate root mean square error
-RMSE_period(5) = RMSE(nSignals_IIR{1}(120000:end-100),...
-    nSignals_IIR{3}(120000:end-100));
-RMSE_poisson(5) = RMSE(nSignals_IIR{4}(120000:end-100),...
-    nSignals_IIR{6}(120000:end-100));
+RMSE_period(5) = RMSE(nSignals_IIR{1}(120000:end-5000),...
+    nSignals_IIR{3}(120000:end-5000));
+RMSE_poisson(5) = RMSE(nSignals_IIR{4}(120000:end-5000),...
+    nSignals_IIR{6}(120000:end-5000));
 
 %% Kalman Filter
 nSignals_Kalman = cell(1,6);
@@ -331,10 +331,10 @@ set(leg_hand,'box','off','fontsize',8);
 % set(gca,'ylim',[-110 130]);
 
 % Calculate root mean square error
-RMSE_period(6) = RMSE(nSignals_Kalman{1}(120000:end-100),...
-    nSignals_Kalman{3}(120000:end-100));
-RMSE_poisson(6) = RMSE(nSignals_Kalman{4}(120000:end-100),...
-    nSignals_Kalman{6}(120000:end-100));
+RMSE_period(6) = RMSE(nSignals_Kalman{1}(120000:end-5000),...
+    nSignals_Kalman{3}(120000:end-5000));
+RMSE_poisson(6) = RMSE(nSignals_Kalman{4}(120000:end-5000),...
+    nSignals_Kalman{6}(120000:end-5000));
 
 % Since Kalman just doesn't follow the trace even outside of the stimulus
 % artifact, run the Kalman filter on the clean data set and subtract that
@@ -351,10 +351,10 @@ pStimVec_clean = zeros(size(pStimVec));
     pStimTime,pStimVec_clean,stimArt,(1/dt)*1000,respDelay);
 
 % Subtract RMSE error from previously calculated RMSE
-RMSE_period(6) = RMSE_period(6) - RMSE(nSignals_Kalman{1}(120000:end-100),...
-    Kalman_period_clean(120000:end-100));
-RMSE_poisson(6) = RMSE_poisson(6) - RMSE(nSignals_Kalman{4}(120000:end-100),...
-    Kalman_poisson_clean(120000:end-100));
+RMSE_period(6) = RMSE_period(6) - RMSE(nSignals_Kalman{1}(120000:end-5000),...
+    Kalman_period_clean(120000:end-5000));
+RMSE_poisson(6) = RMSE_poisson(6) - RMSE(nSignals_Kalman{4}(120000:end-5000),...
+    Kalman_poisson_clean(120000:end-5000));
 
 %% Plot spectrograms
 spectrogram_fig;
