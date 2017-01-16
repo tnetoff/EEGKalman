@@ -133,7 +133,7 @@ RMSE_poisson_drift(z-2,3) = RMSE(nSignals_template{2}(110000:end-1500),...
 
 %% FIR
 % order_FIR = 50; LR_FIR = 0.09;
-order_FIR = 50; LR_FIR = 0.5;
+order_FIR = respDelay; LR_FIR = 0.1;
 % Periodic Stim
 [~,nSignals_FIR{1},RT_period_drift(z-2,4)] = aFIR_filt(nSignals{1},...
     stimVec,order_FIR,LR_FIR);
@@ -155,7 +155,7 @@ RMSE_poisson_drift(z-2,4) = RMSE(nSignals_FIR{2}(110000:end-1500),...
     nSignals{6}(110000:end-1500));
 
 %% IIR
-order_IIR = 30; LR_IIR = 0.001;
+order_IIR = respDelay/2; LR_IIR = 0.001;
 
 % Periodic stim
 [~,nSignals_IIR{1},RT_period_drift(z-2,5)] = aIIR_filt(nSignals{1},...
@@ -166,9 +166,9 @@ order_IIR = 30; LR_IIR = 0.001;
     pStimVec,order_IIR,LR_IIR);
 
 % Calculate root mean square error with measurement noise
-RMSE_period_drift(z-2,5) = RMSE(nSignals_IIR{1}(110000:end-1500),...
+RMSE_period_drift_noise(z-2,5) = RMSE(nSignals_IIR{1}(110000:end-1500),...
     nSignals{2}(110000:end-1500));
-RMSE_poisson_drift(z-2,5) = RMSE(nSignals_IIR{2}(110000:end-1500),...
+RMSE_poisson_drift_noise(z-2,5) = RMSE(nSignals_IIR{2}(110000:end-1500),...
     nSignals{5}(110000:end-1500));
 
 % Calculate root mean square error without measurement noise
@@ -187,9 +187,9 @@ RMSE_poisson_drift(z-2,5) = RMSE(nSignals_IIR{2}(110000:end-1500),...
     pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
 
 % Calculate root mean square error with measurement noise
-RMSE_period_drift(z-2,6) = RMSE(nSignals_Kalman{1}(110000:end-1500),...
+RMSE_period_drift_noise(z-2,6) = RMSE(nSignals_Kalman{1}(110000:end-1500),...
     nSignals{2}(110000:end-1500));
-RMSE_poisson_drift(z-2,6) = RMSE(nSignals_Kalman{2}(110000:end-1500),...
+RMSE_poisson_drift_noise(z-2,6) = RMSE(nSignals_Kalman{2}(110000:end-1500),...
     nSignals{5}(110000:end-1500));
 
 % Calculate root mean square error without measurement noise
@@ -227,234 +227,243 @@ RMSE_poisson_drift(z-2,6) = RMSE_poisson_drift(z-2,6) - RMSE(nSignals{6}(110000:
 % noise
 RMSE_period_drift_noise(z-2,6) = RMSE_period_drift_noise(z-2,6) - RMSE(nSignals{2}(110000:end-1500),...
     Kalman_period_clean_noise(110000:end-1500));
-RMSE_poisson_drift_noise(z-2,6) = RMSE_poisson_drift_noise(z-2,6) - RMSE(nSignals{4}(110000:end-1500),...
+RMSE_poisson_drift_noise(z-2,6) = RMSE_poisson_drift_noise(z-2,6) - RMSE(nSignals{5}(110000:end-1500),...
     Kalman_poisson_clean_noise(110000:end-1500));
 end
 
-% %% Stationary Stim Amp
-% list = dir('Simulation_Data/Constant_Stim_Amp');
-% % list = dir('Simulation_Data/High_Freq');
-% nSim = length(list)-2;
-% 
-% % RMSE vector
-% RMSE_period_const = zeros(nSim,6);
-% RMSE_poisson_const = zeros(nSim,6);
-% 
-% % Run time vector
-% RT_period_const = zeros(nSim,6);
-% RT_poisson_const = zeros(nSim,6);
-% 
-% for z = 3:nSim+2
-% % Run all filters for all simulation data files
-% % Load simulated poisson and periodic stim
-% load(strcat('Simulation_Data/Constant_Stim_Amp/',list(z).name));
-% 
-% % Calculate time vector from the time step and number of sample points
-% time = (0:dt:dt*N-dt)./1000;
-% 
-% % Generate simulated neural signal without any stimulation
-% rng('default'); % Seed rng
-% stimArt_none = zeros(N,1);
-% responseInput_none = zeros(N,1);
-% [nSignal,sysInput] = WobbleOscillator(N,T,dt,stimArt_none,...
-%     responseInput_none,sysAmp);
-% 
-% % Generate simulated neural signal using periodic stimulation
-% rng('default'); % Seed rng
-% [nSignal_period,sysInput_period] = WobbleOscillator(N,T,dt,stimArt,...
-%     responseInput,sysAmp);
-%     
-% % Generate simulated neural signal using Poisson stimulation
-% rng('default'); % Seed rng
-% [nSignal_poisson,sysInput_poisson] = WobbleOscillator(N,T,dt,pStimArt,...
-%     pResponseInput,sysAmp);
-% 
-% % Generate neural signal with the stim response but with the stimulation
-% % absent from the signal (Periodic)
-% rng('default'); 
-% stimArt_clean = zeros(size(stimArt));
-% [nSignal_clean_period] = WobbleOscillator(N,T,dt,stimArt_clean,...
-%     responseInput,sysAmp);
-% 
-% % Generate neural signal with the stim response but with the stimulation
-% % absent from the signal (Poisson)
-% rng('default');
-% [nSignal_clean_poisson] = WobbleOscillator(N,T,dt,...
-%     stimArt_clean,pResponseInput,sysAmp);
-% 
-% % Store all oscillations in a cell variable
-% nSignals = {nSignal,nSignal_period,nSignal_poisson,nSignal_clean_period,...
-%     nSignal_clean_poisson};
-% 
-% %% Blanking filter
-% nSignals_blank{1} = nSignals{4};
-% nSignals_blank{2} = nSignals{2};
-% [nSignals_blank{3},RT_period_const(z-2,1)] = ...
-%     blanking_filt(nSignals{2},stimTime,respDelay);
-% nSignals_blank{4} = nSignals{5};
-% nSignals_blank{5} = nSignals{3};
-% [nSignals_blank{6},RT_poisson_const(z-2,1)] = ...
-%     blanking_filt(nSignals{3},pStimTime,respDelay);
-% 
-% % Calculate root mean square error
-% RMSE_period_const(z-2,1) = RMSE(nSignals_blank{1}(120000:end-100),...
-%     nSignals_blank{3}(120000:end-100));
-% RMSE_poisson_const(z-2,1) = RMSE(nSignals_blank{4}(120000:end-100),...
-%     nSignals_blank{6}(120000:end-100));
-% 
-% %% Comb filter
-% nSignals_comb{1} = nSignals{4};
-% nSignals_comb{4} = nSignals{5};
-% 
-% % Periodic Stim
-% nSignals_comb{2} = nSignals{2};
-% [nSignals_comb{3},RT_period_const(z-2,2)] = comb_filt(nSignals{2},...
-%     stimTime,1/(respDelay*3));
-% 
-% % Poisson stim
-% nSignals_comb{5} = nSignals{3};
-% [nSignals_comb{6},RT_poisson_const(z-2,2)] = comb_filt(nSignals{3},...
-%     pStimTime,1/(respDelay*3)); 
-% 
-% % Calculate RMSE 
-% RMSE_period_const(z-2,2) = RMSE(nSignals_comb{1}(120000:end-100),...
-%     nSignals_comb{3}(120000:end-100));
-% RMSE_poisson_const(z-2,2) = RMSE(nSignals_comb{4}(120000:end-100),...
-%     nSignals_comb{6}(120000:end-100));
-% 
-% %% Template
-% template = cell(1,6);
-% nSignals_template{1} = nSignals{4};
-% nSignals_template{2} = nSignals{2};
-% nSignals_template{4} = nSignals{5};
-% nSignals_template{5} = nSignals{3};
-% 
-% % Get template for periodic stim
-% ind = find(stimTime<round(200000/3));
-% StimResp = zeros(length(ind),respDelay);
-% for i=1:length(ind)
-%     StimResp(i,:)=nSignals{2}(stimTime(ind(i)):...
-%         stimTime(ind(i))+respDelay-1);
-% end
-% template{1} = mean(StimResp,1);
-% 
-% % Get template for poisson stim
-% ind = find(pStimTime<round(200000/3));
-% StimResp = zeros(length(ind),respDelay);
-% for i=1:length(ind)
-%     StimResp(i,:)=nSignals{3}(pStimTime(ind(i)):...
-%         pStimTime(ind(i))+respDelay-1);
-% end
-% template{2} = mean(StimResp,1);
-% 
-% % Periodic Stim
-% [nSignals_template{3},RT_period_const(z-2,3)] = ...
-%     template_filt(nSignals{2},stimTime,respDelay,template{1});
-% 
-% % Poisson Stim
-% [nSignals_template{6},RT_poisson_const(z-2,3)] = ...
-%     template_filt(nSignals{3},pStimTime,respDelay,template{2});
-% 
-% % Calculate root mean square error
-% RMSE_period_const(z-2,3) = RMSE(nSignals_template{1}(120000:end-100),...
-%     nSignals_template{3}(120000:end-100));
-% RMSE_poisson_const(z-2,3) = RMSE(nSignals_template{4}(120000:end-100),...
-%     nSignals_template{6}(120000:end-100));
-% 
-% %% FIR
-% order_FIR = 50; LR_FIR = 0.09;
-% nSignals_FIR = cell(1,6);
-% nSignals_FIR{1} = nSignals{4};
-% nSignals_FIR{4} = nSignals{5};
-% 
-% % Periodic Stim
-% [~,FIR_filt_sig,RT_period_const(z-2,4)] = aFIR_filt(nSignals{2},...
-%     stimVec,order_FIR,LR_FIR);
-% nSignals_FIR{2} = nSignals{2};
-% nSignals_FIR{3} = FIR_filt_sig;
-% 
-% % Poisson Stim
-% [~,FIR_filt_sig,RT_poisson_const(z-2,4)] = aFIR_filt(nSignals{3},...
-%     pStimVec,order_FIR,LR_FIR);
-% nSignals_FIR{5} = nSignals{3};
-% nSignals_FIR{6} = FIR_filt_sig;
-% 
-% % Calculate root mean square error
-% RMSE_period_const(z-2,4) = RMSE(nSignals_FIR{1}(120000:end-100),...
-%     nSignals_FIR{3}(120000:end-100));
-% RMSE_poisson_const(z-2,4) = RMSE(nSignals_FIR{4}(120000:end-100),...
-%     nSignals_FIR{6}(120000:end-100));
-% 
-% %% IIR
-% % order_IIR = 30; LR_IIR = 0.001;
-% order_IIR = 30; LR_IIR = 0.001;
-% nSignals_IIR = cell(1,3);
-% nSignals_IIR{1} = nSignals{4};
-% nSignals_IIR{4} = nSignals{5};
-% 
-% % Periodic stim
-% [~,IIR_filt_sig,RT_period_const(z-2,5)] = aIIR_filt(nSignals{2},...
-%     stimVec,order_IIR,LR_IIR);
-% nSignals_IIR{2} = nSignals{2};
-% nSignals_IIR{3} = IIR_filt_sig;
-% 
-% % Poisson stim
-% [~,IIR_filt_sig,RT_poisson_const(z-2,5)] = aIIR_filt(nSignals{3},...
-%     pStimVec,order_IIR,LR_IIR);
-% nSignals_IIR{5} = nSignals{3};
-% nSignals_IIR{6} = IIR_filt_sig;
-% 
-% % Calculate root mean square error
-% RMSE_period_const(z-2,5) = RMSE(nSignals_IIR{1}(120000:end-100),...
-%     nSignals_IIR{3}(120000:end-100));
-% RMSE_poisson_const(z-2,5) = RMSE(nSignals_IIR{4}(120000:end-100),...
-%     nSignals_IIR{6}(120000:end-100));
-% 
-% %% Kalman
-% nSignals_Kalman = cell(1,6);
-% nSignals_Kalman{1} = nSignals{4};
-% nSignals_Kalman{4} = nSignals{5};
-% 
-% % PERIODIC INPUT
-% [kalman_filt_sig,~,RT_period_const(z-2,6)] = Kalman_filt(nSignals{2},...
-%     stimTime,stimVec,stimArt,(1/dt)*1000,respDelay);
-% nSignals_Kalman{2} = nSignals{2};
-% nSignals_Kalman{3} = kalman_filt_sig;
-% 
-% % POISSON INPUT
-% [kalman_filt_sig,~,RT_poisson_const(z-2,6)] = Kalman_filt(nSignals{3},...
-%     pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
-% nSignals_Kalman{5} = nSignals{3};
-% nSignals_Kalman{6} = kalman_filt_sig;
-% 
-% % Calculate root mean square error
-% RMSE_period_const(z-2,6) = RMSE(nSignals_Kalman{1}(120000:end-100),...
-%     nSignals_Kalman{3}(120000:end-100));
-% RMSE_poisson_const(z-2,6) = RMSE(nSignals_Kalman{4}(120000:end-100),...
-%     nSignals_Kalman{6}(120000:end-100));
-% 
-% % Since Kalman just doesn't follow the trace even outside of the stimulus
-% % artifact, run the Kalman filter on the clean data set and subtract that
-% % error from the RMSE of the Kalman filter run on the trace with
-% % stimulation artifact.
-% % PERIODIC INPUT
-% stimVec_clean = zeros(size(stimVec));
-% [Kalman_period_clean] = Kalman_filt(nSignals{4},...
-%     stimTime,stimVec_clean,stimArt,(1/dt)*1000,respDelay);
-% 
-% % POISSON INPUT
-% pStimVec_clean = zeros(size(pStimVec));
-% [Kalman_poisson_clean] = Kalman_filt(nSignals{5},...
-%     pStimTime,pStimVec_clean,stimArt,(1/dt)*1000,respDelay);
-% 
-% % Subtract RMSE error from previously calculated RMSE
-% RMSE_period_const(z-2,6) = RMSE_period_const(z-2,6) - RMSE(nSignals_Kalman{1}(120000:end-100),...
-%     Kalman_period_clean(120000:end-100));
-% RMSE_poisson_const(z-2,6) = RMSE_poisson_const(z-2,6) - RMSE(nSignals_Kalman{4}(120000:end-100),...
-%     Kalman_poisson_clean(120000:end-100));
-% end
+%% Stationary Stim Amp
+list = dir('Simulation_Data/Constant_Stim_Amp');
+% list = dir('Simulation_Data/High_Freq');
+nSim = length(list)-2;
 
-%% Plot RMSE
+% RMSE vector
+RMSE_period_const = zeros(nSim,6);
+RMSE_poisson_const = zeros(nSim,6);
+
+RMSE_period_const_noise = zeros(nSim,6);
+RMSE_poisson_const_noise = zeros(nSim,6);
+
+% Run time vector
+RT_period_const = zeros(nSim,6);
+RT_poisson_const = zeros(nSim,6);
+
+for z = 3:nSim+2
+% Run all filters for all simulation data files
+% Load simulated poisson and periodic stim
+load(strcat('Simulation_Data/Constant_Stim_Amp/',list(z).name));
+
+% Generate simulated neural signal using periodic stimulation
+rng('default'); % Seed rng
+[nSignal_period,sysInput_period] = WobbleOscillator(N,T,dt,stimArt,...
+    responseInput,sysAmp);
+    
+% Generate simulated neural signal using Poisson stimulation
+rng('default'); % Seed rng
+[nSignal_poisson,sysInput_poisson] = WobbleOscillator(N,T,dt,pStimArt,...
+    pResponseInput,sysAmp);
+
+% Generate neural signal with the stim response but with the stimulation
+% absent from the signal (Periodic)
+rng('default'); 
+stimArt_clean = zeros(size(stimArt));
+[nSignal_period_clean,~,nSignal_period_true] = WobbleOscillator(N,T,dt,stimArt_clean,...
+    responseInput,sysAmp);
+
+% Generate neural signal with the stim response but with the stimulation
+% absent from the signal (Poisson)
+rng('default');
+[nSignal_poisson_clean,~,nSignal_poisson_true] = WobbleOscillator(N,T,dt,...
+    stimArt_clean,pResponseInput,sysAmp);
+
+% Store all oscillations in a cell variable
+nSignals = {nSignal_period,nSignal_period_clean,nSignal_period_true,...
+    nSignal_poisson,nSignal_poisson_clean,nSignal_poisson_true};
+
+%% Blanking filter
+% Periodic Stim
+[nSignals_blank{1},RT_period_drift(z-2,1)] = ...
+    blanking_filt(nSignals{1},stimTime,respDelay);
+
+% Poisson Stim
+[nSignals_blank{2},RT_poisson_drift(z-2,1)] = ...
+    blanking_filt(nSignals{4},pStimTime,respDelay);
+
+% Calculate root mean square error with measurement noise
+RMSE_period_const_noise(z-2,1) = RMSE(nSignals_blank{1}(110000:end-1500),...
+    nSignals{2}(110000:end-1500));
+RMSE_poisson_const_noise(z-2,1) = RMSE(nSignals_blank{2}(110000:end-1500),...
+    nSignals{5}(110000:end-1500));
+
+% Calculate root mean square error without measurement noise
+RMSE_period_const(z-2,1) = RMSE(nSignals_blank{1}(110000:end-1500),...
+    nSignals{3}(110000:end-1500));
+RMSE_poisson_const(z-2,1) = RMSE(nSignals_blank{2}(110000:end-1500),...
+    nSignals{6}(110000:end-1500));
+
+%% Comb filter
+% Periodic Stim
+[nSignals_comb{1},RT_period_drift(z-2,2)] = comb_filt(nSignals{1},...
+    stimTime,1/(respDelay*3));
+
+% Poisson Stim
+[nSignals_comb{2},RT_poisson_drift(z-2,2)] = comb_filt(nSignals{4},...
+    pStimTime,1/(respDelay*3));
+
+% Calculate RMSE with measurement noise
+RMSE_period_const_noise(z-2,2) = RMSE(nSignals_comb{1}(110000:end-1500),...
+    nSignals{2}(110000:end-1500));
+RMSE_poisson_const_noise(z-2,2) = RMSE(nSignals_comb{2}(110000:end-1500),...
+    nSignals{5}(110000:end-1500));
+
+% Calculate RMSE without measurement noise
+RMSE_period_const(z-2,2) = RMSE(nSignals_comb{1}(110000:end-1500),...
+    nSignals{3}(110000:end-1500));
+RMSE_poisson_const(z-2,2) = RMSE(nSignals_comb{2}(110000:end-1500),...
+    nSignals{6}(110000:end-1500));
+
+%% Template
+% Get template for periodic stim
+ind = find(stimTime<round(200000/3));
+StimResp = zeros(length(ind),respDelay);
+for i=1:length(ind)
+    StimResp(i,:)=nSignals{1}(stimTime(ind(i)):...
+        stimTime(ind(i))+respDelay-1);
+end
+template{1} = mean(StimResp,1);
+
+% Get template for poisson stim
+ind = find(pStimTime<round(200000/3));
+StimResp = zeros(length(ind),respDelay);
+for i=1:length(ind)
+    StimResp(i,:)=nSignals{4}(pStimTime(ind(i)):...
+        pStimTime(ind(i))+respDelay-1);
+end
+template{2} = mean(StimResp,1);
+
+% Periodic Stim
+[nSignals_template{1},RT_period_drift(z-2,3)] = ...
+    template_filt(nSignals{1},stimTime,respDelay,template{1});
+
+% Poisson Stim
+[nSignals_template{2},RT_poisson_drift(z-2,3)] = ...
+    template_filt(nSignals{4},pStimTime,respDelay,template{2});
+
+% Calculate root mean square error with measurement noise
+RMSE_period_const_noise(z-2,3) = RMSE(nSignals_template{1}(110000:end-1500),...
+    nSignals{2}(110000:end-1500));
+RMSE_poisson_const_noise(z-2,3) = RMSE(nSignals_template{2}(110000:end-1500),...
+    nSignals{5}(110000:end-1500));
+
+% Calculate root mean square error without measurement noise
+RMSE_period_const(z-2,3) = RMSE(nSignals_template{1}(110000:end-1500),...
+    nSignals{3}(110000:end-1500));
+RMSE_poisson_const(z-2,3) = RMSE(nSignals_template{2}(110000:end-1500),...
+    nSignals{6}(110000:end-1500));
+
+%% FIR
+order_FIR = 100; LR_FIR = 0.8;
+nSignals_FIR = cell(1,6);
+nSignals_FIR{1} = nSignals{4};
+nSignals_FIR{4} = nSignals{5};
+
+% Periodic Stim
+[~,nSignals_FIR{1},RT_period_drift(z-2,4)] = aFIR_filt(nSignals{1},...
+    stimVec,order_FIR,LR_FIR);
+
+% Poisson Stim
+[~,nSignals_FIR{2},RT_poisson_drift(z-2,4)] = aFIR_filt(nSignals{4},...
+    pStimVec,order_FIR,LR_FIR);
+
+% Calculate root mean square error with measurement noise
+RMSE_period_const_noise(z-2,4) = RMSE(nSignals_FIR{1}(110000:end-1500),...
+    nSignals{2}(110000:end-1500));
+RMSE_poisson_const_noise(z-2,4) = RMSE(nSignals_FIR{2}(110000:end-1500),...
+    nSignals{5}(110000:end-1500));
+
+% Calculate root mean square error without measurement noise
+RMSE_period_const(z-2,4) = RMSE(nSignals_FIR{1}(110000:end-1500),...
+    nSignals{3}(110000:end-1500));
+RMSE_poisson_const(z-2,4) = RMSE(nSignals_FIR{2}(110000:end-1500),...
+    nSignals{6}(110000:end-1500));
+
+%% IIR
+order_IIR = 30; LR_IIR = 0.001;
+
+% Periodic stim
+[~,nSignals_IIR{1},RT_period_drift(z-2,5)] = aIIR_filt(nSignals{1},...
+    stimVec,order_IIR,LR_IIR);
+
+% Poisson stim
+[~,nSignals_IIR{2},RT_poisson_drift(z-2,5)] = aIIR_filt(nSignals{4},...
+    pStimVec,order_IIR,LR_IIR);
+
+% Calculate root mean square error with measurement noise
+RMSE_period_const_noise(z-2,5) = RMSE(nSignals_IIR{1}(110000:end-1500),...
+    nSignals{2}(110000:end-1500));
+RMSE_poisson_const_noise(z-2,5) = RMSE(nSignals_IIR{2}(110000:end-1500),...
+    nSignals{5}(110000:end-1500));
+
+% Calculate root mean square error without measurement noise
+RMSE_period_const(z-2,5) = RMSE(nSignals_IIR{1}(110000:end-1500),...
+    nSignals{3}(110000:end-1500));
+RMSE_poisson_const(z-2,5) = RMSE(nSignals_IIR{2}(110000:end-1500),...
+    nSignals{6}(110000:end-1500));
+
+%% Kalman
+% PERIODIC INPUT
+[nSignals_Kalman{1},~,RT_period_drift(z-2,6)] = Kalman_filt(nSignals{1},...
+    stimTime,stimVec,stimArt,(1/dt)*1000,respDelay);
+
+% POISSON INPUT
+[nSignals_Kalman{2},~,RT_poisson_drift(z-2,6)] = Kalman_filt(nSignals{4},...
+    pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay);
+
+% Calculate root mean square error with measurement noise
+RMSE_period_const_noise(z-2,6) = RMSE(nSignals_Kalman{1}(110000:end-1500),...
+    nSignals{2}(110000:end-1500));
+RMSE_poisson_const_noise(z-2,6) = RMSE(nSignals_Kalman{2}(110000:end-1500),...
+    nSignals{5}(110000:end-1500));
+
+% Calculate root mean square error without measurement noise
+RMSE_period_const(z-2,6) = RMSE(nSignals_Kalman{1}(110000:end-1500),...
+    nSignals{3}(110000:end-1500));
+RMSE_poisson_const(z-2,6) = RMSE(nSignals_Kalman{2}(110000:end-1500),...
+    nSignals{6}(110000:end-1500));
+
+% Since Kalman just doesn't follow the trace even outside of the stimulus
+% artifact, run the Kalman filter on the clean data set and subtract that
+% error from the RMSE of the Kalman filter run on the trace with
+% stimulation artifact.
+% PERIODIC INPUT
+stimVec_clean = zeros(size(stimVec));
+[Kalman_period_clean_noise] = Kalman_filt(nSignals{2},...
+    stimTime,stimVec_clean,stimArt,(1/dt)*1000,respDelay);
+[Kalman_period_clean] = Kalman_filt(nSignals{3},...
+    stimTime,stimVec_clean,stimArt,(1/dt)*1000,respDelay);
+
+% POISSON INPUT
+pStimVec_clean = zeros(size(pStimVec));
+[Kalman_poisson_clean_noise] = Kalman_filt(nSignals{5},...
+    pStimTime,pStimVec_clean,stimArt,(1/dt)*1000,respDelay);
+[Kalman_poisson_clean] = Kalman_filt(nSignals{6},...
+    pStimTime,pStimVec_clean,stimArt,(1/dt)*1000,respDelay);
+
+% Subtract RMSE error from previously calculated RMSE without measurement
+% noise
+RMSE_period_const(z-2,6) = RMSE_period_const(z-2,6) - RMSE(nSignals{3}(110000:end-1500),...
+    Kalman_period_clean(110000:end-1500));
+RMSE_poisson_const(z-2,6) = RMSE_poisson_const(z-2,6) - RMSE(nSignals{6}(110000:end-1500),...
+    Kalman_poisson_clean(110000:end-1500));
+
+% Subtract RMSE error from previously calculated RMSE with measurement
+% noise
+RMSE_period_const_noise(z-2,6) = RMSE_period_const_noise(z-2,6) - RMSE(nSignals{2}(110000:end-1500),...
+    Kalman_period_clean_noise(110000:end-1500));
+RMSE_poisson_const_noise(z-2,6) = RMSE_poisson_const_noise(z-2,6) - RMSE(nSignals{5}(110000:end-1500),...
+    Kalman_poisson_clean_noise(110000:end-1500));
+end
+
+% Plot RMSE
 figure; hold on;
 plot(1:6,mean(RMSE_period_drift,1),'--ok','Linewidth',2,'markersize',8); 
 plot(1:6,mean(RMSE_period_const,1),'-ok','linewidth',2,'markersize',8);
@@ -464,6 +473,11 @@ hold off;
 leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
     'Poisson Non-Stationary','Poisson Stationary');
 set(leg_hand,'box','off','fontsize',8);
+xlabel('Algorithm','fontsize',14); ylabel('RMSE','fontsize',14); title('RMSE without measurement noise');
+set(gca,'xtick',[1:6],'xticklabel',...
+    {'Blanking','Comb','Template','FIR','IIR','Kalman'},'MinorGridAlpha',0.60);
+grid minor;
+
 
 figure; hold on;
 plot(1:6,mean(RMSE_period_drift_noise,1),'--ok','Linewidth',2,'markersize',8); 
@@ -474,6 +488,10 @@ hold off;
 leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
     'Poisson Non-Stationary','Poisson Stationary');
 set(leg_hand,'box','off','fontsize',8);
+xlabel('Algorithm','fontsize',14); ylabel('RMSE','fontsize',14); title('RMSE with measurement noise');
+set(gca,'xtick',[1:6],'xticklabel',...
+    {'Blanking','Comb','Template','FIR','IIR','Kalman'},'MinorGridAlpha',0.60);
+grid minor;
 
 % errorbar(1:6,mean(RMSE_period_const,1),std(RMSE_period_const,0,1),'-ok','markersize',6);
 % errorbar(1:6,mean(RMSE_period_drift,1),std(RMSE_period_drift,0,1),'--ok','markersize',6);
@@ -490,11 +508,6 @@ set(leg_hand,'box','off','fontsize',8);
 % leg_hand = legend('Periodic','Poisson');
 % set(leg_hand,'box','off','fontsize',8);
 % set(gca','ylim',[0,8.5]);
-
-xlabel('Algorithm','fontsize',14); ylabel('RMSE','fontsize',14);
-set(gca,'xtick',[1:6],'xticklabel',...
-    {'Blanking','Comb','Template','FIR','IIR','Kalman'});
-grid minor
 
 %% Plot run time
 figure;

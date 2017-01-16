@@ -67,7 +67,7 @@ for i=3:N
     
     % Add white noise to the response input
     inputLast = input;
-    input = randn*1e-1+sysInput(i);
+    input = randn*5e-2+sysInput(i);
     w=2*pi/(f_cur);
     
     % Calculate the decaying cosine and decaying sine output given the

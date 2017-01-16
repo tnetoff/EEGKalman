@@ -5,9 +5,9 @@ rng('default'); % Seed rng
 [nSignal_period,sysInput_period] = WobbleOscillator(N,T,dt,stimArt,...
     responseInput,sysAmp);
 
-traces = zeros(length(stimTime),200);
+traces = zeros(length(stimTime),400);
 for i = 1:length(stimTime)
-    traces(i,:) = nSignal_period(stimTime(i)-20:stimTime(i)-20+200-1);
+    traces(i,:) = nSignal_period(stimTime(i)-20:stimTime(i)-20+400-1);
 end
 plot(traces');
 
