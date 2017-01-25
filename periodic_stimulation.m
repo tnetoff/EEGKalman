@@ -45,7 +45,8 @@ end
 
 % Bandpass filter the stim vector between 100 and 500 Hz to generate the
 % stimulation artifact
-wc1 = 2*100/Fs; wc2 = 2*500/Fs;
+% wc1 = 2*100/Fs; wc2 = 2*500/Fs;
+wc1 = 2*1/Fs; wc2 = 2*500/Fs;
 [b,a]=butter(2,[wc1,wc2],'bandpass');
 stimArt = stimAmp.*filter(b,a,stim');
 

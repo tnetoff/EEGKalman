@@ -6,7 +6,7 @@ while save_data == 0
 rng('shuffle');
 
 % Stimulation parameters
-N = 200000;                     % Number of sample points
+N = 800000;                     % Number of sample points
 T = 10;                         % Period of stimulation, in sample points
 dt =.1;                         % Time step, in ms
 pw = 5;                         % Pulse width, in sample points
@@ -16,9 +16,9 @@ pw = 5;                         % Pulse width, in sample points
 
 % Drifting Stim Amp
 stimAmp = zeros(1,N);
-stimAmp(1:round(N/3)) = 175.*ones(1,round(N/3));
-stimAmp(round(N/3)+1:2*round(N/3)) = 175*1.20.*ones(1,round(N/3));
-stimAmp(2*round(N/3)+1:end) = 175*1.20*1.20.*ones(1,N-2*round(N/3));
+stimAmp(1:round(N/2)) = 175.*ones(1,round(N/2));
+stimAmp(round(N/2)+1:3*round(N/4)) = 175*1.20.*ones(1,round(N/4));
+stimAmp(3*round(N/4)+1:end) = 175*1.20*1.20.*ones(1,N-3*round(N/4));
 % stimAmp = stimAmp./5;
 
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
@@ -26,9 +26,9 @@ mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
 % mu_ISI_int = 50;
 
 % Response parameters
-respDelay = 150;    % Delay for evoked response. Should be at least as long
+respDelay = 100;    % Delay for evoked response. Should be at least as long
                     % as the smallest ISI of the poisson train.
-tRise = 15;          % Rising time constant for evoked response
+tRise = 15;         % Rising time constant for evoked response
 tFall = 18;         % Falling time constant for evoked response
 
 % Neural signal parameters
@@ -36,7 +36,7 @@ sysAmp = 0.8;
 
 % Generate Poisson stimulation train
 [pStim,pStimArt,pStimTime,pStimVec,pResponseInput] = ...
-    poisson_stimulation(N,dt,pw,stimAmp,[],tRise,tFall,mu_ISI_int);
+    poisson_stimulation(N,dt,pw,stimAmp,respDelay,tRise,tFall,mu_ISI_int);
 
 max_int = round(max(diff(pStimTime))*dt);
 min_int = round(min(diff(pStimTime))*dt);
@@ -53,4 +53,4 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 end
-save('Switching_Stim_Amp_2/Data31.mat');
+save('Switching_Stim_Amp_3/Data9.mat');

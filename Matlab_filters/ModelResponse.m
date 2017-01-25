@@ -19,7 +19,7 @@ for order = MdlOrders(1):MdlOrders(end)
     abs(eig(sss.A))'
     sys = ss(sss.A,sss.B,sss.C,sss.D,1);
 %     impulseResp = impulse(sys);
-%     plotIR = impulseResp(1:SR/2 - 1);
+%     plot(impulseResp);
 %     plot((0:length(plotIR)-1)./fs,plotIR,'--','LineWidth',2);
     KH_Models{order} = sss;
 end

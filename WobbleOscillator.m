@@ -5,7 +5,7 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 % Affliation:   [1] University of Minnesota Department of Biomedical
 %                   Engineering
 %               [2] University of Minnesota Department of Neuroscience
-% Version: 1.2
+% Version: 1.3
 % Date Completed:   v1.0 10/27/2016
 %                   v1.1 11/02/2016
 %                   v1.2 01/09/2016
@@ -49,7 +49,8 @@ a=exp(-1/DampTC);
 decay_cos = zeros(N,1);
 decay_sin = zeros(N,1);
 decay_cos_clean = zeros(N,1);
-amp = zeros(N,1);
+% amp = zeros(N,1);
+amp = 12.*ones(N,1);
 signal = [];
 signal_clean = zeros(N,1);
 sysInput = zeros(N,1);
@@ -67,20 +68,20 @@ for i=3:N
     
     % Add white noise to the response input
     inputLast = input;
-    input = randn*5e-2+sysInput(i);
+    input = randn*1e-1+sysInput(i);
     w=2*pi/(f_cur);
     
     % Calculate the decaying cosine and decaying sine output given the
     % stimulatus input with white noise added
     decay_cos(i)=input-(a*inputLast-2*a*decay_cos(i-1))*cos(w)-...
         a^2*decay_cos(i-2);     
-    decay_sin(i)=a*sin(w)*inputLast+2*a*decay_sin(i-1)*cos(w)-...
-        a^2*decay_sin(i-2);
+%     decay_sin(i)=a*sin(w)*inputLast+2*a*decay_sin(i-1)*cos(w)-...
+%         a^2*decay_sin(i-2);
     decay_cos_clean(i)=0-(a*0-2*a*decay_cos(i-1))*cos(w)-...
         a^2*decay_cos(i-2);     
     
-    % Update the amplitude (Don't really understand why this is done)
-    amp(i)=sqrt(decay_cos(i)^2+decay_sin(i)^2);
+%     % Update the amplitude (Don't really understand why this is done)
+%     amp(i)=sqrt(decay_cos(i)^2+decay_sin(i)^2);
     
     % Add the stimulation artifact to the output of the decaying cosine
     % function

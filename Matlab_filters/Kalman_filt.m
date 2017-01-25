@@ -1,5 +1,5 @@
-function [FiltData,Artifact,runTime] = Kalman_filt(raw_sig,stimTime,...
-    stimVec,stimArt,Fs,respDelay)
+function [FiltData,Artifact,runTime] = Kalman_filt(raw_sig,clean_sig,stimTime,...
+    stimVec,stimArt,Fs,respDelay,noiseVal)
 
 %%%%%%%%%%%% Create Stimulus artifact model %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -8,8 +8,8 @@ mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
 y = raw_sig - mu_s;
 
-% Get template for periodic stim
-ind = find(stimTime<round(200000/3));
+% Get template for stim
+ind = find(stimTime<400000);
 for i=1:length(ind)
     StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
 end;
@@ -44,14 +44,13 @@ SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,stimTemplate,MdlOrders);
 %%%%%%%%%%%% Create Evoked Response model %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Acquire Stimulus Artifact for Evoked Response model
-k = respDelay;
-g = respDelay+175;
-StimResp = zeros(length(stimTime),g-k);
-mu_s = mean(raw_sig);
+g = respDelay+175*2;
+StimResp = zeros(length(stimTime),g);
+mu_s = mean(clean_sig);
 mu_u = mean(stimArt);
-y = raw_sig - mu_s;
+y = clean_sig - mu_s;
 for i=1:length(stimTime)-3
-    StimResp(i,:)=y(stimTime(i)+k:stimTime(i)+g-1);
+    StimResp(i,:)=y(stimTime(i):stimTime(i)+g-1);
 end;
 erTemplate = mean(StimResp,1);
 
@@ -80,9 +79,9 @@ ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,erTemplate,MdlOrders);
 %%%%%%%%%%%% Run Kalman Filter %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Kalman filter parameters
-noise_vals.SA = 1e-10;
-noise_vals.ER = 1e-2;
-noise_vals.raw_data = 1e-10;
+noise_vals.SA = noiseVal(1);
+noise_vals.ER = noiseVal(2);
+noise_vals.raw_data = noiseVal(3);
 
 % Determine "best" model order for stimulus artifact
 SA_Model_Ave = 99999999;
@@ -113,7 +112,7 @@ for z = 3:length(ER_Models)
     end
 end
 if ER_Model_Order == 0
-    ER_Model_Order = 5;
+    ER_Model_Order = 4;
 end
 
 [FiltData,Artifact,runTime] = KalmanStimRemove(raw_sig,stimVec,...
