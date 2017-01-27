@@ -2,9 +2,7 @@
  
 % Load simulated poisson and periodic stim
 % load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
-% load('Simulation_Data/Switching_Stim_Amp_3/Data.mat');
-load('Simulation_Data/Switching_Stim_Amp_3/Data.mat');
-% load('Simulation_Data/Constant_Stim_Amp/Data.mat');
+load('Simulation_Data/Constant_Stim_Amp/Data.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -240,8 +238,8 @@ set(leg_hand,'box','off','fontsize',8);
 % set(gca,'ylim',[-110 130]);
 
 %% IIR filter
-order_IIR = 20; LR_IIR = 0.0002;
-% order_IIR = 30; LR_IIR = 0.001; % for "Data6.mat"
+order_IIR = 20; LR_IIR = 0.0003;    % Constant
+
 nSignals_IIR = cell(1,6);
 nSignals_IIR{1} = nSignals{4};  % Clean periodic
 nSignals_IIR{4} = nSignals{5};  % Clean poisson
@@ -285,7 +283,7 @@ nSignals_Kalman = cell(1,6);
 nSignals_Kalman{1} = nSignals{4};   % Clean periodic
 nSignals_Kalman{4} = nSignals{5};   % Clean poisson
 
-noiseVal = [1e-10,1e-10,1];  % Kalman true signal
+noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
 
 % PERIODIC INPUT
 [nSignals_Kalman{3},kalman_stim_art,RT_period(6)] = ...

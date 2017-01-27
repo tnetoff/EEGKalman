@@ -12,18 +12,17 @@ dt =.1;                         % Time step, in ms
 pw = 5;                         % Pulse width, in sample points
 
 % Constant Stim amp
-% stimAmp = 200.*ones(1,N);       % Amplitude of stimulation
+stimAmp = 200.*ones(1,N);       % Amplitude of stimulation
 
 % Drifting Stim Amp
-stimAmp = zeros(1,N);
-stimAmp(1:round(N/2)) = 175.*ones(1,round(N/2));
-stimAmp(round(N/2)+1:3*round(N/4)) = 175*1.20.*ones(1,round(N/4));
-stimAmp(3*round(N/4)+1:end) = 175*1.20*1.20.*ones(1,N-3*round(N/4));
+% stimAmp = zeros(1,N);
+% stimAmp(1:round(N/2)) = 175.*ones(1,round(N/2));
+% stimAmp(round(N/2)+1:3*round(N/4)) = 175*1.20.*ones(1,round(N/4));
+% stimAmp(3*round(N/4)+1:end) = 175*1.20*1.20.*ones(1,N-3*round(N/4));
 % stimAmp = stimAmp./5;
 
 mu_ISI_int = 100;   % Average Inter-stimulus interval for a Poisson process
                     % in ms
-% mu_ISI_int = 50;
 
 % Response parameters
 respDelay = 100;    % Delay for evoked response. Should be at least as long
@@ -53,4 +52,4 @@ clear max_int min_int mu_ISI_int
 
 save_data = input('Save data? [0] = no, [1] = yes\n');
 end
-save('Switching_Stim_Amp_3/Data9.mat');
+save('Constant_Stim_Amp/Data.mat');
