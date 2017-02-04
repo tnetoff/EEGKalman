@@ -1,8 +1,9 @@
 % clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-% load('Simulation_Data/Switching_Stim_Amp/Data6.mat');
-load('Simulation_Data/Constant_Stim_Amp/Data.mat');
+% load('Simulation_Data/Switching_Stim_Amp/Data.mat');
+% load('Simulation_Data/Constant_Stim_Amp/Data.mat');
+load('Simulation_Data/Spectrogram_fig_data.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -390,11 +391,7 @@ spectrogram_fig;
 PSD_fig;
 
 %% Plot time series for each type of stimulation
-% Periodic
-% time_series_periodic_fig;
-
-% Poisson
-% time_series_poisson_fig;
+time_series_fig;
 
 %% Plot RMSE
 figure;

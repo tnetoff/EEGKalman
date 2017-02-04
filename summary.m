@@ -1,8 +1,6 @@
 clear all; close all; clc;
-% load('Simulation_Data/Switching_Stim_Amp_2/Data.mat');
-% load('Simulation_Data/Switching_Stim_Amp/Data.mat');
+load('Simulation_Data/Switching_Stim_Amp/Data.mat');
 % load('Simulation_Data/Constant_Stim_Amp/Data.mat');
-load('Simulation_Data/Switching_Stim_Amp_3/Data.mat');
 rng('default'); % Seed rng
 [nSignal_period,sysInput_period] = WobbleOscillator(N,T,dt,stimArt,...
     responseInput,sysAmp);

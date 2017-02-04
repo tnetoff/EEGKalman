@@ -24,9 +24,10 @@ function varargout = WobbleOscillator(N,T,dt,stimArt,respInput,sysAmp)
 %           sysAmp      [=] Amplitude of the system. A multiplier for the
 %                           evoked response portion of the signal
 %
-% OUTPUTS:  varargout{1}[=] Signal of length N
+% OUTPUTS:  varargout{1}[=] Signal of length N (Both process and
+%                           measurement noise)
 %           varargout{2}[=] Stimulation vector.
-%           varargout{3}[=] Oscillator without any inputs
+%           varargout{3}[=] Oscillator without measurement noise.
 %
 % RECENT CHANGES:   - Reduced the process noise into the oscillator by an
 %                     order of magnitude.
