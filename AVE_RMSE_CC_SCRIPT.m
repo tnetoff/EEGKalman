@@ -1,7 +1,7 @@
 clear all; close all; clc;
 
 %% Non stationary stim amp
-list = dir('Simulation_Data/Switching_Stim_Amp_2');
+list = dir('Simulation_Data/Switching_Stim_Amp');
 nSim = length(list)-2;
 
 % RMSE vector
@@ -18,7 +18,7 @@ RT_poisson_drift = zeros(nSim,6);
 for z = 3:nSim+2
 % Run all filters for all simulation data files
 % Load simulated poisson and periodic stim
-load(strcat('Simulation_Data/Switching_Stim_Amp_2/',list(z).name));
+load(strcat('Simulation_Data/Switching_Stim_Amp/',list(z).name));
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
