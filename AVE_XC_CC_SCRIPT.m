@@ -182,8 +182,8 @@ for z = 3:nSim+2
         KalmanR = corrcoef(nSignals_Kalman{1,1}(startInd:endInd),nSignals{3}(startInd:endInd));
         D(i,6) = KalmanR(1,2);
     end
-    XC_period_drift_noise(z-2,:) = mean(C,1);
-    XC_period_drift(z-2,:) = mean(D,1);
+    XC_period_drift_noise(z-2,:) = mean(C,1,'omitnan');
+    XC_period_drift(z-2,:) = mean(D,1,'omitnan');
     
     % Poisson
     C = zeros(length(B),6);
@@ -225,8 +225,8 @@ for z = 3:nSim+2
         KalmanR = corrcoef(nSignals_Kalman{1,2}(startInd:endInd),nSignals{6}(startInd:endInd));
         D(i,6) = KalmanR(1,2);
     end
-    XC_poisson_drift_noise(z-2,:) = mean(C,1);
-    XC_poisson_drift(z-2,:) = mean(D,1);
+    XC_poisson_drift_noise(z-2,:) = mean(C,1,'omitnan');
+    XC_poisson_drift(z-2,:) = mean(D,1,'omitnan');
 end
 
 %% Stationary Stim Amp
@@ -413,8 +413,8 @@ for z = 3:nSim+2
         KalmanR = corrcoef(nSignals_Kalman{1,1}(startInd:endInd),nSignals{3}(startInd:endInd));
         D(i,6) = KalmanR(1,2);
     end
-    XC_period_const_noise(z-2,:) = mean(C,1);
-    XC_period_const(z-2,:) = mean(D,1);
+    XC_period_const_noise(z-2,:) = mean(C,1,'omitnan');
+    XC_period_const(z-2,:) = mean(D,1,'omitnan');
     
     % Poisson
 C = zeros(length(B),6);
@@ -456,52 +456,61 @@ C = zeros(length(B),6);
         KalmanR = corrcoef(nSignals_Kalman{1,2}(startInd:endInd),nSignals{6}(startInd:endInd));
         D(i,6) = KalmanR(1,2);
     end
-    XC_poisson_const_noise(z-2,:) = mean(C,1);
-    XC_poisson_const(z-2,:) = mean(D,1);
+    XC_poisson_const_noise(z-2,:) = mean(C,1,'omitnan');
+    XC_poisson_const(z-2,:) = mean(D,1,'omitnan');
 end
 
 %% Plot cross correlation
 figure; hold on;
-plot(1:6,mean(XC_period_drift,1),'<b','linewidth',2,'markersize',8);
-plot(1:6,mean(XC_period_const,1),'>c','linewidth',2,'markersize',8);
-plot(1:6,mean(XC_poisson_drift,1),'^r','linewidth',2,'markersize',8);
-plot(1:6,mean(XC_poisson_const,1),'vm','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_period_drift(:,[1,2,3,4,6]),1),'<b','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_period_const(:,[1,2,3,4,6]),1),'>c','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_poisson_drift(:,[1,2,3,4,6]),1),'^r','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_poisson_const(:,[1,2,3,4,6]),1),'vm','linewidth',2,'markersize',8);
 hold off;
 leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
     'Poisson Non-Stationary','Poisson Stationary');
-set(leg_hand,'box','off','fontsize',8,'orientation','horizontal','position',[0.158,0.94,0.731,0.004]);
-xlabel('Algorithm','fontsize',14); ylabel('Pearson R','fontsize',14); title({'Pearson R without measurement noise',''});
-set(gca,'xtick',[1:6],'xticklabel',{'Blanking','Comb','Template','FIR','IIR','Kalman'},...
-    'xlim',[0.5 6.5],'ylim',[0 1]);
+% set(leg_hand,'box','off','fontsize',8,'orientation','horizontal','position',[0.158,0.94,0.731,0.004]);
+set(leg_hand,'box','off','fontsize',12,'location','northwest');
+set(gca,'xtick',[1:5],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
+    'xlim',[0.5 5.5],'ylim',[0 0.6],'Fontsize',14);
+xlabel('Algorithm','fontsize',18); 
+ylabel('Reconstruction Error (Pearson R)','fontsize',24);
 grid on;
 
 
 figure; hold on;
-plot(1:6,mean(XC_period_drift_noise,1),'<b','linewidth',2,'markersize',8);
-plot(1:6,mean(XC_period_const_noise,1),'>c','linewidth',2,'markersize',8);
-plot(1:6,mean(XC_poisson_drift_noise,1),'^r','linewidth',2,'markersize',8);
-plot(1:6,mean(XC_poisson_const_noise,1),'vm','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_period_drift_noise(:,[1,2,3,4,6]),1),'<b','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_period_const_noise(:,[1,2,3,4,6]),1),'>c','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_poisson_drift_noise(:,[1,2,3,4,6]),1),'^r','linewidth',2,'markersize',8);
+plot(1:5,mean(XC_poisson_const_noise(:,[1,2,3,4,6]),1),'vm','linewidth',2,'markersize',8);
 hold off;
 leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
     'Poisson Non-Stationary','Poisson Stationary');
 set(leg_hand,'box','off','fontsize',8,'orientation','horizontal','position',[0.158,0.94,0.731,0.004]);
-xlabel('Algorithm','fontsize',14); ylabel('Pearson R','fontsize',14); title({'Pearson R with measurement noise',''});
-set(gca,'xtick',[1:6],'xticklabel',{'Blanking','Comb','Template','FIR','IIR','Kalman'},...
-    'xlim',[0.5 6.5],'ylim',[0 1]);
+xlabel('Algorithm','fontsize',14); ylabel('Reconstruction Error (Pearson R)','fontsize',14); title({'Pearson R with measurement noise',''});
+set(gca,'xtick',[1:5],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
+    'xlim',[0.5 5.5],'ylim',[0 1]);
 grid on;
 
 %% Plot run time
 figure;
-RT = [RT_period_const;RT_period_drift;RT_poisson_const;...
-    RT_poisson_drift];
-plot(1:6,mean(RT).*1000,'ok','Linewidth',2);
-xlabel('Algorithm','fontsize',14); ylabel('Computational Cost, msec',...
-    'fontsize',14);
-% leg_hand = legend('Periodic','Poisson','location','northwest');
-% set(leg_hand,'box','off','fontsize',8);
-set(gca,'XTick',1:6,'Xticklabel',{'Blanking','Comb','Template','FIR','IIR','Kalman'});
-set(gca','xlim',[0.5 6.5],'yscale','log');
+RT = [RT_period_const(:,[1,2,3,4,6]);RT_period_drift(:,[1,2,3,4,6]);...
+    RT_poisson_const(:,[1,2,3,4,6]);RT_poisson_drift(:,[1,2,3,4,6])];
+plot(1:5,mean(RT).*1000,'ok','Linewidth',2);
+set(gca,'xlim',[0.5 5.5],'yscale','log','Fontsize',14);
+xlabel('Algorithm','fontsize',18); 
+ylabel('Computational Cost, msec','fontsize',24);
+set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Comb','Template','FIR','Kalman'});
 grid minor
+
+% RT = [RT_period_const;RT_period_drift;RT_poisson_const;...
+%     RT_poisson_drift];
+% plot(1:6,mean(RT).*1000,'ok','Linewidth',2);
+% xlabel('Algorithm','fontsize',14); ylabel('Computational Cost, msec',...
+%     'fontsize',14);
+% set(gca,'XTick',1:6,'Xticklabel',{'Blanking','Comb','Template','FIR','IIR','Kalman'});
+% set(gca','xlim',[0.5 6.5],'yscale','log');
+% grid minor
 
 %% Format the images to my liking
 figure_format;
