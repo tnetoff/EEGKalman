@@ -43,7 +43,7 @@ for i = 3:N-1
     [s,f,t,p] = spectrogram(signals{i+1},window,noverlap,F,fs);
 %     imagesc(t,f,10*log10(p)-10*log10(p_clean),[0 20]);
 % imagesc(t,f,10*log10(p),[-20 -10]);
-imagesc(t,f,10*log10(p),[-50 -5]);
+imagesc(t,f,10*log10(p),[-45 -15]);
     set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0 80],...
         'xtick',[],'ytick',[]);
 end

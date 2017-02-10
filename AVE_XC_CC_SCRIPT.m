@@ -354,7 +354,7 @@ for z = 3:nSim+2
         pStimVec,order_IIR,LR_IIR);
     
     %% Kalman
-    noiseVal = [1e-10,1e-2,1];  % Kalman true signal
+    noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_const(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
         stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
@@ -363,7 +363,7 @@ for z = 3:nSim+2
     [nSignals_Kalman{1,2},~,RT_poisson_const(z-2,6)] = Kalman_filt(nSignals{4},nSignals{5},...
         pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
     
-    noiseVal = [1e-10,1,1e-10];  % Kalman clean signal
+    noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
     % PERIODIC INPUT
     [nSignals_Kalman{2,1}] = Kalman_filt(nSignals{1},nSignals{2},...
         stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
