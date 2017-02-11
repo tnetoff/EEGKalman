@@ -12,41 +12,41 @@ pos = get(gca,'pos');
 pos(1) = pos(1)-0.08;
 pos(2) = pos(2);
 pos(3) = pos(3)+0.1;
-pos(4) = pos(4)+0.02;
+pos(4) = pos(4)+0.06;
 set(gca,'xlim',[xmin xmax],'ylim',[-15 15],...
-    'xtick',[],'ytick',[],'pos',pos);
+    'xtick',[],'ytick',[],'pos',pos,'fontsize',14);
 
 H(2) = subplot(5,2,3);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals_comb{3},'-b'); hold off;
 ylabel('Comb','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[-15 15],...
-    'xtick',[],'ytick',[]);
+    'xtick',[],'ytick',[],'fontsize',14);
 
 H(3) = subplot(5,2,5);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals_template{3},'-g'); hold off;
 ylabel('Template','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[-15 15],...
-    'xtick',[],'ytick',[]);
+    'xtick',[],'ytick',[],'fontsize',14);
 
 H(4) = subplot(5,2,7);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals_FIR{3},'-c'); hold off;
 ylabel('FIR','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[-15 15],...
-    'xtick',[],'ytick',[]);
+    'xtick',[],'ytick',[],'fontsize',14);
 
 H(5) = subplot(5,2,9);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals_Kalman{3},'-k'); hold off;
 ylabel('Kalman','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[-15 15],...
-    'xtick',[],'ytick',[]);
+    'xtick',[],'ytick',[],'fontsize',14);
 
 pos = get(H(1),'pos');
 for i = 2:length(H)
-    pos(2) = pos(2)-0.15;
+    pos(2) = pos(2)-0.195;
     set(H(i),'pos',pos);
 end
 
@@ -61,7 +61,7 @@ pos = get(gca,'pos');
 pos(1) = pos(1)-0.07;
 pos(2) = pos(2);
 pos(3) = pos(3)+0.1;
-pos(4) = pos(4)+0.02;
+pos(4) = pos(4)+0.06;
 % set(gca,'xlim',[8.470 8.495],'ylim',[-120 95],...
 %     'xtick',[],'ytick',[],'pos',pos);
 set(gca,'xlim',[xmin xmax],'ylim',[-45 35],...
@@ -93,6 +93,6 @@ set(gca,'xlim',[xmin xmax],'ylim',[-45 35],...
 
 pos = get(H(1),'pos');
 for i = 2:length(H)
-    pos(2) = pos(2)-0.15;
+    pos(2) = pos(2)-0.195;
     set(H(i),'pos',pos);
 end

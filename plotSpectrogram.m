@@ -22,7 +22,7 @@ rectangle('Position',...
 
 % Format the position of the axes so that it fills up the entire figure
 pos = get(gca,'Pos'); pos2 = pos;
-pos(1) = pos(1)-0.08; pos2(1) = pos2(1)-0.08;
+pos(1) = pos(1)-0.05; pos2(1) = pos2(1)-0.05;
 pos(2) = pos(2)+0.05; pos2(2) = pos(2);
 pos(3) = pos(3)+0.1; pos2(3) = pos2(3)+0.1;
 pos(4) = pos(4)+0.035; pos2(4) = pos2(4)-0.01;
@@ -35,7 +35,7 @@ H(2) = subplot(N-1,1,2);
 [s,f,t,p_clean] = spectrogram(signals{3},window,noverlap,F,fs);
 % imagesc(t,f,10*log10(p_clean),[-30 5]);
 imagesc(t,f,10*log10(p_clean),[-60 -20]);
-set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[]);
+set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[],'fontsize',14);
 
 % Loop through all filters
 for i = 3:N-1
@@ -45,7 +45,7 @@ for i = 3:N-1
 % imagesc(t,f,10*log10(p),[-20 -10]);
 imagesc(t,f,10*log10(p),[-50 -5]);
     set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0 80],...
-        'xtick',[],'ytick',[]);
+        'xtick',[],'ytick',[],'fontsize',14);
 end
 
 % Move subplots to reduce white space
@@ -71,5 +71,5 @@ end
 % Add x label to last subplot
 set(get(H(end),'XLabel'),'String','Time, s','fontsize',14);
 set(H(end),'xlim',[0 80],'xtick',0:10:80,'XTickLabel',{'0','10','20','30',...
-    '40','50','60','70','80'});
+    '40','50','60','70','80'},'fontsize',14);
 end
