@@ -1,5 +1,5 @@
 % parameters
-window = 512; noverlap = 256; F = 0:500; 
+window = 512; noverlap = 256; F = 0:1000; 
 
 %% Periodic
 % Generate neural signal with the stim response but with the stimulation

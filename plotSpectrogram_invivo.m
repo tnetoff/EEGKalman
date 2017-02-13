@@ -22,11 +22,11 @@ set(gca,'pos',pos2);
 for i = 3:N
     H(end+1) = subplot(N-1,1,i-1);
     [s,f,t,p] = spectrogram(signals{i},window,noverlap,F,fs);
-    imagesc(t,f,10*log10(p),[-200,-100]);
+    imagesc(t,f,10*log10(p),[-150 -90]);
 %     pos(2) = pos(2)-0.15;
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[35 45],...
 %         'xtick',[],'ytick',[]);
-    set(gca,'Ydir','norm','ylim',[0 500],'xtick',[],'ytick',[]);
+    set(gca,'Ydir','norm','ylim',[0 1000],'xtick',[],'ytick',[]);
 
 end
 
@@ -37,12 +37,12 @@ for i = 2:length(H)
 end
 
 % Create colorbar
-axes('Position', [0.38 0.1074 0.60 0.772],'Visible','off','clim',[-10,25]);
-c_hand = colorbar('Fontsize',14,'limits',[-10 25],'ytick',[-10 25],...
-    'yticklabel',{'-10','25'},'Box','off');
-c_hand.Label.String = 'dB';
-c_hand.Label.FontSize = 14;
-c_hand.Label.Rotation = 270;
+% axes('Position', [0.38 0.1074 0.60 0.772],'Visible','off','clim',[-10,25]);
+% c_hand = colorbar('Fontsize',14,'limits',[-10 25],'ytick',[-10 25],...
+%     'yticklabel',{'-10','25'},'Box','off');
+% c_hand.Label.String = 'dB';
+% c_hand.Label.FontSize = 14;
+% c_hand.Label.Rotation = 270;
 
 % Add filter title to y-axis
 y_labels = {'Comb','Template','IIR','FIR','Kalman'};
@@ -52,7 +52,7 @@ end
 
 % Add x label to last subplot
 set(get(H(end),'XLabel'),'String','Time, s','fontsize',14);
-set(H(1),'xlim',[0 t(end)]);
-set(H(end),'xlim',[0 t(end)],'xtick',[0,15,30,45],...
-    'XTickLabel',{'0','15','30','45'});
+% set(H(1),'xlim',[0 t(end)]);
+% set(H(end),'xlim',[0 t(end)],'xtick',[0,15,30,45],...
+%     'XTickLabel',{'0','15','30','45'});
 end

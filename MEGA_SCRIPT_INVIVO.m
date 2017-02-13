@@ -394,12 +394,12 @@ ylabel('Output, a.u.','fontsize',14);
 title({'Kalman Filter';'Periodic Input'});
 leg_hand = legend('Raw Signal','Filtered Signal');
 set(leg_hand,'box','off','fontsize',8);
-set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
+% set(gca,'xlim',[0 45],'ylim',[-1e-3,1e-3]);
 
 ax(2) = subplot(4,1,2);
 plot(p_time,PeriodicStimData(:,1),'-k'); hold on;
 ylabel('Input','fontsize',14);
-set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
+% set(gca,'xlim',[0 45],'ylim',[-0.5,0.5]);
 linkaxes(ax,'x');
 
 aX(1) = subplot(4,1,3);

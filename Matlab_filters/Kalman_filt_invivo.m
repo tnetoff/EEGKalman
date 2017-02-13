@@ -8,6 +8,7 @@ StimResp = zeros(length(stimTime),respDelay);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
 y = raw_sig - mu_s;
+
 for i=1:length(stimTime)-3
     StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
 end;
@@ -40,7 +41,7 @@ SA_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,stimTemplate,MdlOrders);
 
 % Acquire Stimulus Artifact for Evoked Response model
 k = respDelay;
-g = respDelay+211;
+g = respDelay+40;
 StimResp = zeros(length(stimTime),g-k);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
