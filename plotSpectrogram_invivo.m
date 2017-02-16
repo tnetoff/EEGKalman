@@ -13,11 +13,10 @@ set(gca,'xtick',[],'ytick',[],'xlim',[301 302]);
 pos = get(gca,'Pos');
 pos(1) = 0.05;
 pos(2) = pos(2)+0.05;
-pos(3) = 0.825;
-% pos(4) = 0.1478;
-% pos(4) = 0.16;
-pos(4) = 0.135;
-pos2 = [0.05 0.8876 0.825 0.0773];
+% pos(3) = 0.825;
+pos(3) = 0.9;
+pos(4) = 0.13;
+pos2 = [0.05 0.8876 0.9 0.0773];
 set(gca,'pos',pos2);
 
 % Loop through all filters
@@ -37,7 +36,7 @@ end
 % Move subplots to reduce white space
 for i = 2:length(H)
 %     pos(2) = pos(2)-0.156;
-pos(2) = pos(2)-0.14;
+pos(2) = pos(2)-0.135;
     set(H(i),'pos',pos);
 end
 
