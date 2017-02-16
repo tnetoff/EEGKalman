@@ -6,8 +6,8 @@ figure;
 % Plot stem plot of stimulus on times
 H(1) = subplot(N-1,1,1);
 plot(signals{1},signals{2},'-k');
-set(gca,'xtick',[],'ytick',[],'xlim',[301 302]);
-% set(gca,'xtick',[],'ytick',[],'xlim',[300 350]);
+% set(gca,'xtick',[],'ytick',[],'xlim',[301 302]);
+set(gca,'xtick',[],'ytick',[],'xlim',[300 350]);
 
 % Format the position of the axes so that it fills up the entire figure
 pos = get(gca,'Pos');
@@ -28,8 +28,8 @@ for i = 3:N
 %     pos(2) = pos(2)-0.15;
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[35 45],...
 %         'xtick',[],'ytick',[]);
-    set(gca,'Ydir','norm','ylim',[0 500],'xlim',[301,302],'xtick',[],'ytick',[]);
-% set(gca,'Ydir','norm','ylim',[0 500],'xlim',[300,350],'xtick',[],'ytick',[]);
+%     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[301,302],'xtick',[],'ytick',[]);
+set(gca,'Ydir','norm','ylim',[0 500],'xlim',[300,350],'xtick',[],'ytick',[]);
 
 end
 
@@ -49,7 +49,7 @@ end
 % c_hand.Label.Rotation = 270;
 
 % Add filter title to y-axis
-y_labels = {'Unfiltered','Blanking','Comb','Template','FIR','Kalman'};
+y_labels = {'Raw','Blanking','Comb','Template','FIR','Kalman'};
 for i = 2:N-1
     set(get(H(i),'YLabel'),'String',y_labels{i-1},'fontsize',14);
 end

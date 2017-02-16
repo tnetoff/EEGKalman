@@ -1,6 +1,6 @@
 % parameters
-window = 64; noverlap = 32; F = 0:500; 
-% window = 512;  noverlap = 256; F = 0:0.5:500;
+% window = 64; noverlap = 32; F = 0:500; 
+window = 512;  noverlap = 256; F = 0:0.5:500;
 % window = 4096; noverlap = 2048; F = 0:500; 
 
 %% Periodic
