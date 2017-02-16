@@ -76,9 +76,9 @@ ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,erTemplate,MdlOrders);
 %%%%%%%%%%%% Run Kalman Filter %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Kalman filter parameters
-noise_vals.SA = 1;
-noise_vals.ER = 1;
-noise_vals.raw_data = 1;
+noise_vals.SA = 1e-10;
+noise_vals.ER = 10;
+noise_vals.raw_data = 1e-10;
 
 % FOR SIMULATION
 % [FiltData,Artifact] = KalmanStimRemove(raw_sig,stimVec,SA_Models{4},...

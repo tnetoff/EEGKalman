@@ -1,15 +1,15 @@
 % PSD parameters
-winL = 256;
-noverlap = 128;
-nfft = 2^nextpow2(length(PeriodicStimData(:,2)));
+winL = 32768;
+noverlap = 16384;
+nfft = 2^nextpow2(length(PeriodicStimData(:,2))/2);
 cmap = {'r',[160,32,240]./255,'b','g','c','m','k'};
 linestyle = {'-','-','-','-','-','-','-'};
 linewidth = {1.5,1.5,1.5,1.5,1.5,1.5,1.5};
 
 % Periodic
-nSignals_period = {PeriodicStimData(:,2),nSignals_blank{2},...
-    nSignals_comb{2},nSignals_template{2},nSignals_FIR{2},...
-    nSignals_IIR{2},nSignals_Kalman{2}};
+nSignals_period = {PeriodicStimData(1:3754200,2),nSignals_blank{2}(1:3754200),...
+    nSignals_comb{2}(1:3754200),nSignals_template{2}(1:3754200),nSignals_FIR{2}(1:3754200),...
+    nSignals_IIR{2}(1:3754200),nSignals_Kalman{2}(1:3754200)};
 plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
 leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','IIR',...
     'Kalman');
@@ -22,8 +22,8 @@ set(leg_hand,'box','off','fontsize',8);
 title('Periodic');
 
 % Poisson
-winL = 1024;
-noverlap = 128;
+winL = 32768;
+noverlap = 16384;
 nSignals_period = {RandomStimData(:,2),nSignals_blank{4},...
     nSignals_comb{4},nSignals_template{4},nSignals_FIR{4},...
     nSignals_IIR{4},nSignals_Kalman{4}};
