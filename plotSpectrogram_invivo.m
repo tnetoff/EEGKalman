@@ -4,8 +4,9 @@ H =[];
 figure;
 
 % Plot stem plot of stimulus on times
-H(1) = subplot(N-1,1,1);
+H(1) = subplot(N-1,1,1); hold on;
 plot(signals{1},signals{2},'-k');
+plot([1,1],[0,1],'--r'); hold off;
 % set(gca,'xtick',[],'ytick',[],'xlim',[301 302]);
 set(gca,'xtick',[],'ytick',[],'xlim',[0 2]);
 
@@ -21,9 +22,10 @@ set(gca,'pos',pos2);
 
 % Loop through all filters
 for i = 3:N
-    H(end+1) = subplot(N-1,1,i-1);
+    H(end+1) = subplot(N-1,1,i-1); hold on;
     [s,f,t,p] = spectrogram(signals{i},window,noverlap,F,fs);
     imagesc(t,f,10*log10(p),[-150 -90]);
+    plot([1,1],[0,500],'--r'); hold off;
 %     imagesc(t,f,10*log10(p),[-150 -100]);
 %     pos(2) = pos(2)-0.15;
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[35 45],...
