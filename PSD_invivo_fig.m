@@ -1,18 +1,17 @@
-% PSD parameters
-winL = 32768;
-noverlap = 16384;
-nfft = 2^nextpow2(length(PeriodicStimData(:,2))/2);
-cmap = {'r',[160,32,240]./255,'b','g','c','m','k'};
+%% PSD parameters
+cmap = {'r',[160,32,240]./255,'b','g','c','k'};
 linestyle = {'-','-','-','-','-','-','-'};
 linewidth = {1.5,1.5,1.5,1.5,1.5,1.5,1.5};
 
-% Periodic
-nSignals_period = {PeriodicStimData(1:3754200,2),nSignals_blank{2}(1:3754200),...
-    nSignals_comb{2}(1:3754200),nSignals_template{2}(1:3754200),nSignals_FIR{2}(1:3754200),...
-    nSignals_IIR{2}(1:3754200),nSignals_Kalman{2}(1:3754200)};
+%% Periodic
+winL = 512;
+noverlap = 256;
+nfft = 2^nextpow2(length(PeriodicStimData(:,2))/2);
+nSignals_period = {PeriodicStimData(5001:end,2),nSignals_blank{2}(5001:end),...
+    nSignals_comb{2}(5001:end),nSignals_template{2}(5001:end),nSignals_FIR{2}(5001:end),...
+    nSignals_Kalman{2}(5001:end)};
 plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
-leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','IIR',...
-    'Kalman');
+leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','Kalman');
 set(leg_hand,'box','off','fontsize',8);
 % set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',...
 %     [-145,-100],'ytick',[-145,-135,-125,-115,-105],'yticklabel',...
@@ -20,16 +19,17 @@ set(leg_hand,'box','off','fontsize',8);
 %     'xtick',[10,20,50,100,200,500,1000],'xticklabel',...
 %     {'10','20','50','100','200','500','1000'});
 title('Periodic');
+set(gca,'xlim',[0 125],'ylim',[-132 -80]);
 
-% Poisson
-winL = 32768;
-noverlap = 16384;
+%% Poisson
+winL = 1024;
+noverlap = 512;
+nfft = 2^nextpow2(size(RandomStimData,1));
 nSignals_period = {RandomStimData(:,2),nSignals_blank{4},...
     nSignals_comb{4},nSignals_template{4},nSignals_FIR{4},...
-    nSignals_IIR{4},nSignals_Kalman{4}};
+    nSignals_Kalman{4}};
 plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
-leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR',...
-    'IIR','Kalman');
+leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','Kalman');
 set(leg_hand,'box','off','fontsize',8);
 % set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',...
 %     [-145,-100],'ytick',[-145,-135,-125,-115,-105],'yticklabel',...

@@ -1,19 +1,21 @@
-% clear all; close all; clc;
+clear all; close all; clc;
 
 % addpath C:\Users\nagar030.AD\Documents\GitHub\EEGKalman\Matlab_filters
 
 % Run all filters for all simulation data files
 % Load simulated poisson and periodic stim
-% load('Experimental_Data/RandomStimData.mat');
-myStruct = load('Experimental_Data/poisson_stim_data_02252015.mat');
-RandomStimData(:,1) = myStruct.poisson_stim_data_02252015(:,2); 
-RandomStimData(:,2) = myStruct.poisson_stim_data_02252015(:,1);
-clear myStruct;
+load('Experimental_Data/RandomStimData.mat');
+% myStruct = load('Experimental_Data/poisson_stim_data_02252015.mat');
+% RandomStimData(:,1) = myStruct.poisson_stim_data_02252015(:,2); 
+% RandomStimData(:,2) = myStruct.poisson_stim_data_02252015(:,1);
+% clear myStruct;
+
 % load('Experimental_Data/PeriodicStimData.mat');
 myStruct = load('Experimental_Data/RawData.mat');
-PeriodicStimData(:,1) = myStruct.Data(:,2);
-PeriodicStimData(:,2) = myStruct.Data(:,1);
+PeriodicStimData(:,1) = myStruct.Data(301*5000:350*5000,2);
+PeriodicStimData(:,2) = myStruct.Data(301*5000:350*5000,1);
 clear myStruct;
+
 % load('Experimental_Data/SeizureStimData.mat');
 
 fs1 = 5000;
@@ -219,7 +221,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% FIR filter
-order_FIR = 10; LR_FIR = 0.5;
+order_FIR = 10; LR_FIR = 0.05;
 nSignals_FIR = cell(1,4);
 
 nSignals_FIR{1} = PeriodicStimData(:,2);
@@ -346,25 +348,25 @@ linkaxes(aX,'x');
 
 %% Average Evoked Response vs Impulse Response
 
-StimResp = zeros(length(p_stimTime),500);
-for i=1:length(p_stimTime) - 3;
-    StimResp(i,:)=PeriodicStimData(p_stimTime(i):p_stimTime(i)+500-1,2);
-end
-figure;plot(mean(StimResp,1));
-
-y = PeriodicStimData(:,2) - mean(PeriodicStimData(:,2)); % Demean the output
-u = PeriodicStimData(:,1) - mean(PeriodicStimData(:,1)); % Demean the imput
-
-vu = var(u);
-points = 500;
-AvgResp = zeros(points,1);
-d_AvgResp = zeros(points,1);
-for t = 1:points
-    AvgResp(t) = mean(y(t:end).*u(1:end-t+1))/vu;
-end
-t_AvgResp = linspace(0,numel(AvgResp)/fs1,numel(AvgResp));
-figure(4);
-plot(t_AvgResp,AvgResp);
+% StimResp = zeros(length(p_stimTime),500);
+% for i=1:length(p_stimTime) - 3;
+%     StimResp(i,:)=PeriodicStimData(p_stimTime(i):p_stimTime(i)+500-1,2);
+% end
+% figure;plot(mean(StimResp,1));
+% 
+% y = PeriodicStimData(:,2) - mean(PeriodicStimData(:,2)); % Demean the output
+% u = PeriodicStimData(:,1) - mean(PeriodicStimData(:,1)); % Demean the imput
+% 
+% vu = var(u);
+% points = 500;
+% AvgResp = zeros(points,1);
+% d_AvgResp = zeros(points,1);
+% for t = 1:points
+%     AvgResp(t) = mean(y(t:end).*u(1:end-t+1))/vu;
+% end
+% t_AvgResp = linspace(0,numel(AvgResp)/fs1,numel(AvgResp));
+% figure(4);
+% plot(t_AvgResp,AvgResp);
 
 %% Kalman Filter
 nSignals_Kalman = cell(1,4);

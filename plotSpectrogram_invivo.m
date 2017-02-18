@@ -7,7 +7,7 @@ figure;
 H(1) = subplot(N-1,1,1);
 plot(signals{1},signals{2},'-k');
 % set(gca,'xtick',[],'ytick',[],'xlim',[301 302]);
-set(gca,'xtick',[],'ytick',[],'xlim',[300 350]);
+set(gca,'xtick',[],'ytick',[],'xlim',[0 1]);
 
 % Format the position of the axes so that it fills up the entire figure
 pos = get(gca,'Pos');
@@ -29,7 +29,7 @@ for i = 3:N
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[35 45],...
 %         'xtick',[],'ytick',[]);
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[301,302],'xtick',[],'ytick',[]);
-set(gca,'Ydir','norm','ylim',[0 500],'xlim',[300,350],'xtick',[],'ytick',[]);
+    set(gca,'Ydir','norm','ylim',[0 500],'xlim',[0 1],'xtick',[],'ytick',[]);
 
 end
 
