@@ -7,16 +7,16 @@ figure;
 H(1) = subplot(N-1,1,1);
 plot(signals{1},signals{2},'-k');
 % set(gca,'xtick',[],'ytick',[],'xlim',[301 302]);
-set(gca,'xtick',[],'ytick',[],'xlim',[0 1]);
+set(gca,'xtick',[],'ytick',[],'xlim',[0 2]);
 
 % Format the position of the axes so that it fills up the entire figure
 pos = get(gca,'Pos');
-pos(1) = 0.05;
+pos(1) = 0.06;
 pos(2) = pos(2)+0.05;
 % pos(3) = 0.825;
 pos(3) = 0.9;
 pos(4) = 0.13;
-pos2 = [0.05 0.8876 0.9 0.0773];
+pos2 = [0.06 0.8876 0.9 0.0773];
 set(gca,'pos',pos2);
 
 % Loop through all filters
@@ -29,7 +29,7 @@ for i = 3:N
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[35 45],...
 %         'xtick',[],'ytick',[]);
 %     set(gca,'Ydir','norm','ylim',[0 500],'xlim',[301,302],'xtick',[],'ytick',[]);
-    set(gca,'Ydir','norm','ylim',[0 500],'xlim',[0 1],'xtick',[],'ytick',[]);
+    set(gca,'Ydir','norm','ylim',[0 500],'xlim',[0 2],'xtick',[],'ytick',[]);
 
 end
 

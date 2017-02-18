@@ -221,7 +221,7 @@ linkaxes(aX,'x');
 % linkaxes(Ax,'x');
 
 %% FIR filter
-order_FIR = 10; LR_FIR = 0.05;
+order_FIR = 20; LR_FIR = 0.05;
 nSignals_FIR = cell(1,4);
 
 nSignals_FIR{1} = PeriodicStimData(:,2);

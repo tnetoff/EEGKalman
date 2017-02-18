@@ -12,14 +12,13 @@ nSignals_period = {PeriodicStimData(5001:end,2),nSignals_blank{2}(5001:end),...
     nSignals_Kalman{2}(5001:end)};
 plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
 leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','Kalman');
-set(leg_hand,'box','off','fontsize',8);
+set(leg_hand,'box','off','fontsize',12,'location','southwest');
 % set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',...
 %     [-145,-100],'ytick',[-145,-135,-125,-115,-105],'yticklabel',...
 %     {'-145','-135','-125','-115','-105'},...
 %     'xtick',[10,20,50,100,200,500,1000],'xticklabel',...
 %     {'10','20','50','100','200','500','1000'});
-title('Periodic');
-set(gca,'xlim',[0 125],'ylim',[-132 -80]);
+set(gca,'xlim',[0 125],'ylim',[-130 -90]);
 
 %% Poisson
 winL = 1024;
