@@ -1,8 +1,8 @@
 % clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-% load('Simulation_Data/Switching_Stim_Amp/Data.mat');
-load('Simulation_Data/Constant_Stim_Amp/Data.mat');
+load('Simulation_Data/Switching_Stim_Amp/Data.mat');
+% load('Simulation_Data/Constant_Stim_Amp/Data.mat');
 % load('Simulation_Data/Spectrogram_fig_data.mat');
 
 % Calculate time vector from the time step and number of sample points
@@ -285,17 +285,18 @@ nSignals_Kalman{1} = nSignals{4};   % Clean periodic
 nSignals_Kalman{4} = nSignals{5};   % Clean poisson
 
 noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
+tau = 8.6859;
 
 % PERIODIC INPUT
 [nSignals_Kalman{3},kalman_stim_art,RT_period(6)] = ...
     Kalman_filt(nSignals{2},nSignals{4},stimTime,...
-    stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+    stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
 nSignals_Kalman{2} = nSignals{2};       % Periodic unfilt
 
 % POISSON INPUT
 [nSignals_Kalman{6},kalman_stim_art,RT_poisson(6)] = ...
     Kalman_filt(nSignals{3},nSignals{5},...
-    pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+    pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
 nSignals_Kalman{5} = nSignals{3};       % Poisson unfilt
 
 figure; 

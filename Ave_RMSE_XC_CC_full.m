@@ -126,22 +126,26 @@ for z = 3:nSim+2
     
     %% Kalman
     noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
+%     tau = 2.1715;   % 1.4
+%     tau = 6.0801;   % 0.55
+tau = 8.6859;
+    
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_drift(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
-        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     % POISSON INPUT
     [nSignals_Kalman{1,2},~,RT_poisson_drift(z-2,6)] = Kalman_filt(nSignals{4},nSignals{5},...
-        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
     % PERIODIC INPUT
     [nSignals_Kalman{2,1}] = Kalman_filt(nSignals{1},nSignals{2},...
-        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     % POISSON INPUT
     [nSignals_Kalman{2,2}] = Kalman_filt(nSignals{4},nSignals{5},...
-        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     %% Calculate cross-correlation of the filtered signals
     % PERIODIC
@@ -390,22 +394,24 @@ for z = 3:nSim+2
     
     %% Kalman
     noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
+    tau = 0.0869;
+    
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_const(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
-        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     % POISSON INPUT
     [nSignals_Kalman{1,2},~,RT_poisson_const(z-2,6)] = Kalman_filt(nSignals{4},nSignals{5},...
-        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
     % PERIODIC INPUT
     [nSignals_Kalman{2,1}] = Kalman_filt(nSignals{1},nSignals{2},...
-        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     % POISSON INPUT
     [nSignals_Kalman{2,2}] = Kalman_filt(nSignals{4},nSignals{5},...
-        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     %% Calculate cross-correlation of the filtered signals
     % PERIODIC
@@ -563,8 +569,8 @@ grid on;
 
 %% Plot RMSE
 figure; hold on;
-plot(1:5,mean(RMSE_period_drift(:,[1,2,3,4,6]),1),'<b','linewidth',2,'markersize',8);
-plot(1:5,mean(RMSE_period_const(:,[1,2,3,4,6]),1),'>c','linewidth',2,'markersize',8);
+plot(1:5,mean(RMSE_period_drift(:,[1,2,3,4,6]),1),'^b','linewidth',2,'markersize',8);
+plot(1:5,mean(RMSE_period_const(:,[1,2,3,4,6]),1),'vc','linewidth',2,'markersize',8);
 plot(1:5,mean(RMSE_poisson_drift(:,[1,2,3,4,6]),1),'^r','linewidth',2,'markersize',8);
 plot(1:5,mean(RMSE_poisson_const(:,[1,2,3,4,6]),1),'vm','linewidth',2,'markersize',8);
 hold off;
