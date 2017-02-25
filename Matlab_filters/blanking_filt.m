@@ -24,11 +24,12 @@ function [filt_sig, runTime] = blanking_filt(raw_data,stimTime,respDelay)
 %                           every stimulation time
 %           runTime     [=] Time it took to run the filter on the data
 
+% Output vector
+% filt_sig = raw_data;
+filt_sig = zeros(1,length(raw_data));
+
 % Variable to calculate run time
 A = tic;
-
-% Output vector
-filt_sig = raw_data;
 
 % % Filter and interpolate
 % for i = 1:length(stimTime)
@@ -48,6 +49,13 @@ filt_sig = raw_data;
 % end
 
 % Filter and hold
+% for i = 1:length(raw_data)
+%     if stimTime(i)==1
+%         filt_sig(i) = filt_sig(i-1);
+%     else
+%         filt_sig(i) = raw_data(i);
+%     end
+% end
 for i = 1:length(stimTime)
     if stimTime(i)+respDelay <= length(raw_data)
         filt_sig(stimTime(i):stimTime(i)+respDelay) = raw_data(stimTime(i)).*ones(1,length(1+respDelay));

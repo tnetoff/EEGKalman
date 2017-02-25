@@ -51,11 +51,11 @@ xlabel('Algorithm','fontsize',18);
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
 title({'RMSE True Signal',''});
 
-leg_hand = legend(p,'Periodic Non-Stationary','Periodic Stationary',...
-    'Poisson Non-Stationary','Poisson Stationary');
+leg_hand = legend(p,'Periodic Stationary','Periodic Non-Stationary',...
+    'Poisson Stationary','Poisson Non-Stationary');
 set(leg_hand,'box','off','fontsize',10,'location','northeast');
 
-grid minor
+grid on
 
 %%
 RMSE_period_const_noise(:,5) = [];
@@ -110,10 +110,10 @@ xlabel('Algorithm','fontsize',18);
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
 title({'RMSE Measurement Noise Signal',''});
 
-leg_hand = legend(p,'Periodic Non-Stationary','Periodic Stationary',...
-    'Poisson Non-Stationary','Poisson Stationary');
+leg_hand = legend(p,'Periodic Stationary','Periodic Non-Stationary',...
+    'Poisson Stationary','Poisson Non-Stationary');
 set(leg_hand,'box','off','fontsize',10,'location','northeast');
 
-grid minor;
+grid on;
 
 figure_format;

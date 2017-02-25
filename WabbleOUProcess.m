@@ -1,9 +1,9 @@
 % clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
-load('Simulation_Data/Switching_Stim_Amp/Data.mat');
+% load('Simulation_Data/Switching_Stim_Amp/Data.mat');
 % load('Simulation_Data/Constant_Stim_Amp/Data.mat');
-% load('Simulation_Data/Spectrogram_fig_data.mat');
+load('Simulation_Data/Spectrogram_fig_data.mat');
 
 % Calculate time vector from the time step and number of sample points
 time = (0:dt:dt*N-dt)./1000;
@@ -75,11 +75,11 @@ nSignals_blank = cell(1,6);
 nSignals_blank{1} = nSignals{4};                    % Clean periodic
 nSignals_blank{2} = nSignals{2};                    % Periodic unfilt
 [nSignals_blank{3},RT_period(1)] = ...              % Periodic filt
-    blanking_filt(nSignals{2},stimTime,respDelay);
+    blanking_filt(nSignals{2},stimVec,respDelay);
 nSignals_blank{4} = nSignals{5};                    % Clean poisson
 nSignals_blank{5} = nSignals{3};                    % Poisson unfilt
 [nSignals_blank{6},RT_poisson(1)] = ...             % Poisson filt
-    blanking_filt(nSignals{3},pStimTime,respDelay);
+    blanking_filt(nSignals{3},pStimVec,respDelay);
 
 figure;
 subplot(2,1,1);
@@ -281,10 +281,11 @@ xlabel('Time, s','fontsize',14);
 
 %% Kalman Filter
 nSignals_Kalman = cell(1,6);
-nSignals_Kalman{1} = nSignals{4};   % Clean periodic
-nSignals_Kalman{4} = nSignals{5};   % Clean poisson
+nSignals_Kalman{1} = nSignals{6};   % Clean periodic
+nSignals_Kalman{4} = nSignals{7};   % Clean poisson
 
-noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
+% noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
+noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
 tau = 8.6859;
 
 % PERIODIC INPUT

@@ -22,3 +22,6 @@ stimArt_clean = zeros(size(pStimArt));
 signals = {time,pStimVec,nSignal_true,nSignals_blank{6},...
     nSignals_comb{6},nSignals_template{6},nSignals_FIR{6},nSignals_Kalman{6}};
 plotSpectrogram(signals,window,noverlap,F,fs);
+
+%% Format figures
+figure_format;
