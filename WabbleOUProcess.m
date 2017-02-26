@@ -75,11 +75,11 @@ nSignals_blank = cell(1,6);
 nSignals_blank{1} = nSignals{4};                    % Clean periodic
 nSignals_blank{2} = nSignals{2};                    % Periodic unfilt
 [nSignals_blank{3},RT_period(1)] = ...              % Periodic filt
-    blanking_filt(nSignals{2},stimVec,respDelay);
+    blanking_filt(nSignals{2},stimTime,respDelay);
 nSignals_blank{4} = nSignals{5};                    % Clean poisson
 nSignals_blank{5} = nSignals{3};                    % Poisson unfilt
 [nSignals_blank{6},RT_poisson(1)] = ...             % Poisson filt
-    blanking_filt(nSignals{3},pStimVec,respDelay);
+    blanking_filt(nSignals{3},pStimTime,respDelay);
 
 figure;
 subplot(2,1,1);
