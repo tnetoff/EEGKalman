@@ -595,18 +595,18 @@ title({'RMSE with measurement noise',''});
 grid on;
 
 %% Plot run time
-figure;
+figure; hold on;
 RT = [RT_period_const(:,[1,2,3,4,6]);RT_period_drift(:,[1,2,3,4,6]);...
     RT_poisson_const(:,[1,2,3,4,6]);RT_poisson_drift(:,[1,2,3,4,6])];
+RT = RT./length(nSignals{1});
 plot(1:5,mean(RT).*1000,'ok','Linewidth',2);
+plot([0.5,5.5],[10E-3 10E-3],'--r','linewidth',2); hold off;
 set(gca,'xlim',[0.5 5.5],'yscale','log','Fontsize',14);
 xlabel('Algorithm','fontsize',18);
-ylabel('Run Time, msec','fontsize',24);
+ylabel('Run Time Per Sample','fontsize',24);
 set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Comb','Template','FIR','Kalman'});
-set(gca,'YTick',[1:1:9,10:10:90,100:100:900,1000:1000:9000,10000:10000:100000],...
-    'YTickLabel',{1,'','','','','','','','','10','','','','','','','','','100',...
-    '','','','','','','','','1000','','','','','','','','','10000','','','','',...
-    '','','','','100000'});
+set(gca,'YTick',[10e-7,10e-6,10e-5,10e-4,10e-3,10e-2,10e-1],...
+    'YTickLabel',{'100ns','1\mus','10\mus','100\mus','1ms','10ms','100ms'});
 grid minor
 
 %% Format the images to my liking
