@@ -25,8 +25,8 @@ function [filt_sig, runTime] = blanking_filt(raw_data,stimTime,respDelay)
 %           runTime     [=] Time it took to run the filter on the data
 
 % Output vector
-% filt_sig = raw_data;
-filt_sig = zeros(1,length(raw_data));
+filt_sig = raw_data;
+% filt_sig = zeros(1,length(raw_data));
 
 % Variable to calculate run time
 A = tic;

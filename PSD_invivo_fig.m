@@ -21,18 +21,18 @@ set(leg_hand,'box','off','fontsize',12,'location','southwest');
 set(gca,'xlim',[0 125],'ylim',[-130 -90]);
 
 %% Poisson
-winL = 1024;
-noverlap = 512;
-nfft = 2^nextpow2(size(RandomStimData,1));
-nSignals_period = {RandomStimData(:,2),nSignals_blank{4},...
-    nSignals_comb{4},nSignals_template{4},nSignals_FIR{4},...
-    nSignals_Kalman{4}};
-plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
-leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','Kalman');
-set(leg_hand,'box','off','fontsize',8);
+% winL = 1024;
+% noverlap = 512;
+% nfft = 2^nextpow2(size(RandomStimData,1));
+% nSignals_period = {RandomStimData(:,2),nSignals_blank{4},...
+%     nSignals_comb{4},nSignals_template{4},nSignals_FIR{4},...
+%     nSignals_Kalman{4}};
+% plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
+% leg_hand = legend('Unfiltered','Blanking','Comb','Template','FIR','Kalman');
+% set(leg_hand,'box','off','fontsize',8);
 % set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',...
 %     [-145,-100],'ytick',[-145,-135,-125,-115,-105],'yticklabel',...
 %     {'-145','-135','-125','-115','-105'},...
 %     'xtick',[10,20,50,100,200,500,1000],'xticklabel',...
 %     {'10','20','50','100','200','500','1000'});
-title('Poisson');
+% title('Poisson');
