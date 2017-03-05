@@ -26,7 +26,7 @@ for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
     load(strcat('Simulation_Data/Switching_Stim_Amp/',list(z).name));
-       
+    
     % Calculate time vector from the time step and number of sample points
     time = (0:dt:dt*N-dt)./1000;
     
@@ -125,10 +125,9 @@ for z = 3:nSim+2
         pStimVec,order_IIR,LR_IIR);
     
     %% Kalman
-    noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
-%     tau = 2.1715;   % 1.4
-%     tau = 6.0801;   % 0.55
-tau = 8.6859;
+    %     noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
+    noiseVal = [1e-10,1e-5,1e-2];  % Kalman true signal
+    tau = 8.6859;
     
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_drift(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
@@ -202,7 +201,7 @@ tau = 8.6859;
     KalmanR = corrcoef(nSignals_Kalman{1,1}(startInd:end),nSignals{3}(startInd:end));
     D(1,6) = KalmanR(1,2);
     F(1,6) = RMSE(nSignals_Kalman{1,1}(startInd:end),nSignals{3}(startInd:end));
-        
+    
     XC_period_drift_noise(z-2,:) = mean(C,1,'omitnan');
     XC_period_drift(z-2,:) = mean(D,1,'omitnan');
     RMSE_period_drift_noise(z-2,:) = mean(E,1,'omitnan');
@@ -261,7 +260,7 @@ tau = 8.6859;
     KalmanR = corrcoef(nSignals_Kalman{1,2}(startInd:end),nSignals{6}(startInd:end));
     D(1,6) = KalmanR(1,2);
     F(1,6) = RMSE(nSignals_Kalman{1,2}(startInd:end),nSignals{6}(startInd:end));
-
+    
     XC_poisson_drift_noise(z-2,:) = mean(C,1,'omitnan');
     XC_poisson_drift(z-2,:) = mean(D,1,'omitnan');
     RMSE_poisson_drift_noise(z-2,:) = mean(E,1,'omitnan');
@@ -294,7 +293,7 @@ for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
     load(strcat('Simulation_Data/Constant_Stim_Amp/',list(z).name));
-       
+    
     % Generate simulated neural signal using periodic stimulation
     rng('default'); % Seed rng
     [nSignal_period,sysInput_period] = WobbleOscillator(N,T,dt,stimArt,...
@@ -393,8 +392,10 @@ for z = 3:nSim+2
         pStimVec,order_IIR,LR_IIR);
     
     %% Kalman
-    noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
-    tau = 0.0869;
+%     noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
+    noiseVal = [1e-10,1e-5,1e-2];  % Kalman true signal
+%     tau = 0.0869;
+    tau = 8.6859;
     
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_const(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
@@ -527,7 +528,7 @@ for z = 3:nSim+2
     KalmanR = corrcoef(nSignals_Kalman{1,2}(startInd:end),nSignals{6}(startInd:end));
     D(1,6) = KalmanR(1,2);
     F(1,6) = RMSE(nSignals_Kalman{1,2}(startInd:end),nSignals{6}(startInd:end));
-        
+    
     XC_poisson_const_noise(z-2,:) = mean(C,1,'omitnan');
     XC_poisson_const(z-2,:) = mean(D,1,'omitnan');
     RMSE_poisson_const_noise(z-2,:) = mean(E,1,'omitnan');
@@ -546,7 +547,7 @@ leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
 set(leg_hand,'box','off','fontsize',12,'location','northwest');
 set(gca,'xtick',[1:5],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
     'xlim',[0.5 5.5],'ylim',[0 0.6],'Fontsize',14);
-xlabel('Algorithm','fontsize',18); 
+xlabel('Algorithm','fontsize',18);
 ylabel('Reconstruction Error (Pearson R)','fontsize',24);
 grid on;
 
@@ -562,8 +563,8 @@ leg_hand = legend('Periodic Non-Stationary','Periodic Stationary',...
 set(leg_hand,'box','off','fontsize',12,'location','northwest');
 set(gca,'xtick',[1:5],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
     'xlim',[0.5 5.5],'ylim',[0 1],'fontsize',14);
-xlabel('Algorithm','fontsize',18); 
-ylabel('Reconstruction Error (Pearson R)','fontsize',24); 
+xlabel('Algorithm','fontsize',18);
+ylabel('Reconstruction Error (Pearson R)','fontsize',24);
 title({'Pearson R with measurement noise',''});
 grid on;
 
@@ -576,7 +577,7 @@ plot(1:5,mean(RMSE_poisson_const(:,[1,2,3,4,6]),1),'vm','linewidth',2,'markersiz
 hold off;
 set(gca,'xtick',[1:5],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
     'xlim',[0.5 5.5],'Fontsize',14);
-xlabel('Algorithm','fontsize',18); 
+xlabel('Algorithm','fontsize',18);
 ylabel('Reconstruction Error (RMSE)','fontsize',24);
 grid on;
 
@@ -588,8 +589,8 @@ plot(1:5,mean(RMSE_poisson_const_noise(:,[1,2,3,4,6]),1),'vm','linewidth',2,'mar
 hold off;
 set(gca,'xtick',[1:5],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
     'xlim',[0.5 5.5],'fontsize',14);
-xlabel('Algorithm','fontsize',18); 
-ylabel('Reconstruction Error (RMSE)','fontsize',24); 
+xlabel('Algorithm','fontsize',18);
+ylabel('Reconstruction Error (RMSE)','fontsize',24);
 title({'RMSE with measurement noise',''});
 grid on;
 
@@ -599,7 +600,7 @@ RT = [RT_period_const(:,[1,2,3,4,6]);RT_period_drift(:,[1,2,3,4,6]);...
     RT_poisson_const(:,[1,2,3,4,6]);RT_poisson_drift(:,[1,2,3,4,6])];
 plot(1:5,mean(RT).*1000,'ok','Linewidth',2);
 set(gca,'xlim',[0.5 5.5],'yscale','log','Fontsize',14);
-xlabel('Algorithm','fontsize',18); 
+xlabel('Algorithm','fontsize',18);
 ylabel('Run Time, msec','fontsize',24);
 set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Comb','Template','FIR','Kalman'});
 set(gca,'YTick',[1:1:9,10:10:90,100:100:900,1000:1000:9000,10000:10000:100000],...

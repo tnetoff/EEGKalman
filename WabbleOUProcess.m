@@ -285,8 +285,10 @@ nSignals_Kalman{1} = nSignals{6};   % Clean periodic
 nSignals_Kalman{4} = nSignals{7};   % Clean poisson
 
 % noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
-noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
+noiseVal = [1e-10,1e-5,1e-2];  % Kalman true signal
 tau = 8.6859;
+% tau = 0.8686;
+% tau = 0.1;
 
 % PERIODIC INPUT
 [nSignals_Kalman{3},kalman_stim_art,RT_period(6)] = ...

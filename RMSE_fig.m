@@ -16,7 +16,7 @@ spacingVec(5,:) = linspace(8.5,9.5,4);  % Kalman
 for i = 1:size(RMSE_period_const,2)
     SEM = std(RMSE_period_const(:,i))/length(RMSE_period_const(:,i));
     CI = SEM*1.96;
-    p(1) = plot(spacingVec(i,1),mean(RMSE_period_const(:,i)),'^','color',cmap{1},'linewidth',2,'markersize',8);
+    p(1) = plot(spacingVec(i,1),mean(RMSE_period_const(:,i)),'^','color',cmap{1},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,1),mean(RMSE_period_const(:,i)),CI,'color',cmap{1},'linewidth',1.5);
 end
 
@@ -24,7 +24,7 @@ end
 for i = 1:size(RMSE_period_drift,2)
     SEM = std(RMSE_period_drift(:,i))/length(RMSE_period_drift(:,i));
     CI = SEM*1.96;
-    p(2) = plot(spacingVec(i,2),mean(RMSE_period_drift(:,i)),'v','color',cmap{2},'linewidth',2,'markersize',8);
+    p(2) = plot(spacingVec(i,2),mean(RMSE_period_drift(:,i)),'v','color',cmap{2},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,2),mean(RMSE_period_drift(:,i)),CI,'color',cmap{2},'linewidth',1.5);
 end
 
@@ -32,7 +32,7 @@ end
 for i = 1:size(RMSE_poisson_const,2)
     SEM = std(RMSE_poisson_const(:,i))/length(RMSE_poisson_const(:,i));
     CI = SEM*1.96;
-    p(3) = plot(spacingVec(i,3),mean(RMSE_poisson_const(:,i)),'^','color',cmap{3},'linewidth',1,'markersize',8);
+    p(3) = plot(spacingVec(i,3),mean(RMSE_poisson_const(:,i)),'^','color',cmap{3},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,3),mean(RMSE_poisson_const(:,i)),CI,'color',cmap{3},'linewidth',1.5);
 end
 
@@ -40,7 +40,7 @@ end
 for i = 1:size(RMSE_poisson_drift,2)
     SEM = std(RMSE_poisson_drift(:,i))/length(RMSE_poisson_drift(:,i));
     CI = SEM*1.96;
-    p(4) = plot(spacingVec(i,4),mean(RMSE_poisson_drift(:,i)),'v','color',cmap{4},'linewidth',2,'markersize',8);
+    p(4) = plot(spacingVec(i,4),mean(RMSE_poisson_drift(:,i)),'v','color',cmap{4},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,4),mean(RMSE_poisson_drift(:,i)),CI,'color',cmap{4},'linewidth',1.5);
 end
 
@@ -75,7 +75,7 @@ spacingVec(5,:) = linspace(8.5,9.5,4);  % Kalman
 for i = 1:size(RMSE_period_const_noise,2)
     SEM = std(RMSE_period_const_noise(:,i))/length(RMSE_period_const_noise(:,i));
     CI = SEM*1.96;
-    p(1) = plot(spacingVec(i,1),mean(RMSE_period_const_noise(:,i)),'^','color',cmap{1},'linewidth',2,'markersize',8);
+    p(1) = plot(spacingVec(i,1),mean(RMSE_period_const_noise(:,i)),'^','color',cmap{1},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,1),mean(RMSE_period_const_noise(:,i)),CI,'color',cmap{1},'linewidth',1.5);
 end
 
@@ -83,7 +83,7 @@ end
 for i = 1:size(RMSE_period_drift_noise,2)
     SEM = std(RMSE_period_drift_noise(:,i))/length(RMSE_period_drift_noise(:,i));
     CI = SEM*1.96;
-    p(2) = plot(spacingVec(i,2),mean(RMSE_period_drift_noise(:,i)),'v','color',cmap{2},'linewidth',2,'markersize',8);
+    p(2) = plot(spacingVec(i,2),mean(RMSE_period_drift_noise(:,i)),'v','color',cmap{2},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,2),mean(RMSE_period_drift_noise(:,i)),CI,'color',cmap{2},'linewidth',1.5);
 end
 
@@ -91,7 +91,7 @@ end
 for i = 1:size(RMSE_poisson_const_noise,2)
     SEM = std(RMSE_poisson_const_noise(:,i))/length(RMSE_poisson_const_noise(:,i));
     CI = SEM*1.96;
-    p(3) = plot(spacingVec(i,3),mean(RMSE_poisson_const_noise(:,i)),'^','color',cmap{3},'linewidth',1,'markersize',8);
+    p(3) = plot(spacingVec(i,3),mean(RMSE_poisson_const_noise(:,i)),'^','color',cmap{3},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,3),mean(RMSE_poisson_const_noise(:,i)),CI,'color',cmap{3},'linewidth',1.5);
 end
 
@@ -99,7 +99,7 @@ end
 for i = 1:size(RMSE_poisson_drift_noise,2)
     SEM = std(RMSE_poisson_drift_noise(:,i))/length(RMSE_poisson_drift_noise(:,i));
     CI = SEM*1.96;
-    p(4) = plot(spacingVec(i,4),mean(RMSE_poisson_drift_noise(:,i)),'v','color',cmap{4},'linewidth',2,'markersize',8);
+    p(4) = plot(spacingVec(i,4),mean(RMSE_poisson_drift_noise(:,i)),'v','color',cmap{4},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,4),mean(RMSE_poisson_drift_noise(:,i)),CI,'color',cmap{4},'linewidth',1.5);
 end
 
