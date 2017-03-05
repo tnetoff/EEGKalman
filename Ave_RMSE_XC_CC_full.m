@@ -609,14 +609,5 @@ set(gca,'YTick',[1:1:9,10:10:90,100:100:900,1000:1000:9000,10000:10000:100000],.
     '','','','','100000'});
 grid minor
 
-% RT = [RT_period_const;RT_period_drift;RT_poisson_const;...
-%     RT_poisson_drift];
-% plot(1:6,mean(RT).*1000,'ok','Linewidth',2);
-% xlabel('Algorithm','fontsize',14); ylabel('Computational Cost, msec',...
-%     'fontsize',14);
-% set(gca,'XTick',1:6,'Xticklabel',{'Blanking','Comb','Template','FIR','IIR','Kalman'});
-% set(gca','xlim',[0.5 6.5],'yscale','log');
-% grid minor
-
 %% Format the images to my liking
 figure_format;

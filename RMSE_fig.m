@@ -49,7 +49,7 @@ set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Comb','Template','FIR','Ka
     'xlim',[0 10],'fontsize',14,'ylim',[0 4.5]);
 xlabel('Algorithm','fontsize',18); 
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
-title({'RMSE True Signal',''});
+% title({'RMSE True Signal',''});
 
 leg_hand = legend(p,'Periodic Stationary','Periodic Non-Stationary',...
     'Poisson Stationary','Poisson Non-Stationary');

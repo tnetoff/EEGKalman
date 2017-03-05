@@ -46,12 +46,12 @@ end
 
 % Move subplots to reduce white space
 for i = 2:length(H)
-    pos(2) = pos(2)-0.128;
+    pos(2) = pos(2)-0.125;
     set(H(i),'pos',pos);
 end
 
 % Create colorbar
-axes('Position', [0.375 0.09 0.60 0.89],'Visible','off','clim',[-60 -10]);
+axes('Position', [0.375 0.108 0.60 0.8720],'Visible','off','clim',[-60 -10]);
 c_hand = colorbar('Fontsize',14,'limits',[-60 -10],'ytick',[-60 -10],...
     'yticklabel',{'-60','-10'},'Box','off');
 c_hand.Label.String = 'dB';
