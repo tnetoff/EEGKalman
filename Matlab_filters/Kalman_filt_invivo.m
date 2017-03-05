@@ -7,7 +7,8 @@ function [FiltData,Artifact] = Kalman_filt_invivo(raw_sig,stimTime,...
 StimResp = zeros(length(stimTime),respDelay);
 mu_s = mean(raw_sig);
 mu_u = mean(stimArt);
-y = raw_sig - mu_s;
+% y = raw_sig - mu_s;
+y = raw_sig;
 
 for i=1:length(stimTime)-3
     StimResp(i,:)=y(stimTime(i):stimTime(i)+respDelay-1);
@@ -76,10 +77,10 @@ ER_Models = ModelResponse(SR,Fs,data,mu_s,mu_u,erTemplate,MdlOrders);
 %%%%%%%%%%%% Run Kalman Filter %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Kalman filter parameters
-noise_vals.SA = 1e-10;
-noise_vals.ER = 10;
+noise_vals.SA = 1e-5;
+noise_vals.ER = 1;
 noise_vals.raw_data = 1e-10;
-tau = 0.0869;
+tau = 0.01;
 
 % FOR IN VIVO
 [FiltData,Artifact] = KalmanStimRemove(raw_sig,stimVec,SA_Models{4},...
