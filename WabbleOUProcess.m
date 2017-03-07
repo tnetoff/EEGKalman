@@ -424,5 +424,3 @@ grid minor
 
 %% Format the images to my liking
 figure_format;
-
-%% Save Figures

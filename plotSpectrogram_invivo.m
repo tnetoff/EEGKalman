@@ -20,6 +20,7 @@ yHand.Position = pos;
 
 H(end+1) = subplot(N,2,3);
 plot(time,signals{1},'-k');
+
 set(gca,'xlim',[xmin xmax],'xtick',[],'ylim',[ymin ymax],'ytick',[]);
 
 %% Blanking
