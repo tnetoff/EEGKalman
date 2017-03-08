@@ -137,19 +137,19 @@ linkaxes(aX,'x');
 
 %% Template Filter
 ArtifactDelay1 = 11;
-ArtifactDelay2 = 10;
+ArtifactDelay2 = 20;
 
 % Get template for periodic stim
-StimResp = zeros(length(p_stimTime),ArtifactDelay1);
+StimResp = zeros(length(p_stimTime),ArtifactDelay2);
 for i=1:length(p_stimTime)
-    StimResp(i,:)=PeriodicStimData(p_stimTime(i):p_stimTime(i)+ArtifactDelay1-1,2);
+    StimResp(i,:)=PeriodicStimData(p_stimTime(i):p_stimTime(i)+ArtifactDelay2-1,2);
 end
 template{1} = mean(StimResp,1);
 
 % Get template for random stim
-StimResp = zeros(length(r_stimTime),ArtifactDelay1);
+StimResp = zeros(length(r_stimTime),ArtifactDelay2);
 for i=1:length(r_stimTime)
-    StimResp(i,:)=RandomStimData(r_stimTime(i):r_stimTime(i)+ArtifactDelay1-1,2);
+    StimResp(i,:)=RandomStimData(r_stimTime(i):r_stimTime(i)+ArtifactDelay2-1,2);
 end
 template{2} = mean(StimResp,1);
 
@@ -165,10 +165,10 @@ template{2} = mean(StimResp,1);
 nSignals_template = cell(1,4);
 nSignals_template{1} = PeriodicStimData(:,2);
 nSignals_template{2} = template_filt(PeriodicStimData(:,2),p_stimTime,...
-    ArtifactDelay1,template{1});
+    ArtifactDelay2,template{1});
 nSignals_template{3} = RandomStimData(:,2);
 nSignals_template{4} = template_filt(RandomStimData(:,2),r_stimTime,...
-    ArtifactDelay1,template{2});
+    ArtifactDelay2,template{2});
 % nSignals_template{3} = template_filt(SeizureStimData(:,2),s_stimTime,...
 %     ArtifactDelay2,template{3});
 

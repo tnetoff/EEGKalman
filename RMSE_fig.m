@@ -24,7 +24,7 @@ end
 for i = 1:size(RMSE_period_drift,2)
     SEM = std(RMSE_period_drift(:,i))/length(RMSE_period_drift(:,i));
     CI = SEM*1.96;
-    p(2) = plot(spacingVec(i,2),mean(RMSE_period_drift(:,i)),'v','color',cmap{2},'linewidth',1.5,'markersize',8);
+    p(2) = plot(spacingVec(i,2),mean(RMSE_period_drift(:,i)),'o','color',cmap{2},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,2),mean(RMSE_period_drift(:,i)),CI,'color',cmap{2},'linewidth',1.5);
 end
 
@@ -32,7 +32,7 @@ end
 for i = 1:size(RMSE_poisson_const,2)
     SEM = std(RMSE_poisson_const(:,i))/length(RMSE_poisson_const(:,i));
     CI = SEM*1.96;
-    p(3) = plot(spacingVec(i,3),mean(RMSE_poisson_const(:,i)),'^','color',cmap{3},'linewidth',1.5,'markersize',8);
+    p(3) = plot(spacingVec(i,3),mean(RMSE_poisson_const(:,i)),'s','color',cmap{3},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,3),mean(RMSE_poisson_const(:,i)),CI,'color',cmap{3},'linewidth',1.5);
 end
 
@@ -40,7 +40,7 @@ end
 for i = 1:size(RMSE_poisson_drift,2)
     SEM = std(RMSE_poisson_drift(:,i))/length(RMSE_poisson_drift(:,i));
     CI = SEM*1.96;
-    p(4) = plot(spacingVec(i,4),mean(RMSE_poisson_drift(:,i)),'v','color',cmap{4},'linewidth',1.5,'markersize',8);
+    p(4) = plot(spacingVec(i,4),mean(RMSE_poisson_drift(:,i)),'d','color',cmap{4},'linewidth',1.5,'markersize',8);
     errorbar(spacingVec(i,4),mean(RMSE_poisson_drift(:,i)),CI,'color',cmap{4},'linewidth',1.5);
 end
 
