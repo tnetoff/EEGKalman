@@ -21,8 +21,8 @@ pos(4) = pos(4)+0.035;
 H(1) = subplot(N-1,1,1); hold on;
 [s,f,t,p_clean] = spectrogram(signals{3},window,noverlap,F,fs);
 imagesc(t,f,10*log10(p_clean),[-60 -10]);
-rectangle('Position',[3,350,0.1,500],'linewidth',1.5);
-text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
+% rectangle('Position',[3,350,0.1,500],'linewidth',1.5);
+% text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
 plot([40 40],[0 1000],'--r','linewidth',2);
 plot([60 60],[0 1000],'--k','linewidth',2); hold off;
 set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[],'fontsize',14,'Position',pos);
@@ -31,8 +31,8 @@ set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[],'fonts
 H(2) = subplot(N-1,1,2); hold on;
 [s,f,t,p_raw] = spectrogram(signals{2},window,noverlap,F,fs);
 imagesc(t,f,10*log10(p_raw),[-60 -10]);
-rectangle('Position',[3,350,0.1,500],'linewidth',1.5);
-text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
+% rectangle('Position',[3,350,0.1,500],'linewidth',1.5);
+% text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
 plot([40 40],[0 1000],'--r','linewidth',2);
 plot([60 60],[0 1000],'--k','linewidth',2); hold off;
 set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[],'fontsize',14);
@@ -42,8 +42,8 @@ for i = 3:N-1
     H(end+1) = subplot(N-1,1,i); hold on;
     [s,f,t,p] = spectrogram(signals{i+1},window,noverlap,F,fs);
     imagesc(t,f,10*log10(p),[-60 -10]);
-    rectangle('Position',[3,350,0.1,500],'linewidth',1.5);
-    text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
+%     rectangle('Position',[3,350,0.1,500],'linewidth',1.5);
+%     text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
     plot([40 40],[0 1000],'--r','linewidth',2);
     plot([60 60],[0 1000],'--k','linewidth',2); hold off;
     set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0 80],...

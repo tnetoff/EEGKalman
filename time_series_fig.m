@@ -27,10 +27,10 @@ H(2) = subplot(5,2,3);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 plot(time,nSignals_comb{3},'-b'); hold off;
-rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0075,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0075,4.5,'3ms','fontsize',8);
 ylabel('Comb','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
@@ -39,10 +39,10 @@ H(3) = subplot(5,2,5);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 plot(time,nSignals_template{3},'-g'); hold off;
-rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0075,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0075,4.5,'3ms','fontsize',8);
 ylabel('Template','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
@@ -51,10 +51,10 @@ H(4) = subplot(5,2,7);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 plot(time,nSignals_FIR{3},'-c'); hold off;
-rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0075,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0075,4.5,'3ms','fontsize',8);
 ylabel('FIR','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
@@ -63,10 +63,10 @@ H(5) = subplot(5,2,9);
 plot(time,nSignals{2},'-r'); hold on;
 plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 plot(time,nSignals_Kalman{3},'-k'); hold off;
-rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0075,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.007,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.007,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.006,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0075,4.5,'3ms','fontsize',8);
 ylabel('Kalman','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
@@ -105,10 +105,10 @@ H(2) = subplot(5,2,4);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p3 = plot(time,nSignals_comb{6},'-b'); hold off;
-rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0205,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0205,4.5,'3ms','fontsize',8);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[]);
 
@@ -116,10 +116,10 @@ H(3) = subplot(5,2,6);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p4 = plot(time,nSignals_template{6},'-g'); hold off;
-rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0205,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0205,4.5,'3ms','fontsize',8);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[]);
 
@@ -127,10 +127,10 @@ H(4) = subplot(5,2,8);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p5 = plot(time,nSignals_FIR{6},'-c'); hold off;
-rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0205,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0205,4.5,'3ms','fontsize',8);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[]);
 
@@ -138,10 +138,10 @@ H(5) = subplot(5,2,10);
 plot(time,nSignals{3},'-r'); hold on;
 plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p7 = plot(time,nSignals_Kalman{6},'-k'); hold off;
-rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
-rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
-text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
-text(xmin+0.0205,4.5,'3ms','fontsize',8);
+% rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
+% rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
+% text(xmin+0.0190,5.8,'5mV','fontsize',8,'Rotation',90);
+% text(xmin+0.0205,4.5,'3ms','fontsize',8);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[]);
 
