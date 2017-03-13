@@ -85,7 +85,7 @@ ymax = 15;
 
 H(1) = subplot(5,2,2);
 p1 = plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
+plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p2 = plot(time,nSignals_blank{6},'color',[160,32,240]./255); hold off;
 rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
 rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);

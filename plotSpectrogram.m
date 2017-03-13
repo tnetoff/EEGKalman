@@ -25,7 +25,12 @@ imagesc(t,f,10*log10(p_clean),[-60 -10]);
 % text(1.5,400,'500 Hz','fontsize',8,'Rotation',90);
 plot([40 40],[0 1000],'--r','linewidth',2);
 plot([60 60],[0 1000],'--k','linewidth',2); hold off;
-set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[],'fontsize',14,'Position',pos);
+% set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[],'fontsize',14,'Position',pos);
+set(gca,'Ydir','norm','ylim',[0 1000],'xlim',[0,80],'xtick',[],'ytick',[0 1000],'yticklabelrotation',90,'fontsize',8,'Position',pos);
+yHand = ylabel('True');
+A = yHand.Position;
+A(1) = A(1)+abs(A(1));
+yHand.Position = A;
 
 % Plot Unfiltered signal
 H(2) = subplot(N-1,1,2); hold on;
@@ -72,7 +77,7 @@ set(H(end),'xlim',[0 80],'xtick',0:10:80,'XTickLabel',{'0','10','20','30',...
 
 % Add filter title to y-axis
 y_labels = {'True','Unfiltered','Blanking','Comb','Template','FIR','Kalman'};
-for i = 1:N-1
+for i = 2:N-1
     set(get(H(i),'YLabel'),'String',y_labels{i},'fontsize',10);
 end
 end
