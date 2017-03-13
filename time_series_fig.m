@@ -103,7 +103,7 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(2) = subplot(5,2,4);
 plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
+plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p3 = plot(time,nSignals_comb{6},'-b'); hold off;
 rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
 rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
@@ -114,7 +114,7 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(3) = subplot(5,2,6);
 plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
+plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p4 = plot(time,nSignals_template{6},'-g'); hold off;
 rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
 rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
@@ -125,7 +125,7 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(4) = subplot(5,2,8);
 plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
+plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p5 = plot(time,nSignals_FIR{6},'-c'); hold off;
 rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
 rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
@@ -136,7 +136,7 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(5) = subplot(5,2,10);
 plot(time,nSignals{3},'-r'); hold on;
-plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
+plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',1.5,'linewidth',1.5);
 p7 = plot(time,nSignals_Kalman{6},'-k'); hold off;
 rectangle('Position',[xmin+0.02,6,0.003,0.02],'Linewidth',1.5);
 rectangle('Position',[xmin+0.02,6,0.00001,5],'Linewidth',1.5);
