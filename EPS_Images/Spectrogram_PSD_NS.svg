@@ -1014,15 +1014,15 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1.4"
-     inkscape:cx="220.08024"
-     inkscape:cy="369.41448"
+     inkscape:cx="289.67936"
+     inkscape:cy="292.87729"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
      units="in"
-     inkscape:window-width="1280"
-     inkscape:window-height="1002"
-     inkscape:window-x="1912"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     inkscape:window-x="-8"
      inkscape:window-y="-8"
      inkscape:window-maximized="1" />
   <metadata
@@ -11704,7 +11704,7 @@
     <g
        id="g22089"
        style="font-style:normal;font-weight:normal;font-size:medium;font-family:Dialog;color-interpolation:auto;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:auto;image-rendering:auto;shape-rendering:auto;text-rendering:auto"
-       transform="matrix(0.46875,0,0,0.46875,270,512.36215)">
+       transform="matrix(0.46875,0,0,0.46875,272,512.36215)">
       <rect
          clip-path="url(#clipPath1)"
          id="rect22091"
@@ -11717,7 +11717,7 @@
     <g
        id="g22093"
        style="font-style:normal;font-weight:normal;font-size:medium;font-family:Dialog;color-interpolation:sRGB;fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:1;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;color-rendering:optimizeSpeed;image-rendering:optimizeSpeed;shape-rendering:crispEdges;text-rendering:optimizeSpeed"
-       transform="matrix(0.46875,0,0,0.46875,270,512.36215)">
+       transform="matrix(0.46875,0,0,0.46875,272,512.36215)">
       <rect
          id="rect22095"
          style="stroke:none"
