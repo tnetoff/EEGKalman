@@ -1,4 +1,4 @@
-% clear all; close all; clc;
+clear all; close all; clc;
  
 % Load simulated poisson and periodic stim
 load('Simulation_Data/Switching_Stim_Amp/Data.mat');

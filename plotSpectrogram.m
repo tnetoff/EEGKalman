@@ -76,7 +76,7 @@ set(H(end),'xlim',[0 80],'xtick',0:10:80,'XTickLabel',{'0','10','20','30',...
     '40','50','60','70','80'},'ytick',[],'fontsize',14);
 
 % Add filter title to y-axis
-y_labels = {'True','Unfiltered','Blanking','Comb','Template','FIR','Kalman'};
+y_labels = {'True','Unfiltered','Blanking','Comb','Template','aFAR','KARA'};
 for i = 2:N-1
     set(get(H(i),'YLabel'),'String',y_labels{i},'fontsize',10);
 end

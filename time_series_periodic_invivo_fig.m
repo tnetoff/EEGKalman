@@ -50,7 +50,7 @@ plot(p_time,nSignals_FIR{2},'-c'); hold off;
 % rectangle('Position',[xmin+0.001,2.5e-4,0.00001,2e-4],'Linewidth',1.5);
 % text(xmin+0.0005,3e-4,'5mV','fontsize',8,'Rotation',90);
 % text(xmin+0.0012,2e-4,'3ms','fontsize',8);
-ylabel('FIR','fontsize',14);
+ylabel('aFAR','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
@@ -61,7 +61,7 @@ plot(p_time,nSignals_Kalman{2},'-k'); hold off;
 % rectangle('Position',[xmin+0.001,2.5e-4,0.00001,2e-4],'Linewidth',1.5);
 % text(xmin+0.0005,3e-4,'5mV','fontsize',8,'Rotation',90);
 % text(xmin+0.0012,2e-4,'3ms','fontsize',8);
-ylabel('Kalman','fontsize',14);
+ylabel('KARA','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 

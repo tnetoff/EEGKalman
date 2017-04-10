@@ -47,9 +47,9 @@
      units="in"
      showguides="true"
      inkscape:guide-bbox="true"
-     inkscape:zoom="1.2"
-     inkscape:cx="310.77705"
-     inkscape:cy="379.75276"
+     inkscape:zoom="0.84852814"
+     inkscape:cx="362.75244"
+     inkscape:cy="405.20789"
      inkscape:window-x="-8"
      inkscape:window-y="-8"
      inkscape:window-maximized="1"
@@ -2231,7 +2231,7 @@
        style="stroke:none"
        y="-5"
        xml:space="preserve"
-       x="-15.5">FIR</text>
+       x="-15.5">aFAR</text>
   </g>
   <g
      id="g939"
@@ -2724,7 +2724,7 @@
        style="stroke:none"
        y="-5"
        xml:space="preserve"
-       x="-32.5">Kalman</text>
+       x="-32.5">KARA</text>
   </g>
   <g
      id="g1139"
