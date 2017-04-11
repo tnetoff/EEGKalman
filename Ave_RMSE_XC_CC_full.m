@@ -604,7 +604,7 @@ plot([0.5,5.5],[10E-3 10E-3],'--r','linewidth',2); hold off;
 set(gca,'xlim',[0.5 5.5],'yscale','log','Fontsize',14);
 xlabel('Algorithm','fontsize',18);
 ylabel('Run Time Per Sample','fontsize',24);
-set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Comb','Template','FIR','Kalman'});
+set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Comb','Template','aFAR','KARA'});
 set(gca,'YTick',[10e-7,10e-6,10e-5,10e-4,10e-3,10e-2,10e-1],...
     'YTickLabel',{'100ns','1\mus','10\mus','100\mus','1ms','10ms','100ms'});
 grid minor
