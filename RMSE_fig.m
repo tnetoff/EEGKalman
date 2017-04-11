@@ -45,7 +45,7 @@ for i = 1:size(RMSE_poisson_drift,2)
 end
 
 hold off;
-set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
+set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Comb','Template','aFAR','KARA'},...
     'xlim',[0 10],'fontsize',14,'ylim',[0 4.5]);
 xlabel('Algorithm','fontsize',18); 
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
@@ -104,7 +104,7 @@ for i = 1:size(RMSE_poisson_drift_noise,2)
 end
 
 hold off;
-set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Comb','Template','FIR','Kalman'},...
+set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Comb','Template','aFAR','KARA'},...
     'xlim',[0 10],'fontsize',14,'ylim',[0 4.5]);
 xlabel('Algorithm','fontsize',18); 
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
