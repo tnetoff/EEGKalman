@@ -3,7 +3,8 @@ RMSE_period_const(:,5) = [];
 RMSE_period_drift(:,5) = [];
 RMSE_poisson_const(:,5) = [];
 RMSE_poisson_drift(:,5) = [];
-cmap = {'b','c','r','m'};
+% cmap = {'b','c','r','m'};
+cmap = {'k','k','k','k'};
 figure; hold on;
 
 spacingVec(1,:) = linspace(0.5,1.5,4);  % Blanking
@@ -62,7 +63,8 @@ RMSE_period_const_noise(:,5) = [];
 RMSE_period_drift_noise(:,5) = [];
 RMSE_poisson_const_noise(:,5) = [];
 RMSE_poisson_drift_noise(:,5) = [];
-cmap = {'b','c','r','m'};
+% cmap = {'b','c','r','m'};
+cmap = {'k','k','k','k'};
 figure; hold on;
 
 spacingVec(1,:) = linspace(0.5,1.5,4);  % Blanking
