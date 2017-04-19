@@ -600,7 +600,7 @@ RT = [RT_period_const(:,[1,2,3,4,6]);RT_period_drift(:,[1,2,3,4,6]);...
     RT_poisson_const(:,[1,2,3,4,6]);RT_poisson_drift(:,[1,2,3,4,6])];
 RT = RT./length(nSignals{1});
 plot(1:5,mean(RT).*1000,'ok','Linewidth',2);
-plot([0.5,5.5],[10E-3 10E-3],'--r','linewidth',2); hold off;
+plot([0.5,5.5],[10E-3 10E-3],'--k','linewidth',2); hold off;
 set(gca,'xlim',[0.5 5.5],'yscale','log','Fontsize',14);
 xlabel('Algorithm','fontsize',18);
 ylabel('Run Time Per Sample','fontsize',24);
