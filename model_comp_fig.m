@@ -1,10 +1,10 @@
 clear all; close all; clc;
 
-load('Simulation_Data/Switching_Stim_Amp_2/Data2.mat');
+load('Simulation_Data/Switching_Stim_Amp/Data.mat');
 
 % Generate simulated neural signal using periodic stimulation
 rng('default'); % Seed rng
-[nSignal,sysInput,oscillator,oscillator_clean] = ...
+[nSignal,sysInput,~,only_oscillator] = ...
     WobbleOscillator(N,T,dt,stimArt,responseInput,sysAmp);
 
 % ind = 35699;
@@ -30,17 +30,17 @@ for i = 1:length(stimTime)
     rIn = sysInput(ind+100:ind+100+100);
     
     % Plot the stim and artifact superimposed on oscillator with everything
-    plot(0:205,[sArt,rIn'],'color',[1,0,0,0.60]);
+    plot(0:205,[sArt,rIn'],'color',[1,0,0,0.60],'linewidth',2);
     
     % Oscillator with nothing
-    oNo = oscillator_clean(ind-5:ind+100+100);
-    plot(oNo,'color',[0,0,1,0.60]);
+    oNo = only_oscillator(ind-5:ind+100+100);
+    plot(oNo,'color',[0,0,1,0.60],'linewidth',2);
     % set(gca,'xlim',[0,350],'xtick',{},'ytick',{});
     set(gca,'xlim',[0,210]);
         
-    figure(2); clf; plot(rIn);
+    legend('Measured Signal','Stimulation Artifact','Underlying Oscillation');
     
-    stop = input('Stop?');
+    stop = input('Stop? ');
     if stop
         break;
     end

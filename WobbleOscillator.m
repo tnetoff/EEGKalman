@@ -96,5 +96,6 @@ signal = signal_clean+pNoise.step;
 % Set output
 varargout{1} = signal;
 varargout{2} = sysInput;
-varargout{3} = signal_clean;
+varargout{3} = signal_clean;    % No measurement noise
+varargout{4} = decay_cos;       % Only oscillator
 end

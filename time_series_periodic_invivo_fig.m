@@ -7,7 +7,8 @@ ymax = 5e-4;
 
 H(1) = subplot(5,1,1);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_blank{2},'-','color',[160,32,240]./255); hold off;
+% plot(p_time,nSignals_blank{2},'-','color',[160,32,240]./255); hold off;
+plot(p_time,nSignals_blank{2},'-k'); hold off;
 rectangle('Position',[xmin+0.001,2.5e-4,0.0015,1e-8],'Linewidth',1.5);
 rectangle('Position',[xmin+0.001,2.5e-4,0.00001,2e-4],'Linewidth',1.5);
 text(xmin+0.0005,3e-4,'5mV','fontsize',8,'Rotation',90);
@@ -23,7 +24,8 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(2) = subplot(5,1,2);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_comb{2},'-b'); hold off;
+% plot(p_time,nSignals_comb{2},'-b'); hold off;
+plot(p_time,nSignals_comb{2},'-k'); hold off;
 % rectangle('Position',[xmin+0.001,2.5e-4,0.0015,1e-8],'Linewidth',1.5);
 % rectangle('Position',[xmin+0.001,2.5e-4,0.00001,2e-4],'Linewidth',1.5);
 % text(xmin+0.0005,3e-4,'5mV','fontsize',8,'Rotation',90);
@@ -34,7 +36,8 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(3) = subplot(5,1,3);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_template{2},'-g'); hold off;
+% plot(p_time,nSignals_template{2},'-g'); hold off;
+plot(p_time,nSignals_template{2},'-k'); hold off;
 % rectangle('Position',[xmin+0.001,2.5e-4,0.0015,1e-8],'Linewidth',1.5);
 % rectangle('Position',[xmin+0.001,2.5e-4,0.00001,2e-4],'Linewidth',1.5);
 % text(xmin+0.0005,3e-4,'5mV','fontsize',8,'Rotation',90);
@@ -45,7 +48,8 @@ set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
 
 H(4) = subplot(5,1,4);
 plot(p_time,PeriodicStimData(:,2),'-r'); hold on;
-plot(p_time,nSignals_FIR{2},'-c'); hold off;
+% plot(p_time,nSignals_FIR{2},'-c'); hold off;
+plot(p_time,nSignals_FIR{2},'-k'); hold off;
 % rectangle('Position',[xmin+0.001,2.5e-4,0.0015,1e-8],'Linewidth',1.5);
 % rectangle('Position',[xmin+0.001,2.5e-4,0.00001,2e-4],'Linewidth',1.5);
 % text(xmin+0.0005,3e-4,'5mV','fontsize',8,'Rotation',90);
