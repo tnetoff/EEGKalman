@@ -26,6 +26,7 @@ for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
     load(strcat('Simulation_Data/Switching_Stim_Amp/',list(z).name));
+    respDelayInit = respDelay;
     
     % Calculate time vector from the time step and number of sample points
     time = (0:dt:dt*N-dt)./1000;
@@ -59,25 +60,30 @@ for z = 3:nSim+2
     
     %% Blanking filter
     % Periodic Stim
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{1},RT_period_drift(z-2,1)] = ...
         blanking_filt(nSignals{1},stimTime,respDelay);
     
     % Poisson Stim
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{2},RT_poisson_drift(z-2,1)] = ...
         blanking_filt(nSignals{4},pStimTime,respDelay);
     
     %% Comb filter
     % Periodic Stim
+    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{1},RT_period_drift(z-2,2)] = comb_filt(nSignals{1},...
-        stimTime,1/(respDelay*3));
+        stimTime,tau);
     
     % Poisson Stim
+    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{2},RT_poisson_drift(z-2,2)] = comb_filt(nSignals{4},...
-        pStimTime,1/(respDelay*3));
+        pStimTime,tau);
     
     %% Template
     % Get template for periodic stim
     ind = find(stimTime<400000);
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{1}(stimTime(ind(i)):...
@@ -87,6 +93,7 @@ for z = 3:nSim+2
     
     % Get template for poisson stim
     ind = find(pStimTime<400000);
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{4}(pStimTime(ind(i)):...
@@ -105,6 +112,9 @@ for z = 3:nSim+2
     %% FIR
     % order_FIR = 50; LR_FIR = 0.09;
     order_FIR = 50; LR_FIR = 0.5;
+    order_FIR = round(order_FIR*normrnd(1,0.05));
+    LR_FIR = LR_FIR*normrnd(1,0.1);
+    
     % Periodic Stim
     [~,nSignals_FIR{1},RT_period_drift(z-2,4)] = aFIR_filt(nSignals{1},...
         stimVec,order_FIR,LR_FIR);
@@ -128,6 +138,7 @@ for z = 3:nSim+2
     %     noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
     noiseVal = [1e-10,1e-5,1e-2];  % Kalman true signal
     tau = 8.6859;
+    tau = tau*normrnd(1,0.1);
     
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_drift(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
@@ -293,6 +304,7 @@ for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
     load(strcat('Simulation_Data/Constant_Stim_Amp/',list(z).name));
+    respDelayInit = respDelay;
     
     % Generate simulated neural signal using periodic stimulation
     rng('default'); % Seed rng
@@ -323,25 +335,30 @@ for z = 3:nSim+2
     
     %% Blanking filter
     % Periodic Stim
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{1},RT_period_const(z-2,1)] = ...
         blanking_filt(nSignals{1},stimTime,respDelay);
     
     % Poisson Stim
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{2},RT_poisson_const(z-2,1)] = ...
         blanking_filt(nSignals{4},pStimTime,respDelay);
     
     %% Comb filter
     % Periodic Stim
+    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{1},RT_period_const(z-2,2)] = comb_filt(nSignals{1},...
-        stimTime,1/(respDelay*3));
+        stimTime,tau);
     
     % Poisson Stim
+    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{2},RT_poisson_const(z-2,2)] = comb_filt(nSignals{4},...
-        pStimTime,1/(respDelay*3));
+        pStimTime,tau);
     
     %% Template
     % Get template for periodic stim
     ind = find(stimTime<400000);
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{1}(stimTime(ind(i)):...
@@ -351,6 +368,7 @@ for z = 3:nSim+2
     
     % Get template for poisson stim
     ind = find(pStimTime<400000);
+    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{4}(pStimTime(ind(i)):...
@@ -368,6 +386,9 @@ for z = 3:nSim+2
     
     %% FIR
     order_FIR = 50; LR_FIR = 0.5;
+    order_FIR = round(order_FIR*normrnd(1,0.05));
+    LR_FIR = LR_FIR*normrnd(1,0.1);
+    
     nSignals_FIR = cell(1,6);
     nSignals_FIR{1} = nSignals{4};
     nSignals_FIR{4} = nSignals{5};
