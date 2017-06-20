@@ -16,19 +16,23 @@ pw = 5;                         % Pulse width, in sample points
 
 % Drifting Stim Amp
 stimAmp = zeros(1,N);
-stimAmp(1:round(N/2)) = 175.*ones(1,round(N/2));
-stimAmp(round(N/2)+1:3*round(N/4)) = 175*1.20.*ones(1,round(N/4));
-stimAmp(3*round(N/4)+1:end) = 175*1.20*1.20.*ones(1,N-3*round(N/4));
-% stimAmp = stimAmp./5;
-
+% stimAmp(1:round(N/2)) = 175.*ones(1,round(N/2));
+% stimAmp(round(N/2)+1:3*round(N/4)) = 175*1.20.*ones(1,round(N/4));
+% stimAmp(3*round(N/4)+1:end) = 175*1.20*1.20.*ones(1,N-3*round(N/4));
+stimAmp(1:round(N/2)) = ceil(normrnd(175,15,1,round(N/2)));
+stimAmp(round(N/2)+1:3*round(N/4)) = ceil(normrnd(175*1.20,15,1,round(N/4)));
+stimAmp(3*round(N/4)+1:end) = ceil(normrnd(175*1.20*1.20,15,1,N-3*round(N/4)));
 mu_ISI_int = 500;  % Average Inter-stimulus interval for a Poisson process
                     % in ms
 
 % Response parameters
 respDelay = 100;    % Delay for evoked response. Should be at least as long
                     % as the smallest ISI of the poisson train.
+respDelay = ceil(normrnd(respDelay,10));    % Add some variance
 tRise = 15;         % Rising time constant for evoked response
+tRise = ceil(normrnd(tRise,1));             % Add some variance
 tFall = 18;         % Falling time constant for evoked response
+tFall = ceil(normrnd(tFall,1));             % Add some variance
 
 % Neural signal parameters
 sysAmp = 0.8;
@@ -49,7 +53,4 @@ IPI = round(N/length(pStimTime));
     periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,tRise,tFall);
 
 clear max_int min_int mu_ISI_int
-
-save_data = input('Save data? [0] = no, [1] = yes\n');
 end
-save('Spectrogram_fig_data.mat');
