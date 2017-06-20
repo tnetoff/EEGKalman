@@ -26,6 +26,7 @@ for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
     load(strcat('Simulation_Data/Switching_Stim_Amp/',list(z).name));
+    respDelayInit = respDelay;
        
     % Calculate time vector from the time step and number of sample points
     time = (0:dt:dt*N-dt)./1000;
@@ -64,25 +65,30 @@ for z = 3:nSim+2
     
     %% Blanking filter
     % Periodic Stim
+    respDelay = abs(round(respDelayInit*normrnd(1,0.5)));
     [nSignals_blank{1},RT_period_drift(z-2,1)] = ...
         blanking_filt(nSignals{1},stimTime,respDelay);
     
     % Poisson Stim
+    respDelay = abs(round(respDelayInit*normrnd(1,0.5)));
     [nSignals_blank{2},RT_poisson_drift(z-2,1)] = ...
         blanking_filt(nSignals{4},pStimTime,respDelay);
     
     %% Comb filter
     % Periodic Stim
+    tau = 1/(respDelayInit*normrnd(3,1));
     [nSignals_comb{1},RT_period_drift(z-2,2)] = comb_filt(nSignals{1},...
-        stimTime,1/(respDelay*3));
+        stimTime,tau);
     
     % Poisson Stim
+    tau = 1/(respDelayInit*normrnd(3,1));
     [nSignals_comb{2},RT_poisson_drift(z-2,2)] = comb_filt(nSignals{4},...
-        pStimTime,1/(respDelay*3));
+        pStimTime,tau);
     
     %% Template
     % Get template for periodic stim
     ind = find(stimTime<400000);
+    respDelay = round(respDelayInit*normrnd(1,0.5));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{1}(stimTime(ind(i)):...
@@ -92,6 +98,7 @@ for z = 3:nSim+2
     
     % Get template for poisson stim
     ind = find(pStimTime<400000);
+    respDelay = round(respDelayInit*normrnd(1,0.5));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{4}(pStimTime(ind(i)):...
@@ -110,6 +117,9 @@ for z = 3:nSim+2
     %% FIR
     % order_FIR = 50; LR_FIR = 0.09;
     order_FIR = 50; LR_FIR = 0.5;
+    order_FIR = round(order_FIR*normrnd(1,0.5));
+    LR_FIR = LR_FIR*normrnd(1,0.1);
+    
     % Periodic Stim
     [~,nSignals_FIR{1},RT_period_drift(z-2,4)] = aFIR_filt(nSignals{1},...
         stimVec,order_FIR,LR_FIR);
@@ -130,23 +140,27 @@ for z = 3:nSim+2
         pStimVec,order_IIR,LR_IIR);
     
     %% Kalman
-    noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
+    noiseVal = [1e-10,1e-5,1e-2];  % Kalman true signal
+    %     tau = 0.0869;
+    tau = 8.6859;
+    tau = tau*normrnd(1,0.5);
+    
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_drift(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
-        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     % POISSON INPUT
     [nSignals_Kalman{1,2},~,RT_poisson_drift(z-2,6)] = Kalman_filt(nSignals{4},nSignals{5},...
-        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     noiseVal = [1e-10,1e-2,1e-10];  % Kalman clean signal
     % PERIODIC INPUT
     [nSignals_Kalman{2,1}] = Kalman_filt(nSignals{1},nSignals{2},...
-        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        stimTime,stimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     % POISSON INPUT
     [nSignals_Kalman{2,2}] = Kalman_filt(nSignals{4},nSignals{5},...
-        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal);
+        pStimTime,pStimVec,stimArt,(1/dt)*1000,respDelay,noiseVal,tau);
     
     %% Calculate cross-correlation of the filtered signals
     % PERIODIC

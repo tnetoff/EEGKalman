@@ -1,4 +1,4 @@
-load('error_data_complete');
+load('error_data_complete2');
 RMSE_period_const(:,5) = [];
 RMSE_period_drift(:,5) = [];
 RMSE_poisson_const(:,5) = [];
@@ -47,7 +47,7 @@ end
 
 hold off;
 set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Comb','Template','aFAR','KARA'},...
-    'xlim',[0 10],'fontsize',14,'ylim',[0 4.5]);
+    'xlim',[0 10],'fontsize',14);
 xlabel('Algorithm','fontsize',18); 
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
 % title({'RMSE True Signal',''});
