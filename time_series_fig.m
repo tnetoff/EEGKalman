@@ -31,11 +31,11 @@ H(2) = subplot(5,2,3);
 plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',2.5); hold on;
 plot(time,nSignals{2},'-k','linewidth',1.5);
 plot([time(357284),time(357284)],[ymin ymax],'--r','linewidth',1.5);
-plot(time,nSignals_comb{3},'-b','linewidth',2); hold off;
+plot(time,nSignals_template{3},'-g','linewidth',2); hold off;
 % plot(time,nSignals{6},'color',[0,0,0,0.25],'linewidth',2.5); hold on;
 % plot(time,nSignals{2},'-k','linewidth',0.75);
-% plot(time,nSignals_comb{3},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
-ylabel('Comb','fontsize',14);
+% plot(time,nSignals_template{3},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
+ylabel('Template','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
@@ -43,11 +43,11 @@ H(3) = subplot(5,2,5);
 plot(time,nSignals{6},'color',[255,215,0]./256,'linewidth',2.5); hold on;
 plot(time,nSignals{2},'-k','linewidth',1.5);
 plot([time(357284),time(357284)],[ymin ymax],'--r','linewidth',1.5);
-plot(time,nSignals_template{3},'-g','linewidth',2); hold off;
+plot(time,nSignals_comb{3},'-b','linewidth',2); hold off;
 % plot(time,nSignals{6},'color',[0,0,0,0.25],'linewidth',2.5); hold on;
 % plot(time,nSignals{2},'-k','linewidth',0.75);
-% plot(time,nSignals_template{3},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
-ylabel('Template','fontsize',14);
+% plot(time,nSignals_comb{3},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
+ylabel('Comb','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
@@ -115,10 +115,10 @@ plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',2.5); hold on;
 plot(time,nSignals{3},'-k','linewidth',1.5);
 plot([time(490788),time(490788)],[ymin ymax],'--r','linewidth',1.5);
 plot([time(490832),time(490832)],[ymin ymax],'--r','linewidth',1.5);
-plot(time,nSignals_comb{6},'-b','linewidth',2); hold off;
+plot(time,nSignals_template{6},'-g','linewidth',2); hold off;
 % plot(time,nSignals{7},'color',[0,0,0,0.25],'linewidth',2.5); hold on;
 % plot(time,nSignals{3},'-k','linewidth',0.75);
-% plot(time,nSignals_comb{6},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
+% plot(time,nSignals_template{6},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[]);
 
@@ -127,10 +127,10 @@ plot(time,nSignals{7},'color',[255,215,0]./256,'linewidth',2.5); hold on;
 plot(time,nSignals{3},'-k','linewidth',1.5);
 plot([time(490788),time(490788)],[ymin ymax],'--r','linewidth',1.5);
 plot([time(490832),time(490832)],[ymin ymax],'--r','linewidth',1.5);
-plot(time,nSignals_template{6},'-g','linewidth',2); hold off;
+plot(time,nSignals_comb{6},'-b','linewidth',2); hold off;
 % plot(time,nSignals{7},'color',[0,0,0,0.25],'linewidth',2.5); hold on;
 % plot(time,nSignals{3},'-k','linewidth',0.75);
-% plot(time,nSignals_template{6},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
+% plot(time,nSignals_comb{6},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[]);
 

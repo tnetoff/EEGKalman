@@ -1,7 +1,7 @@
 clear all; close all; clc;
 
 %% Non stationary stim amp
-list = dir('Simulation_Data/Switching_Stim_Amp');
+list = dir('Simulation_Data/Switching_Stim_Amp_2');
 nSim = length(list)-2;
 
 % Cross correlation vectors
@@ -22,11 +22,14 @@ RMSE_poisson_drift_noise = zeros(nSim,6);
 RT_period_drift = zeros(nSim,6);
 RT_poisson_drift = zeros(nSim,6);
 
+% Number of stim vector
+nStim_period_drift = zeros(nSim,1);
+nStim_poisson_drift = zeros(nSim,1);
+
 for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
-    load(strcat('Simulation_Data/Switching_Stim_Amp/',list(z).name));
-    respDelayInit = respDelay;
+    load(strcat('Simulation_Data/Switching_Stim_Amp_2/',list(z).name));
     
     % Calculate time vector from the time step and number of sample points
     time = (0:dt:dt*N-dt)./1000;
@@ -58,32 +61,31 @@ for z = 3:nSim+2
     nSignals = {nSignal_period,nSignal_period_clean,nSignal_period_true,...
         nSignal_poisson,nSignal_poisson_clean,nSignal_poisson_true};
     
+    % Store number of stim artifacts to remove
+    nStim_period_drift(z-2) = length(stimTime);
+    nStim_poisson_drift(z-2) = length(pStimTime);
+    
     %% Blanking filter
     % Periodic Stim
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{1},RT_period_drift(z-2,1)] = ...
         blanking_filt(nSignals{1},stimTime,respDelay);
     
     % Poisson Stim
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{2},RT_poisson_drift(z-2,1)] = ...
         blanking_filt(nSignals{4},pStimTime,respDelay);
     
     %% Comb filter
     % Periodic Stim
-    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{1},RT_period_drift(z-2,2)] = comb_filt(nSignals{1},...
-        stimTime,tau);
+        stimTime,1/(respDelay*3));
     
     % Poisson Stim
-    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{2},RT_poisson_drift(z-2,2)] = comb_filt(nSignals{4},...
-        pStimTime,tau);
+        pStimTime,1/(respDelay*3));
     
     %% Template
     % Get template for periodic stim
     ind = find(stimTime<400000);
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{1}(stimTime(ind(i)):...
@@ -93,7 +95,6 @@ for z = 3:nSim+2
     
     % Get template for poisson stim
     ind = find(pStimTime<400000);
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{4}(pStimTime(ind(i)):...
@@ -112,7 +113,6 @@ for z = 3:nSim+2
     %% FIR
     % order_FIR = 50; LR_FIR = 0.09;
     order_FIR = 50; LR_FIR = 0.5;
-    order_FIR = round(order_FIR*normrnd(1,0.05));
     LR_FIR = LR_FIR*normrnd(1,0.1);
     
     % Periodic Stim
@@ -138,7 +138,6 @@ for z = 3:nSim+2
     %     noiseVal = [1e-10,1e-10,1e-2];  % Kalman true signal
     noiseVal = [1e-10,1e-5,1e-2];  % Kalman true signal
     tau = 8.6859;
-    tau = tau*normrnd(1,0.1);
     
     % PERIODIC INPUT
     [nSignals_Kalman{1,1},~,RT_period_drift(z-2,6)] = Kalman_filt(nSignals{1},nSignals{2},...
@@ -279,7 +278,7 @@ for z = 3:nSim+2
 end
 
 %% Stationary Stim Amp
-list = dir('Simulation_Data/Constant_Stim_Amp');
+list = dir('Simulation_Data/Constant_Stim_Amp_2');
 nSim = length(list)-2;
 
 % Cross correlation vectors
@@ -300,10 +299,14 @@ RMSE_poisson_const_noise = zeros(nSim,6);
 RT_period_const = zeros(nSim,6);
 RT_poisson_const = zeros(nSim,6);
 
+% Number of stimulation artifacts
+nStim_period_const = zeros(nSim,1);
+nStim_poisson_const = zeros(nSim,1);
+
 for z = 3:nSim+2
     % Run all filters for all simulation data files
     % Load simulated poisson and periodic stim
-    load(strcat('Simulation_Data/Constant_Stim_Amp/',list(z).name));
+    load(strcat('Simulation_Data/Constant_Stim_Amp_2/',list(z).name));
     respDelayInit = respDelay;
     
     % Generate simulated neural signal using periodic stimulation
@@ -333,32 +336,31 @@ for z = 3:nSim+2
     nSignals = {nSignal_period,nSignal_period_clean,nSignal_period_true,...
         nSignal_poisson,nSignal_poisson_clean,nSignal_poisson_true};
     
+    % Store number of stimulation artifacts
+    nStim_period_const(z-2) = length(stimTime);
+    nStim_poisson_const(z-2) = length(pStimTime);
+    
     %% Blanking filter
     % Periodic Stim
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{1},RT_period_const(z-2,1)] = ...
         blanking_filt(nSignals{1},stimTime,respDelay);
     
     % Poisson Stim
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     [nSignals_blank{2},RT_poisson_const(z-2,1)] = ...
         blanking_filt(nSignals{4},pStimTime,respDelay);
     
     %% Comb filter
     % Periodic Stim
-    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{1},RT_period_const(z-2,2)] = comb_filt(nSignals{1},...
-        stimTime,tau);
+        stimTime,1/(respDelay*3));
     
     % Poisson Stim
-    tau = 1/(respDelay*normrnd(3,0.2));
     [nSignals_comb{2},RT_poisson_const(z-2,2)] = comb_filt(nSignals{4},...
-        pStimTime,tau);
+        pStimTime,1/(respDelay*3));
     
     %% Template
     % Get template for periodic stim
     ind = find(stimTime<400000);
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{1}(stimTime(ind(i)):...
@@ -368,7 +370,6 @@ for z = 3:nSim+2
     
     % Get template for poisson stim
     ind = find(pStimTime<400000);
-    respDelay = round(respDelayInit*normrnd(1,0.05));
     StimResp = zeros(length(ind),respDelay);
     for i=1:length(ind)
         StimResp(i,:)=nSignals{4}(pStimTime(ind(i)):...
@@ -386,8 +387,6 @@ for z = 3:nSim+2
     
     %% FIR
     order_FIR = 50; LR_FIR = 0.5;
-    order_FIR = round(order_FIR*normrnd(1,0.05));
-    LR_FIR = LR_FIR*normrnd(1,0.1);
     
     nSignals_FIR = cell(1,6);
     nSignals_FIR{1} = nSignals{4};
@@ -616,6 +615,23 @@ title({'RMSE with measurement noise',''});
 grid on;
 
 %% Plot run time
+% Swap Template and Comb data
+temp = RT_period_const(:,2);
+RT_period_const(:,2) = RT_period_const(:,3);
+RT_period_const(:,3) = temp;
+
+temp = RT_period_drift(:,2);
+RT_period_drift(:,2) = RT_period_drift(:,3);
+RT_period_drift(:,3) = temp;
+
+temp = RT_poisson_const(:,2);
+RT_poisson_const(:,2) = RT_poisson_const(:,3);
+RT_poisson_const(:,3) = temp;
+
+temp = RT_poisson_drift(:,2);
+RT_poisson_drift(:,2) = RT_poisson_drift(:,3);
+RT_poisson_drift(:,3) = temp;
+
 figure; hold on;
 RT = [RT_period_const(:,[1,2,3,4,6]);RT_period_drift(:,[1,2,3,4,6]);...
     RT_poisson_const(:,[1,2,3,4,6]);RT_poisson_drift(:,[1,2,3,4,6])];
@@ -625,7 +641,7 @@ plot([0.5,5.5],[10E-3 10E-3],'--k','linewidth',2); hold off;
 set(gca,'xlim',[0.5 5.5],'yscale','log','Fontsize',14);
 xlabel('Algorithm','fontsize',18);
 ylabel('Run Time Per Sample','fontsize',24);
-set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Comb','Template','aFAR','KARA'});
+set(gca,'XTick',1:5,'Xticklabel',{'Blanking','Template','Comb','aFAR','KARA'});
 set(gca,'YTick',[10e-7,10e-6,10e-5,10e-4,10e-3,10e-2,10e-1],...
     'YTickLabel',{'100ns','1\mus','10\mus','100\mus','1ms','10ms','100ms'});
 grid minor

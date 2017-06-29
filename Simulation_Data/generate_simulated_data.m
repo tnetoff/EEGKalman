@@ -1,4 +1,4 @@
-clear all; close all; clc;
+clear all; clc;
 
 save_data = 0;
 
@@ -12,17 +12,17 @@ dt =.1;                         % Time step, in ms
 pw = 5;                         % Pulse width, in sample points
 
 % Constant Stim amp
-% stimAmp = 200.*ones(1,N);       % Amplitude of stimulation
+stimAmp = normrnd(200,10).*ones(1,N);       % Amplitude of stimulation
 
 % Drifting Stim Amp
-stimAmp = zeros(1,N);
+% stimAmp = zeros(1,N);
 % stimAmp(1:round(N/2)) = 175.*ones(1,round(N/2));
 % stimAmp(round(N/2)+1:3*round(N/4)) = 175*1.20.*ones(1,round(N/4));
 % stimAmp(3*round(N/4)+1:end) = 175*1.20*1.20.*ones(1,N-3*round(N/4));
-stimAmp(1:round(N/2)) = ceil(normrnd(175,15,1,round(N/2)));
-stimAmp(round(N/2)+1:3*round(N/4)) = ceil(normrnd(175*1.20,15,1,round(N/4)));
-stimAmp(3*round(N/4)+1:end) = ceil(normrnd(175*1.20*1.20,15,1,N-3*round(N/4)));
-mu_ISI_int = 500;  % Average Inter-stimulus interval for a Poisson process
+% stimAmp(1:round(N/2)) = ceil(normrnd(175,50,1,round(N/2)));
+% stimAmp(round(N/2)+1:3*round(N/4)) = ceil(normrnd(175*1.20,50,1,round(N/4)));
+% stimAmp(3*round(N/4)+1:end) = ceil(normrnd(175*1.20*1.20,50,1,N-3*round(N/4)));
+mu_ISI_int = 100;  % Average Inter-stimulus interval for a Poisson process
                     % in ms
 
 % Response parameters
@@ -53,4 +53,6 @@ IPI = round(N/length(pStimTime));
     periodic_stimulation(N,dt,IPI,pw,stimAmp,respDelay,tRise,tFall);
 
 clear max_int min_int mu_ISI_int
+
+save_data = input('Save Data? No[0]/Yes[1]');
 end

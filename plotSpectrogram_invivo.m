@@ -47,27 +47,8 @@ H(end+1) = subplot(N,2,7);
 plot(time,signals{2},'-k');
 set(gca,'xlim',[xmin xmax],'xtick',[],'ylim',[ymin ymax],'ytick',[]);
 
-%% Comb
-H(end+1) = subplot(N,2,9);
-[s,f,t,p] = spectrogram(signals{3},window,noverlap,F,fs);
-imagesc(t,f,10*log10(p),[-150 -90]);
-% rectangle('Position',[0.1,200,0.001,150],'linewidth',1.5);
-% text(0.075,200,'150 Hz','fontsize',8,'Rotation',90);
-% set(gca,'Ydir','norm','ylim',[0 500],'xlim',[xmin xmax],'xtick',[],'ytick',[0 500],'yticklabel',{'0','500'},'yticklabelrotation',45,'fontsize',14);
-set(gca,'Ydir','norm','ylim',[0 500],'xlim',[xmin xmax],'xtick',[],'ytick',[]);
-yHand = ylabel('Comb','fontsize',14);
-yHand.Units = 'inches';
-pos = yHand.Position;
-% pos(1) = pos(1)+0.2;
-pos(2) = pos(2)-0.4;
-yHand.Position = pos;
-
-H(end+1) = subplot(N,2,11);
-plot(time,signals{3},'-k');
-set(gca,'xlim',[xmin xmax],'xtick',[],'ylim',[ymin ymax],'ytick',[]);
-
 %% Template
-H(end+1) = subplot(N,2,2);
+H(end+1) = subplot(N,2,9);
 [s,f,t,p] = spectrogram(signals{4},window,noverlap,F,fs);
 imagesc(t,f,10*log10(p),[-150 -90]);
 % rectangle('Position',[0.1,200,0.001,150],'linewidth',1.5);
@@ -83,6 +64,25 @@ yHand.Position = pos;
 
 H(end+1) = subplot(N,2,4);
 plot(time,signals{4},'-k')
+set(gca,'xlim',[xmin xmax],'xtick',[],'ylim',[ymin ymax],'ytick',[]);
+
+%% Comb
+H(end+1) = subplot(N,2,2);
+[s,f,t,p] = spectrogram(signals{3},window,noverlap,F,fs);
+imagesc(t,f,10*log10(p),[-150 -90]);
+% rectangle('Position',[0.1,200,0.001,150],'linewidth',1.5);
+% text(0.075,200,'150 Hz','fontsize',8,'Rotation',90);
+% set(gca,'Ydir','norm','ylim',[0 500],'xlim',[xmin xmax],'xtick',[],'ytick',[0 500],'yticklabel',{'0','500'},'yticklabelrotation',45,'fontsize',14);
+set(gca,'Ydir','norm','ylim',[0 500],'xlim',[xmin xmax],'xtick',[],'ytick',[]);
+yHand = ylabel('Comb','fontsize',14);
+yHand.Units = 'inches';
+pos = yHand.Position;
+% pos(1) = pos(1)+0.2;
+pos(2) = pos(2)-0.4;
+yHand.Position = pos;
+
+H(end+1) = subplot(N,2,11);
+plot(time,signals{3},'-k');
 set(gca,'xlim',[xmin xmax],'xtick',[],'ylim',[ymin ymax],'ytick',[]);
 
 %% FIR

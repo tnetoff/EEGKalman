@@ -60,7 +60,7 @@ for i = 1:length(stimTime)
     if stimTime(i)+respDelay <= length(raw_data)
         filt_sig(stimTime(i):stimTime(i)+respDelay) = raw_data(stimTime(i)).*ones(1,length(1+respDelay));
     else
-        filt_sig(stimTime(i):length(raw_data)) = raw_data(stimTime(i)).*ones(1,length(raw_data)-i+1);
+        filt_sig(stimTime(i):length(raw_data)) = raw_data(stimTime(i)).*ones(1,length(raw_data)-stimTime(i)+1);
     end
 end
 

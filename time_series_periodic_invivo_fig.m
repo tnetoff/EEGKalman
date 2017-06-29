@@ -28,9 +28,9 @@ H(2) = subplot(5,1,2);
 plot(p_time,PeriodicStimData(:,2),'-k','linewidth',1.5); hold on;
 plot([p_time(25017),p_time(25017)],[ymin ymax],'--r','linewidth',1.5);
 plot([p_time(25068),p_time(25068)],[ymin ymax],'--r','linewidth',1.5);
-plot(p_time,nSignals_comb{2},'-b','linewidth',2); hold off;
-% plot(p_time,nSignals_comb{2},':','color',[0,0,0,0.50],'linewidth',1.5); hold off;
-ylabel('Comb','fontsize',14);
+plot(p_time,nSignals_template{2},'-g','linewidth',2); hold off;
+% plot(p_time,nSignals_template{2},':','color',[0,0,0,0.50],'linewidth',1.5); hold off;
+ylabel('Template','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
@@ -38,9 +38,9 @@ H(3) = subplot(5,1,3);
 plot(p_time,PeriodicStimData(:,2),'-k','linewidth',1.5); hold on;
 plot([p_time(25017),p_time(25017)],[ymin ymax],'--r','linewidth',1.5);
 plot([p_time(25068),p_time(25068)],[ymin ymax],'--r','linewidth',1.5);
-plot(p_time,nSignals_template{2},'-g','linewidth',2); hold off;
-% plot(p_time,nSignals_template{2},':','color',[0,0,0,0.50],'linewidth',1.5); hold off;
-ylabel('Template','fontsize',14);
+plot(p_time,nSignals_comb{2},'-b','linewidth',2); hold off;
+% plot(p_time,nSignals_comb{2},':','color',[0,0,0,0.50],'linewidth',1.5); hold off;
+ylabel('Comb','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
