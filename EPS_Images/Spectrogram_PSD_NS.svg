@@ -2375,9 +2375,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="1.979899"
-     inkscape:cx="88.672063"
-     inkscape:cy="324.66057"
+     inkscape:zoom="2.8"
+     inkscape:cx="183.18168"
+     inkscape:cy="143.14865"
      inkscape:document-units="px"
      inkscape:current-layer="g9309"
      showgrid="false"
@@ -2397,7 +2397,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title></dc:title>
+        <dc:title />
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -26552,10 +26552,11 @@
            height="101"
            preserveAspectRatio="none"
            id="image27013"
-           clip-path="url(#clipPath3-3-03)" />
+           clip-path="url(#clipPath3-3-03)"
+           transform="translate(2.1059719,0)" />
       </g>
       <g
-         transform="matrix(0.46875,0,0,0.46875,-0.2864712,815.55274)"
+         transform="matrix(0.46875,0,0,0.46875,0.01362981,815.55274)"
          style="font-style:normal;font-weight:normal;font-size:medium;font-family:Dialog;color-interpolation:linearRGB;fill:#ff0000;fill-opacity:1;stroke:#ff0000;stroke-width:2.66669989;stroke-linecap:butt;stroke-linejoin:bevel;stroke-miterlimit:1;stroke-dasharray:8, 8;stroke-dashoffset:0;stroke-opacity:1;color-rendering:optimizeQuality;image-rendering:optimizeQuality;shape-rendering:auto;text-rendering:geometricPrecision"
          id="g27015">
         <line
