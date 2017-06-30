@@ -71,7 +71,7 @@ plot(time,nSignals_Kalman{3},'-m','linewidth',2); hold off;
 % plot(time,nSignals{6},'color',[0,0,0,0.25],'linewidth',2.5); hold on;
 % plot(time,nSignals{2},'-k','linewidth',0.75); 
 % plot(time,nSignals_Kalman{3},'-.','color',[0,0,0,0.75],'linewidth',1.5); hold off;
-ylabel('KARA','fontsize',14);
+ylabel('KaRA','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
