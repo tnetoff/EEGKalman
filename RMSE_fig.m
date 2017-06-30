@@ -63,7 +63,7 @@ for i = 1:size(RMSE_poisson_drift,2)
 end
 
 hold off;
-set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Template','Comb','aFAR','KARA'},...
+set(gca,'xtick',[1,3,5,7,9],'xticklabel',{'Blanking','Template','Comb','aFAR','KaRA'},...
     'xlim',[0 10],'fontsize',14);
 xlabel('Algorithm','fontsize',18); 
 ylabel('Reconstruction Error (RMSE)','fontsize',24); 
