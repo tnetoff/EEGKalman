@@ -10,9 +10,9 @@
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   width="6in"
+   width="6.5in"
    height="6in"
-   viewBox="0 0 540.00001 540.00001"
+   viewBox="0 0 585.00001 540.00001"
    id="svg8556"
    version="1.1"
    inkscape:version="0.91 r13725"
@@ -1991,6 +1991,318 @@
            unicode="-" />
       </font>
     </defs>
+    <clipPath
+       id="clipPath1-06"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9111-2"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9320"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9322"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9324"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9326"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9328"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9330"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9332"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9334"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9336"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9338"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath2-4"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9114-1"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath3-3"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9117-1"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath4-3"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9120-7"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath5-01"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9123-6"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9348"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9350"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9352"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9354"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9356"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9358"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9360"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9362"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9364"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9366"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9368"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9370"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9372"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9374"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9376"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9378"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9380"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9382"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9384"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9386"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath6-36"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9126-0"
+         d="m 0,1004 54,0 L 54,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath7-45"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9129-7"
+         d="M 54,0 0,0 0,1004 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9392"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9394"
+         d="M 0,0 576,0 576,576 0,576 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9396"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9398"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9400"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9402"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9404"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9406"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9408"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9410"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9412"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9414"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9416"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9418"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9420"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9422"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9424"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9426"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9428"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9430"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9432"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9434"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9436"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9438"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9440"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9442"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9444"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9446"
+         d="m 0,0 0,101 1562,0 z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9448"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9450"
+         d="M 1562,101 1562,0 0,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9452"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9454"
+         d="m 0,1004 54,0 L 54,0 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       id="clipPath9456"
+       clipPathUnits="userSpaceOnUse">
+      <path
+         id="path9458"
+         d="M 54,0 0,0 0,1004 Z"
+         inkscape:connector-curvature="0" />
+    </clipPath>
   </defs>
   <sodipodi:namedview
      id="base"
@@ -2000,10 +2312,10 @@
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
      inkscape:zoom="1.979899"
-     inkscape:cx="309.03464"
-     inkscape:cy="303.45488"
+     inkscape:cx="240.63811"
+     inkscape:cy="265.16891"
      inkscape:document-units="px"
-     inkscape:current-layer="layer1"
+     inkscape:current-layer="g9309"
      showgrid="false"
      units="in"
      inkscape:window-width="1920"
@@ -2021,7 +2333,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
-        <dc:title />
+        <dc:title></dc:title>
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -2031,6 +2343,7 @@
      id="layer1"
      transform="translate(0,-512.36215)">
     <g
+       transform="translate(24.93,0)"
        id="g9309">
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -2043,7 +2356,7 @@
            style="stroke:none"
            height="576"
            id="rect9212"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -2073,7 +2386,7 @@
            style="stroke:none"
            height="576"
            id="rect22091"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,272,512.36215)"
@@ -2116,7 +2429,7 @@
            style="stroke:none"
            height="576"
            id="rect22964"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,270,782.36215)"
@@ -2146,7 +2459,7 @@
            style="stroke:none"
            height="576"
            id="rect9185"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,270,512.36215)"
@@ -3500,7 +3813,7 @@
            style="stroke:none"
            height="576"
            id="rect10679"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,270,782.36215)"
@@ -4854,7 +5167,7 @@
            style="stroke:none"
            height="576"
            id="rect12183"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -14683,7 +14996,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16113"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -14692,7 +15005,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16115"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -14767,7 +15080,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16139"
-           clip-path="url(#clipPath4)" />
+           clip-path="url(#clipPath4-3)" />
         <image
            x="0"
            y="0"
@@ -14776,7 +15089,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16141"
-           clip-path="url(#clipPath5)" />
+           clip-path="url(#clipPath5-01)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -14851,7 +15164,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16165"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -14860,7 +15173,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16167"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -14935,7 +15248,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16191"
-           clip-path="url(#clipPath4)" />
+           clip-path="url(#clipPath4-3)" />
         <image
            x="0"
            y="0"
@@ -14944,7 +15257,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16193"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -15019,7 +15332,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16217"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -15028,7 +15341,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16219"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -15103,7 +15416,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16243"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -15112,7 +15425,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16245"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -15385,7 +15698,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16329"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -15394,7 +15707,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image16331"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -15427,7 +15740,7 @@
            height="1004"
            preserveAspectRatio="none"
            id="image16341"
-           clip-path="url(#clipPath6)" />
+           clip-path="url(#clipPath6-36)" />
         <image
            x="0"
            y="0"
@@ -15436,7 +15749,7 @@
            height="1004"
            preserveAspectRatio="none"
            id="image16343"
-           clip-path="url(#clipPath7)" />
+           clip-path="url(#clipPath7-45)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,511.76344)"
@@ -15527,7 +15840,7 @@
            style="stroke:none"
            height="576"
            id="rect23001"
-           clip-path="url(#clipPath1)" />
+           clip-path="url(#clipPath1-06)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -25351,7 +25664,7 @@
       </g>
       <image
          transform="matrix(0.1425,0,0,0.3249375,13.629375,787.38516)"
-         clip-path="url(#clipPath2)"
+         clip-path="url(#clipPath2-4)"
          id="image26933"
          preserveAspectRatio="none"
          height="101"
@@ -25362,7 +25675,7 @@
          style="font-style:normal;font-weight:normal;font-size:medium;font-family:Dialog;color-interpolation:sRGB;fill:#000000;fill-opacity:0;stroke:#000000;stroke-width:1;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:0;color-rendering:optimizeSpeed;image-rendering:optimizeSpeed;shape-rendering:crispEdges;text-rendering:optimizeSpeed" />
       <image
          transform="matrix(0.1425,0,0,0.3249375,13.629375,787.38516)"
-         clip-path="url(#clipPath3)"
+         clip-path="url(#clipPath3-3)"
          id="image26935"
          preserveAspectRatio="none"
          height="101"
@@ -25444,7 +25757,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image26959"
-           clip-path="url(#clipPath4)" />
+           clip-path="url(#clipPath4-3)" />
         <image
            x="0"
            y="0"
@@ -25453,7 +25766,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image26961"
-           clip-path="url(#clipPath5)" />
+           clip-path="url(#clipPath5-01)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -25528,7 +25841,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image26985"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -25537,7 +25850,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image26987"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -25612,7 +25925,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27011"
-           clip-path="url(#clipPath4)" />
+           clip-path="url(#clipPath4-3)" />
         <image
            x="0"
            y="0"
@@ -25621,7 +25934,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27013"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -25696,7 +26009,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27037"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -25705,7 +26018,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27039"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -25780,7 +26093,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27063"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -25789,7 +26102,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27065"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -26062,7 +26375,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27149"
-           clip-path="url(#clipPath2)" />
+           clip-path="url(#clipPath2-4)" />
         <image
            x="0"
            y="0"
@@ -26071,7 +26384,7 @@
            height="101"
            preserveAspectRatio="none"
            id="image27151"
-           clip-path="url(#clipPath3)" />
+           clip-path="url(#clipPath3-3)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
@@ -26104,7 +26417,7 @@
            height="1004"
            preserveAspectRatio="none"
            id="image27161"
-           clip-path="url(#clipPath6)" />
+           clip-path="url(#clipPath6-36)" />
         <image
            x="0"
            y="0"
@@ -26113,7 +26426,7 @@
            height="1004"
            preserveAspectRatio="none"
            id="image27163"
-           clip-path="url(#clipPath7)" />
+           clip-path="url(#clipPath7-45)" />
       </g>
       <g
          transform="matrix(0.46875,0,0,0.46875,0,781.76344)"
