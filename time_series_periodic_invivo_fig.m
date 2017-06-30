@@ -60,7 +60,7 @@ plot([p_time(25017),p_time(25017)],[ymin ymax],'--r','linewidth',1.5);
 plot([p_time(25068),p_time(25068)],[ymin ymax],'--r','linewidth',1.5);
 plot(p_time,nSignals_Kalman{2},'-m','linewidth',2); hold off;
 % plot(p_time,nSignals_Kalman{2},':','color',[0,0,0,0.50],'linewidth',1.5); hold off;
-ylabel('KARA','fontsize',14);
+ylabel('KaRA','fontsize',14);
 set(gca,'xlim',[xmin xmax],'ylim',[ymin ymax],...
     'xtick',[],'ytick',[],'fontsize',14);
 
