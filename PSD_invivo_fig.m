@@ -1,7 +1,7 @@
 %% PSD parameters
-% cmap = {'r',[160,32,240]./255,'b','g','c','k'};
-cmap = {'k',[0,0,0,0.3],[0,0,0,0.4],[0,0,0,0.5],[0,0,0,0.6],[0,0,0,0.7]};
-linestyle = {'-','--','-.','--','-.','--'};
+cmap = {'k',[160,32,240]./255,'g','b','c','m'};
+% cmap = {'k',[0,0,0,0.3],[0,0,0,0.4],[0,0,0,0.5],[0,0,0,0.6],[0,0,0,0.7]};
+linestyle = {'-','-','-','-','-','-'};
 linewidth = {1.5,1.5,1.5,1.5,1.5,1.5};
 
 %% Periodic
@@ -9,10 +9,10 @@ winL = 512;
 noverlap = 256;
 nfft = 2^nextpow2(length(PeriodicStimData(:,2))/2);
 nSignals_period = {PeriodicStimData(5001:end,2),nSignals_blank{2}(5001:end),...
-    nSignals_comb{2}(5001:end),nSignals_template{2}(5001:end),nSignals_FIR{2}(5001:end),...
+    nSignals_template{2}(5001:end),nSignals_comb{2}(5001:end),nSignals_FIR{2}(5001:end),...
     nSignals_Kalman{2}(5001:end)};
 plotPSD(nSignals_period,fs1,winL,noverlap,nfft,cmap,linestyle,linewidth);
-leg_hand = legend('Unfiltered','Blanking','Comb','Template','aFAR','KARA');
+leg_hand = legend('Unfiltered','Blanking','Template','Comb','aFAR','KaRA');
 set(leg_hand,'box','off','fontsize',12,'location','southwest');
 % set(gca,'xscale','log','yscale','log','xlim',[8,1000],'ylim',...
 %     [-145,-100],'ytick',[-145,-135,-125,-115,-105],'yticklabel',...

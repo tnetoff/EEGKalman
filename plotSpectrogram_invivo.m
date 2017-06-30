@@ -112,7 +112,7 @@ imagesc(t,f,10*log10(p),[-150 -90]);
 % text(0.075,200,'150 Hz','fontsize',8,'Rotation',90);
 % set(gca,'Ydir','norm','ylim',[0 500],'xlim',[xmin xmax],'xtick',[],'ytick',[0 500],'yticklabel',{'0','500'},'yticklabelrotation',45,'fontsize',14);
 set(gca,'Ydir','norm','ylim',[0 500],'xlim',[xmin xmax],'xtick',[],'ytick',[]);
-yHand = ylabel('KARA','fontsize',14);
+yHand = ylabel('KaRA','fontsize',14);
 yHand.Units = 'inches';
 pos = yHand.Position;
 % pos(1) = pos(1)+0.2;
