@@ -62,11 +62,11 @@ end
 stimArt = stimAmp.*filter(b,a,stim');
 
 % Create response waveform
-fprintf('Smallest ISI of Poisson train: %d\n',min(diff(stimTime)));
+fprintf('Smallest ISI of Poisson train: %1.3f ms\n',min(diff(stimTime))/1000);
 if isempty(respDelay)
     respDelay = min(diff(stimTime));
 end
-responseOnsets = zeros(N,1);
+responseOnsets = zeros(Fs*(N/1000),1);
 responseOnsets(stimTime+respDelay) = 1;
 
 % Generate a difference of exponential alpha function
@@ -93,6 +93,5 @@ varargout{1} = stim';
 varargout{2} = stimArt';
 varargout{3} = stimTime;
 varargout{4} = stimVec;
-varargout{5} = responseInput;
-varargout{6} = respDelay;
+varargout{5} = responseInput(1:Fs*(N/1000),1);
 end

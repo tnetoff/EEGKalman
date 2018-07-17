@@ -41,17 +41,18 @@ fTau = T*10*1000/dt;         % Time constant (in terms of sample points)
 Theta=(1-exp(-1/(fTau*1)));     % Smootheness of the process
 STD = (1/T)*2/dt;          % Standard deviation of the period interval
 sigma=STD*sqrt(Theta/dt);   % Determine the size of noise component
-DampTC = mu*0.2;              % Damped time constant
+% DampTC = mu*0.2;              % Damped time constant
+DampTC = mu*0.30;              % Damped time constant
 
 % Decay rate of cosine signal
-a=exp(-0.9/DampTC);
+a=exp(-0.85/DampTC);
 
 % Variables
 decay_cos = zeros(Fs*(N/1000),1);
 decay_sin = zeros(Fs*(N/1000),1);
 decay_cos_clean = zeros(Fs*(N/1000),1);
 % amp = zeros(N,1);
-amp = 0.5.*ones(Fs*(N/1000),1);
+amp = 2.*ones(Fs*(N/1000),1);
 signal_clean = zeros(N,1);
 sysInput = zeros(N,1);
 
@@ -64,7 +65,7 @@ for i=3:Fs*(N/1000)
     sysInput(i) = sysAmp*respInput(i)*amp(i-1);
     
     % Update Ornstein-Uhlenbeck process frequency
-    f_cur=f_cur+Theta*(mu-f_cur)+sigma*50*randn(1);
+    f_cur=f_cur+Theta*(mu-f_cur)+sigma*1*randn(1);
     
     % Add white noise to the response input
     prevInput = input;
@@ -81,9 +82,9 @@ for i=3:Fs*(N/1000)
 %         a^2*decay_cos(i-2);     
 
     decay_cos(i)=input-a*prevInput+2*a*decay_cos(i-1)*cos(w)-...
-        a^2*decay_cos(i-2)+rand*(2e-7-1e-7)+1e-7;
+        a^2*decay_cos(i-2)+rand*(2e-8-1e-8)+1e-8;
     decay_cos_clean(i)=0-a*0+2*a*decay_cos(i-1)*cos(w)-...
-        a^2*decay_cos(i-2)+rand*(2e-7-1e-7)+1e-7;
+        a^2*decay_cos(i-2)+rand*(2e-8-1e-8)+1e-8;
     
 %     % Update the amplitude (Don't really understand why this is done)
 %     amp(i)=sqrt(decay_cos(i)^2+decay_sin(i)^2);
